@@ -1,0 +1,52 @@
+name: 보유 종목 20일선 (비공개 결과물)
+
+# 종목 코드는 Secrets(HOLDINGS_CODES)에만 두고, 결과는 저장소에 커밋하지 않는다.
+# 결과 CSV는 이 실행의 결과물(artifact)로 1일만 보관된다.
+on:
+  schedule:
+    # 평일 16:10 (한국시간) = 07:10 (UTC). 예약 실행 지연 대비 16:40에 한 번 더.
+    - cron: "10 7 * * 1-5"
+    - cron: "40 7 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      base_date:
+        description: "기준일 YYYYMMDD (반등 출발점, 비우면 생략)"
+        required: false
+        default: "20261123"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: holdings-ma
+  cancel-in-progress: false
+
+jobs:
+  ma:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 저장소 내려받기
+        uses: actions/checkout@v4
+
+      - name: 파이썬 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 도구 설치
+        run: pip install --quiet finance-datareader pykrx
+
+      - name: 20일선 계산
+        env:
+          HOLDINGS_CODES: ${{ secrets.HOLDINGS_CODES }}
+          BASE_DATE: ${{ github.event.inputs.base_date || '20261123' }}
+        run: python scripts/holdings_ma.py
+
+      - name: 결과물 올리기 (1일 보관)
+        uses: actions/upload-artifact@v4
+        with:
+          name: holdings-ma
+          path: out/holdings_ma.csv
+          retention-days: 1
+          if-no-files-found: error
