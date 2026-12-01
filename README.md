@@ -15,7 +15,6 @@
 | 08:30 | GitHub Actions | KRX Open API로 전 영업일 확정 데이터 → **아침 준비 리포트**(`morning.html`) |
 | 15:45·15:55·16:05 | GitHub Actions | 지수·환율·해외지수 숫자를 받아 `data/`에 저장 (국내 지수는 네이버 일봉, 예약 지연 대비 3회) |
 | 17:30 | Claude 예약 작업 | `data/`의 숫자 + 인포스탁 [마감체크](1순위)·뉴스로 리포트 작성 후 올림 |
-| 16:10·16:40 | GitHub Actions | 보유 종목 20일선 계산 (종목 목록은 Secrets `HOLDINGS_CODES`, 결과는 저장소에 올리지 않고 1일 보관 결과물로만 남김) |
 | 20:20 | GitHub Actions | NXT 마감 후 통합 일봉으로 당일 신호(박스·골든크로스·볼린저·장기저항·첫 상한가) → `data/signals/`, **장마감 신호**(`signals.html`) |
 
 ## 폴더 설명
