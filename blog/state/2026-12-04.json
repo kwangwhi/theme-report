@@ -184,7 +184,8 @@
   "kq_support": [
    708.47,
    708.99
-  ]
+  ],
+  "kospi_ma20_approx": 5120
  },
  "supply_integrated": {
   "basis": "통합 KRX+NXT, HTS 21:41",
@@ -208,5 +209,6 @@
   "kospi": 99.34,
   "kosdaq": 107.73
  },
- "night_futures": "824.95 (+1.43%) 21:4x"
+ "night_futures": "824.95 (+1.43%) 21:4x",
+ "chart_note": "3지수 모두 장중 고가가 50일선(근사 KOSPI 5,710·K200 887·KQ 761)에서 꺾임, 종가는 20일선(KOSPI ≈5,120) 위"
 }
