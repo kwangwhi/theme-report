@@ -152,7 +152,7 @@
   function load(path) {
     fetch(path, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(render)
-      .catch(function () { $('stamp').textContent = '데이터를 아직 불러올 수 없습니다(평일 20:40 이후 생성).'; $('grid').innerHTML = ''; });
+      .catch(function () { $('stamp').textContent = '데이터를 아직 불러올 수 없습니다(평일 15:42 이후 생성).'; $('grid').innerHTML = ''; });
   }
 
   // 날짜 목록: 최근 30일 중 파일이 있는 날만

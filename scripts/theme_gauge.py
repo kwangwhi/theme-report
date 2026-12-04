@@ -1,5 +1,5 @@
 """
-테마게이지 수집 (평일 20:40 KST, GitHub Actions) — 새 파일, 기존 수집 스크립트는 건드리지 않음
+테마게이지 수집 (평일 15:42·16:12 KST 장마감 직후 + 20:40 통합 갱신, GitHub Actions) — 새 파일, 기존 수집 스크립트는 건드리지 않음
 
 1) data/themes/theme_map.json 의 종목마다 최근 일봉(약 90거래일)을 받는다.
 2) 종목별 오늘 등락률·추정 거래대금(종가×거래량)을 계산한다.
@@ -220,10 +220,14 @@ def main():
         out_cats.append({"name": cat["name"], **cst, "themes": out_themes})
     out_cats.sort(key=lambda c: c["rate"], reverse=True)
 
+    gen = datetime.now(KST)
     result = {
         "date": d_str,
-        "generated_at_kst": datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
-        "basis": "20:40 일봉(네이버 경유) = 통합(KRX+NXT) 시세 기준 — KRX 정규장 종가와 다를 수 있음(12/4 삼성전자: 통합 190,900 vs 정규장 188,800). 거래대금은 종가×거래량 추정치(억원).",
+        "generated_at_kst": gen.strftime("%Y-%m-%d %H:%M"),
+        "basis": (f"{gen.strftime('%H:%M')} 일봉(네이버 경유) = 통합(KRX+NXT) 시세 기준 — NXT 마감 뒤라 KRX 정규장 종가와 다를 수 있음. "
+                  if gen.hour >= 20 else
+                  f"{gen.strftime('%H:%M')} 일봉(네이버 경유) = 장마감 직후 값 — 대체로 KRX 정규장 종가이나 15:40 이후 NXT 애프터마켓 가격이 섞일 수 있음. 20:40에 통합 값으로 다시 갱신. ")
+                 + "거래대금은 종가×거래량 추정치(억원).",
         "method": {"rate": "소속 종목 등락률의 거래대금 가중 평균", "up": "상승 종목 수/전체",
                    "strength": "테마 등락 − 시장 등락(코스피·코스닥 평균)", "spark": "60거래일 거래대금 가중 누적 지수(시작 100)"},
         "market": mkt,
