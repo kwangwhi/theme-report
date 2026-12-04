@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장마감 시황 · 테마 리포트</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #1a1d21; --muted: #6b7280;
+    --line: #e5e7eb; --up: #d92d20; --down: #1d64d8; --warn-bg: #fff7e6; --warn: #8a5a00;
+    --soft: #f3f5f8; --accent: #6d28d9; --accent-bg: #f3efff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --card: #181b21; --text: #e8eaed; --muted: #9aa0a6;
+      --line: #2a2e36; --up: #ff6b5e; --down: #5b9bff; --warn-bg: #2a2212; --warn: #f2c46d;
+      --soft: #20242c; --accent: #b79cff; --accent-bg: #241d38;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.6; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .stamp { color: var(--muted); font-size: .9rem; margin-bottom: 16px; }
+  .notice { background: var(--warn-bg); color: var(--warn); border-radius: 10px;
+    padding: 10px 14px; font-size: .9rem; margin-bottom: 16px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px; margin-bottom: 14px; }
+  h2 { font-size: 1.1rem; margin: 0 0 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .up { color: var(--up); font-weight: 600; }
+  .down { color: var(--down); font-weight: 600; }
+  .tag { display: inline-block; font-size: .72rem; color: var(--muted); border: 1px solid var(--line);
+    border-radius: 999px; padding: 0 7px; margin-left: 3px; font-weight: 400; vertical-align: 1px; }
+  .small { color: var(--muted); font-size: .85rem; margin: 8px 0 0; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  .idx { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .idx div { background: var(--soft); border-radius: 10px; padding: 10px 12px; }
+  .idx b { display: block; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+  .idx span { font-size: .8rem; color: var(--muted); }
+  /* 테마 딥 */
+  .deep-title { font-size: 1.15rem; margin: 22px 0 10px; }
+  .theme { padding: 0; overflow: hidden; }
+  .theme > h3 { margin: 0; padding: 10px 16px; font-size: 1rem; background: var(--accent-bg); color: var(--accent); }
+  .theme > h3 small { font-weight: 400; color: var(--muted); margin-left: 6px; font-size: .8rem; }
+  .theme .body { padding: 12px 16px 14px; }
+  .stk { margin: 10px 0 2px; font-weight: 700; line-height: 1.5; }
+  .stk:first-child { margin-top: 0; }
+  .stk .n { font-weight: 400; color: var(--muted); font-size: .85rem; }
+  .lead { display: inline-block; font-size: .7rem; font-weight: 700; color: #fff; background: var(--up);
+    border-radius: 4px; padding: 0 5px; margin-right: 4px; vertical-align: 2px; }
+  .news { list-style: none; padding: 0; margin: 4px 0 0; font-size: .9rem; }
+  .news li { padding-left: 14px; position: relative; }
+  .news li:before { content: "▸"; position: absolute; left: 0; color: var(--muted); }
+  .news a { color: inherit; }
+  .bg { background: var(--soft); border-radius: 8px; padding: 8px 12px; font-size: .88rem; margin-top: 6px; }
+  .rel { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+  .memo { font-size: .88rem; margin-top: 8px; border-left: 3px solid var(--accent); padding-left: 10px; }
+  .sched { font-size: .88rem; margin-top: 8px; }
+  .sched b { color: var(--accent); }
+  .weak h3 { background: var(--soft); color: var(--down); }
+  .src a { color: var(--muted); word-break: break-all; }
+  section { overflow-x: auto; }
+  footer { color: var(--muted); font-size: .8rem; text-align: center; margin-top: 20px; }
+  /* 종합판정 대시보드 */
+  .dash { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .dash div { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: .88rem; }
+  .dash div.wide { grid-column: 1 / -1; }
+  .dash span.k { display: block; font-size: .75rem; color: var(--muted); }
+  .badge { display: inline-block; font-weight: 700; font-size: .85rem; border-radius: 6px; padding: 1px 8px; color: #fff; }
+  .b-red { background: #d92d20; } .b-yel { background: #b7791f; } .b-grn { background: #15803d; } .b-gry { background: #6b7280; } .b-blu { background: #1d64d8; }
+  .grade { display: inline-block; font-size: .72rem; font-weight: 700; border-radius: 4px; padding: 0 6px; margin-right: 4px; color: #fff; vertical-align: 1px; }
+  .g-s { background: #6d28d9; } .g-a { background: #15803d; } .g-b { background: #b7791f; } .g-x { background: #6b7280; }
+  .sc { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: var(--soft); font-size: .88rem; }
+  .sc b.t { display: block; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>장마감 종합 리포트</h1>
+  <div class="stamp">2026년 12월 4일(금) · 종가 기준 · 18:30 작성</div>
+  <div class="notice">지수·환율·해외는 자동 수집 data/2026-12-04.json(17:40 파일, 국내·아시아 bar_date=12/4 · 미국 12/3 ✔). <b>인포스탁 [1204마감체크]는 검색으로 게시는 확인(idxno=219275, 제목 "코스피, 오픈AI 쇼크에 5% 급락… 5200선 후퇴")했으나 본문 열기 실패</b>("존재하지 않는 링크" 응답) → 서울신문·시사저널e·아이뉴스24·파이낸셜뉴스·서울파이낸스·뉴스핌·한국경제·MTN 등 마감 기사로 작성. 지수 거래대금은 자동 수집 실패 → 기사 값 <span class="tag">기사·잠정</span>. <b>투자자별 순매수는 매체마다 두 묶음으로 갈림</b>(외국인 −9,264~−9,579억 vs 뉴스핌·한국경제·서울파이낸스 −1조3,378억) — 다수 매체 값 사용, 차이는 3장에. <b>VKOSPI·코스피200 종가·거래대금 상위 10·종목별 외국인/기관 순매수는 확인 필요</b>. 분봉은 이 환경에서 받을 수 없어 <span class="tag">분봉 미확인</span>. 미국은 3일(현지) 종가. 다음 거래일은 <b>12월 7일(월)</b>. 투자 판단 보조 자료이며 매매 권유가 아닙니다.</div>
+
+  <!-- ===== 종합판정 ===== -->
+  <section>
+    <h2>오늘의 종합판정</h2>
+    <div class="dash">
+      <div class="wide"><span class="k">① 오늘 시장 한 줄</span>미국 반도체 강세(SOX +3.90%)로 <b>+1.83% 출발 → 11시 5,682.55까지 올랐다가</b>, WSJ의 <b>"오픈AI 매출 내부 목표 20% 하회" 보도</b>에 AI 인프라 투자 우려가 번지며 <b>외국인 7거래일 만에 매도 전환</b> → 코스피 <b>5,241.55</b>(<span class="down">−5.01%</span>), 코스닥 711.39(<span class="down">−5.92%</span>). 양 시장 <b>매도 사이드카</b>, 장중 고저 차 455포인트. 어제 리포트의 <b>STOP 선(5,348.86) 아래 마감</b>.</div>
+      <div><span class="k">② 장세 (MARKET REGIME)</span><span class="badge b-red">급락 · 고위험</span><br>박스 상단 돌파 2일차 실패 → 돌파선(5,461.10)·STOP선(5,348.86) 동시 이탈</div>
+      <div><span class="k">③ 다음 거래일(12/7 월) 매매 게이트</span><span class="badge b-red">STOP</span><br>신규매매 중단. 코스피 5,348.86 위 <b>종가</b> 회복 + 외국인 매도 멈춤 확인 뒤에 LIMITED 재검토</div>
+      <div><span class="k">④ 미수 사용</span><span class="badge b-red">NO</span><br>하루 −5% · 양 시장 사이드카 · 주말 미 고용지표 · 다음 주 FOMC(인상 예상) · VKOSPI 미확인</div>
+      <div><span class="k">⑤ 권장 투입 · 허용 손실</span><b>기준 한도의 0%</b><br>신규 진입 없음 → 거래당 허용 손실 사용 안 함 · 일일 손실 한도 기준 그대로(기존 보유 관리용)</div>
+      <div class="wide"><span class="k">⑥ 주도·관찰 업종 TOP 3 (오늘은 '버틴 곳' 기준)</span>1. 방어주 — 음식료·담배(+0.63%, 코스피 업종 중 유일 상승)·은행(하나금융지주 +1.72%) <b>― ROTATION · 신규 관찰 1일차</b> &nbsp;2. 헬스케어 대형(삼성바이오로직스 +0.46%, 셀트리온 −0.46%) <b>― ROTATION 유지</b> &nbsp;3. 전력·전선 <b>★ LEADER → ― ROTATION(조정 1일차)</b> — 이틀 폭등 뒤 첫 급락, 월요일 회복 여부 관찰</div>
+    </div>
+    <p class="small"><b>판정 근거</b>: 종가 5,241.55가 어제 리포트의 STOP 조건(5,348.86 이탈)을 충족, 돌파선 5,461.10도 이탈 · <b>외국인 −9,579억(7거래일 만에 매도 전환, 직전 5거래일 +6조7,374억 순매수)</b> · 프로그램 비차익 <b>−1조2,830억</b> · 상승 127 / 하락 759(<b>1 : 5.98</b>) · 코스피 거래대금 약 <b>25.1조(전일 대비 약 +30~40%)</b> — 지수 급락 + 거래대금 급증 = 투매·손바뀜 패턴 <span class="tag">해석</span> · 양 시장 매도 사이드카(코스닥 14:13, 코스피 14:43) · 아시아 동반 급락(닛케이 −2.70%, 대만 −2.57%).
+    <br><b>반대 근거</b>: 기관 +4,633억(금융투자 +6,930억·연기금 +2,571억) 매수, 기타법인 +9,387억(SK하이닉스 자사주 매입 포함, 시사저널e) · 외국인 코스피200 선물은 15시 기준 +7,461 순매수(시사저널e, 단위 표기 확인 필요) · 원/달러 1,322.7원(+1.4원)으로 환율 충격은 작음 · 미국 본장은 SOX +3.90%로 강했음(오픈AI 보도가 미국 본장에 어떻게 반영될지는 오늘 밤 확인) · 하락 원인이 '실적 숫자'가 아닌 한 회사의 매출 보도. → 그래도 <b>규칙상 STOP</b>(5,348.86 아래 종가). 반대 근거는 월요일 회복 판단에만 씀.</p>
+    <div class="sc"><b class="t">어제 예고 점검 (12/3 리포트 시나리오)</b>
+      ○ <b>Bear(돌파 실패) 적중</b>: 5,461.10 이탈 ✔(종가 5,241.55) / 외국인 매도 전환 ✔(−9,579억) / SK하이닉스 1,291,000 이탈 ✔(1,253,000) / 5,348.86 이탈 → STOP ✔. 전력기기 '상승분 절반 반납'은 종목 종가 확인 필요.<br>
+      ✕ <b>Bull·Base 빗나감</b>: 장중 5,682.55로 어제 고가 5,548.02는 넘었으나 종가 유지 실패.<br>
+      관심종목: ✕ <b>대한전선·LS ELECTRIC(B)</b> — 종가 확인 필요, 업종(기계 −7.96%, 전기·가스 −4.17%) 급락 · '추격 금지' 경고는 유효했음.</div>
+  </section>
+
+  <p class="small" style="margin:-4px 0 14px">📝 <a href="../blog/2026-12-04.html">블로그 초안(1단계) 보기</a> — 네이버 블로그 붙여넣기용 · 20:00 이후 HTS 캡처로 2단계 완성</p>
+
+  <!-- ===== 1. 시장 종합 ===== -->
+  <section>
+    <h2>1. 시장 종합 현황 <span class="tag">KRX 정규장</span></h2>
+    <div class="idx">
+      <div><span>코스피</span><b>5,241.55</b><span class="down">▼276.72 (−5.01%)</span><br><span>시 5,619.51 · 고 5,682.55 · 저 5,226.87</span></div>
+      <div><span>코스닥</span><b>711.39</b><span class="down">▼44.74 (−5.92%)</span><br><span>시 758.77 · 고 759.68 · 저 708.47</span></div>
+    </div>
+    <table>
+      <tr><th>항목</th><th class="num">코스피</th><th class="num">코스닥</th></tr>
+      <tr><td>거래대금 <span class="tag">기사·잠정</span></td><td class="num">약 25조900억</td><td class="num">확인 필요</td></tr>
+      <tr><td>상승 / 하락 / 보합</td><td class="num">127 / 759 / 24</td><td class="num">확인 필요</td></tr>
+      <tr><td>상승:하락 비율</td><td class="num">1 : 5.98</td><td class="num">—</td></tr>
+      <tr><td>상한가</td><td class="num">1 (부산산업)</td><td class="num">8</td></tr>
+      <tr><td>프로그램 <span class="tag">기사</span></td><td class="num">차익 +1,138억 · 비차익 −1조2,830억<br>합계 −1조1,692억</td><td class="num">확인 필요</td></tr>
+      <tr><td>매도 사이드카</td><td class="num">14:43:33 (K200 선물 −5.13%, 814.88)</td><td class="num">14:13:23 (코스닥150 선물 −6.02%)</td></tr>
+      <tr><td>VKOSPI · 코스피200 종가</td><td class="num">확인 필요</td><td class="num">—</td></tr>
+    </table>
+    <p class="small">지수 시·고·저·종은 자동 수집(17:40)과 한국경제·서울신문·파이낸셜뉴스 일치. 장중 흐름: 9시 +1.83% 출발 → 11시 무렵 고가 5,682.55 → 11:44 하락 전환 → 15:02 저가 5,226.87(한국경제). 종목 수·프로그램은 서울신문·시사저널e 일치, 거래대금은 파이낸셜뉴스 단일 출처.</p>
+    <p class="small"><b>거래대금 5영업일 추이 (코스피, 조원)</b> — 11/27·12/1·12/2 KRX 확정 · 11/30 KRX 파일 없음 · 12/3·오늘 기사 잠정<br>
+    13.5(11/27) → [11/30 파일 없음] → 19.9(12/1) → 18.5(12/2) → 17.9(12/3·기사) → <b>25.1(오늘·잠정)</b><br>
+    코스닥: 12/1~12/2 KRX 파일에 코스닥 값 없음, 오늘 기사 값도 찾지 못함 → 확인 필요.<br>
+    해석 <span class="tag">해석</span>: <b>지수 급락 + 거래대금 급증</b> = 매수 공백이 아니라 <b>투매·손바뀜</b>. 6일 랠리 동안 쌓인 차익 물량이 한꺼번에 나온 날.</p>
+    <p class="small"><b>시장 폭</b>: 코스피 상승:하락 4.98:1(12/3) → <b>1:5.98(오늘)</b> — 하루 만에 완전히 뒤집힘. 코스피 업종은 음식료·담배(+0.63%)만 상승, 코스닥은 출판·매체복제(+8.87%)만 눈에 띄게 상승(아시아경제). 코스닥 시총 상위 20 모두 하락. 대형주 −5.22% · 중형주 −3.16% · 소형주 −2.06%(파이낸셜뉴스) — <b>대형주에서 가장 많이 빠짐</b>.</p>
+    <table>
+      <tr><th>환율·해외</th><th class="num">값</th><th class="num">등락</th></tr>
+      <tr><td>원/달러 15:30 주간 종가 <span class="tag">기사</span></td><td class="num">1,322.7</td><td class="num down">+1.4원</td></tr>
+      <tr><td>닛케이225 (12/4)</td><td class="num">59,944.73</td><td class="num down">−2.70%</td></tr>
+      <tr><td>대만 가권 (12/4)</td><td class="num">40,963.46</td><td class="num down">−2.57%</td></tr>
+      <tr><td>상해종합 (12/4)</td><td class="num">3,618.69</td><td class="num down">−1.24%</td></tr>
+      <tr><td>다우 (12/3 현지)</td><td class="num">51,156.87</td><td class="num down">−0.20%</td></tr>
+      <tr><td>S&amp;P500 (12/3 현지)</td><td class="num">7,405.98</td><td class="num up">+0.06%</td></tr>
+      <tr><td>나스닥 (12/3 현지)</td><td class="num">24,773.02</td><td class="num up">+0.34%</td></tr>
+      <tr><td>필라델피아 반도체 (12/3 현지)</td><td class="num">10,002.29</td><td class="num up">+3.90%</td></tr>
+      <tr><td>미국 VIX · 미 10년물 · WTI</td><td class="num">확인 필요</td><td class="num">—</td></tr>
+    </table>
+    <p class="small">원/달러는 장중 2년 3개월 만의 최저까지 내려갔다가 되돌림(시사저널e). 자동 수집 값(1,322.68)과 기사 종가 일치.</p>
+  </section>
+
+  <!-- ===== 2. 원인 ===== -->
+  <section>
+    <h2>2. 시장 상승·하락 원인 (3개)</h2>
+    <ol style="margin:0;padding-left:20px">
+      <li><b>오픈AI 매출 둔화 보도 → AI 인프라 투자 우려</b> <span class="tag">확인된 보도 · 영향은 해석</span><br>WSJ(3일 현지): 오픈AI 11월 말 연환산 매출 약 500억달러, 9월 말과 비슷하고 4분기 내부 목표보다 약 20% 낮음(시사저널e·뉴스핌). 아이뉴스24는 앤트로픽과의 경쟁, GPT-6.2 부진을 배경으로 전함. 데이터센터 투자·GPU·메모리 수요 우려로 번지며 반도체(전기·전자 −6.39%)와 로봇·장비(기계 −7.96%)가 가장 크게 빠짐.<br><span class="small">반대 근거: 미국 본장(SOX +3.90%)은 이 보도 전 마감 — 미국 시장이 같은 강도로 반응할지는 미확인. 오픈AI 자체 실적 발표가 아닌 보도.</span></li>
+      <li><b>6거래일 +17.47% 랠리 뒤 차익실현 + 외국인 매도 전환</b> <span class="tag">확인</span><br>코스피는 11/25 4,697.51 → 12/3 5,518.27(파이낸셜뉴스). 외국인은 오전 7천억 이상 순매수하다 오후 매도로 돌아 −9,579억 마감(시사저널e), 직전 5거래일 +6조7,374억 순매수(아이뉴스24). 프로그램 비차익 −1조2,830억.<br><span class="small">반대 근거: 기관 +4,633억·기타법인 +9,387억이 받아냄 — 국내 수급 전체가 이탈한 것은 아님.</span></li>
+      <li><b>사이드카와 아시아 동반 급락이 하락을 키움</b> <span class="tag">확인 · 연쇄 효과는 해석</span><br>코스닥 14:13, 코스피 14:43 매도 사이드카(11/20 이후 약 2주 만의 동시 발동, 시사저널e). 닛케이 −2.70%, 대만 −2.57%. MTN은 트럼프 대통령의 젠슨 황 관련 발언도 매도를 키웠다고 전함 <span class="tag">단일 출처</span> — 발언 내용은 확인 필요.<br><span class="small">반대 근거: 사이드카 뒤에도 15:02 저가 이후 마감까지 추가 붕괴는 없었음(저가 5,226.87 vs 종가 5,241.55).</span></li>
+    </ol>
+    <p class="small"><b>외국인 수급 전환 4조건 점검</b>: ① 현물 2~3일 연속 순매수 ✕(매도 전환) ② 선물 순매도 없음 — 15시 기준 K200 선물 +7,461 순매수(시사저널e, 단위 확인 필요) → <b>확인 필요</b> ③ 베이시스(+) — K200 선물·현물 종가 확인 필요 ④ 프로그램 비차익 순매수 ✕(−1조2,830억). → <b>충족 0개 / 확인 필요 2개</b>.</p>
+    <p class="small">증권사 코멘트: 대신증권 이경민 "오픈AI 매출 둔화가 AI 인프라 투자·자금조달 불확실성을 키움"(아이뉴스24) · KB증권 임정은·태윤선 "외국인이 7거래일 만에 매도로 돌아 반도체·기계에 차익실현 집중, FOMC와 11월 CPI가 추가 단기 조정 요인"(서울파이낸스) · 신한투자증권 강진혁 "5,700 부근 하락추세선·50일선 교차 구간 돌파가 관건"(파이낸셜뉴스).</p>
+  </section>
+
+  <!-- ===== 3. 수급 ===== -->
+  <section>
+    <h2>3. 투자자별 수급 <span class="tag">KRX 정규장 · 억원</span></h2>
+    <table>
+      <tr><th>투자자</th><th class="num">코스피</th><th class="num">코스닥</th></tr>
+      <tr><td>외국인</td><td class="num down">−9,579</td><td class="num up">+1,370</td></tr>
+      <tr><td>개인</td><td class="num down">−4,442</td><td class="num up">+3,035</td></tr>
+      <tr><td>기관</td><td class="num up">+4,633</td><td class="num down">−4,323</td></tr>
+      <tr><td>　금융투자 / 연기금 / 투신</td><td class="num">+6,930 / +2,571 / −3,620</td><td class="num">확인 필요</td></tr>
+      <tr><td>기타법인</td><td class="num up">+9,387</td><td class="num">확인 필요</td></tr>
+      <tr><td>외국인 K200 선물 (15시 기준)</td><td class="num">+7,461 <span class="tag">단위 확인 필요</span></td><td class="num">—</td></tr>
+    </table>
+    <p class="small"><b>매체 간 불일치</b>: 코스피 외국인 −9,579억(서울신문·시사저널e)·−9,578억(아이뉴스24)·−9,579억(글로벌이코노믹)·−9,264~−9,265억(파이낸셜뉴스·아시아경제) vs <b>−1조3,378억(뉴스핌·한국경제·서울파이낸스, 개인 +2,176억·기관 +2,485억)</b>. 두 묶음은 개인 방향까지 반대라 집계 시점이나 분류 차이로 보임 — 원인 확인 못 함. 기타법인 +9,387억이 함께 나온 다수 묶음을 사용. 어제(12/3)도 뉴스핌 값만 따로 달랐음. 정확한 값은 20:00 이후 HTS 캡처(2단계)로 확인.<br>
+    단위 주의: 위 표는 금액(억원). 외국인 선물은 기사에 단위 표기가 없어 '계약'인지 '억원'인지 확인 필요 — 어제 표기(+1,070계약)와 직접 비교하지 않음.</p>
+  </section>
+
+  <!-- ===== 4. 업종 ===== -->
+  <section>
+    <h2>4. 업종별 자금흐름 <span class="tag">KRX 정규장</span></h2>
+    <table>
+      <tr><th>코스피 업종</th><th class="num">등락</th><th>코스닥 업종</th><th class="num">등락</th></tr>
+      <tr><td>음식료·담배</td><td class="num up">+0.63%</td><td>출판·매체복제</td><td class="num up">+8.87%</td></tr>
+      <tr><td>기계·장비</td><td class="num down">−7.96%</td><td>기계·장비</td><td class="num down">−8.23%</td></tr>
+      <tr><td>전기·전자</td><td class="num down">−6.39%</td><td>운송장비·부품</td><td class="num down">−6.73%</td></tr>
+      <tr><td>증권</td><td class="num down">−5.85%</td><td>전기·전자</td><td class="num down">−6.72%</td></tr>
+      <tr><td>제조</td><td class="num down">−5.66%</td><td>제조</td><td class="num down">−6.50%</td></tr>
+      <tr><td>건설</td><td class="num down">−4.76%</td><td>유통</td><td class="num down">−6.19%</td></tr>
+      <tr><td>운송장비·부품</td><td class="num down">−4.22%</td><td>비금속</td><td class="num down">−6.05%</td></tr>
+      <tr><td>전기·가스</td><td class="num down">−4.17%</td><td>금융</td><td class="num down">−5.81%</td></tr>
+      <tr><td>IT서비스</td><td class="num down">−3.51%</td><td>금속</td><td class="num down">−5.48%</td></tr>
+    </table>
+    <p class="small">출처: 서울파이낸스·아시아경제(업종 지수). 업종별 거래대금·외국인/기관 순매수·업종 내 상승 종목 수는 확인 필요.</p>
+
+    <h2 style="margin-top:14px">섹터 등급 (전일 → 오늘)</h2>
+    <table>
+      <tr><th>섹터</th><th>전일 → 오늘</th><th>근거 / 반대 근거</th></tr>
+      <tr><td>반도체 대형(S7)</td><td>▲ EMERGING → <b>✖ AVOID</b></td><td>삼성전자 −6.07%(188,800), SK하이닉스 −6.28%(1,253,000), 삼성전기 −8.96% — 오픈AI 악재 직격, 외국인 매도 / 반대: 자사주 매입(SK하이닉스) 하단 지지</td></tr>
+      <tr><td>반도체 소·부·장</td><td>★ LEADER → <b>✖ AVOID</b></td><td>ISC −13.05%, 주성엔지니어링 −9.80%, 심텍 −9.64%, 리노공업 −7.28% / 반대: 미국 SOX는 +3.90%로 아직 꺾이지 않음</td></tr>
+      <tr><td>AI 소프트웨어(AIDC)</td><td>★ LEADER → <b>✖ AVOID</b></td><td>재료(AI 투자 확대) 직접 훼손, IT서비스 −3.51% / 반대: 개별 종목 수치 확인 필요</td></tr>
+      <tr><td>로봇</td><td>(신규) → <b>✖ AVOID</b></td><td>레인보우로보틱스 −14.09%, 로보티스 −11.94% — 코스닥 하락 진원(시사저널e)</td></tr>
+      <tr><td>전력·전선</td><td>★ LEADER → <b>― ROTATION</b> (조정 1일차)</td><td>전기·가스 −4.17%, 기계 −7.96% / 반대: 미 송전망법(BAAJA) 재료는 그대로 — 이틀 연속 약하면 ▼</td></tr>
+      <tr><td>원전</td><td>▲ EMERGING → <b>▼ WEAKENING</b></td><td>두산에너빌리티 −9.51% / 반대: 정책 재료 훼손 없음</td></tr>
+      <tr><td>산업재(방산·조선)</td><td>▲ EMERGING → <b>▼ WEAKENING</b></td><td>기계 −7.96%, 운송장비 −4.22% / 반대: 개별 종목 수치 확인 필요</td></tr>
+      <tr><td>배터리·모빌리티</td><td>― ROTATION → <b>▼ WEAKENING</b></td><td>LG에너지솔루션 −4.90%, 에코프로 −6.67%, 에코프로비엠 −6.60%, 현대차 −3.75% — 2일 연속 약세 / 반대: 없음</td></tr>
+      <tr><td>증권</td><td>― ROTATION → <b>▼ WEAKENING</b></td><td>증권 −5.85% — 2일 연속 약세 / 반대: 거래대금 급증은 수수료 측면 긍정</td></tr>
+      <tr><td>헬스케어</td><td>― ROTATION → <b>― ROTATION</b></td><td>삼성바이오로직스 +0.46%, 셀트리온 −0.46% / 반대: 알테오젠 −5.48%, HLB −5.13%</td></tr>
+      <tr><td>방어(음식료·은행)</td><td>(신규) → <b>― ROTATION</b> (상향 보류 1일차)</td><td>음식료·담배 +0.63%, 하나금융지주 +1.72% / 반대: KB금융·신한지주 −0.80%</td></tr>
+      <tr><td>화장품</td><td>― ROTATION → <b>― (확인 필요)</b></td><td>오늘 수치 못 찾음 — 어제 '하루 더 약하면 ▼' 조건은 판정 보류</td></tr>
+    </table>
+    <p class="small">등급 규칙: 상향은 이틀 연속 + 수급 확인 때만. 오늘 ✖ AVOID는 '위험 증가'(재료 직접 훼손 + 급락)로 판정. 다른 증권사 등급은 옮기지 않음.</p>
+
+    <h2 style="margin-top:14px">거래대금 상위 · 쏠림</h2>
+    <p class="small"><b>거래대금 상위 10종목·상위 2종목 쏠림 비율: 확인 필요</b>(거래대금 순위 기사를 찾지 못함 — 2단계 HTS 캡처에서 채움). 시총 상위 등락(코스피): 삼성전자 −6.07% · SK하이닉스 −6.28% · 삼성바이오로직스 +0.46% · 삼성전자우 −5.40% · SK스퀘어 −6.82% · LG에너지솔루션 −4.90% · 삼성전기 −8.96% · 현대차 −3.75% · 삼성생명 −3.21% · KB금융 −0.80%(서울신문·뉴스핌). 해석: 하락 폭이 반도체·전자부품·지주(SK스퀘어)에 몰리고 금융·바이오는 덜 빠짐 — <b>AI 관련 대형주에서 돈이 나감</b>.</p>
+  </section>
+
+  <!-- ===== 5. 테마 딥 ===== -->
+  <h2 class="deep-title">[ 12월 4일 (금) 시장 주도 종목 – to the DEEP ]</h2>
+
+  <section class="theme weak">
+    <h3>&lt; 반도체 대형 · AI 인프라 &gt; <small>오픈AI 매출 둔화 보도 직격 — 장중 +4~7% → 종가 −6%</small></h3>
+    <div class="body">
+      <div class="stk"><span class="lead">대장</span>SK하이닉스 <span class="down">(−6.28%)</span> <span class="n">· 000660 · 1,253,000 (−84,000) · 거래대금 확인 필요</span></div>
+      <div class="stk">삼성전자 <span class="down">(−6.07%)</span> <span class="n">· 005930 · 188,800 (−12,200)</span> / 삼성전기 <span class="down">(−8.96%)</span> <span class="n">· 965,000</span> / SK스퀘어 <span class="down">(−6.82%)</span> <span class="n">· 793,000</span></div>
+      <ul class="news">
+        <li><a href="https://www.sisajournal-e.com/news/articleView.html?idxno=425568">[e마켓클로징] 오픈AI 쇼크에 코스피 5% 급락···5241 마감</a> — 시사저널e</li>
+        <li><a href="https://m.inews24.com/v/2034111">'전강후약' 코스피, 5% 급락해 5200선 후퇴⋯외인 1조 '팔자'</a> — 아이뉴스24</li>
+        <li><a href="https://www.hankyung.com/article/2026120401906">외국인 1.3조 던졌다…코스피 5% 급락 검은 금요일</a> — 한국경제</li>
+      </ul>
+      <div class="bg">한국경제 관련 기사 제목 기준, 삼성전자·SK하이닉스는 장중 +4%·+7%에서 −3%대로 먼저 돌아섰고 종가는 −6%대. 재료 지속성: <b>[발언·기대]</b>(보도) — 오픈AI의 공식 실적·투자 축소 발표는 아님. 오픈AI는 2030년 말까지 약 7,500억달러 컴퓨팅 투자 계획(시사저널e).</div>
+      <div class="memo">관찰 메모: <b>✖ AVOID</b>. SK하이닉스 지지 확인값: 오늘 종가 1,253,000 — 이 아래로 월요일 종가가 나오면 2일 연속 약세. 회복 신호: 미국 AI·반도체(엔비디아·SOX)가 이 보도를 소화하고 반등 + 외국인 매도 멈춤. 1주 가격이 커서 계산상 매매 대상 아님 — 방향 확인용.</div>
+    </div>
+  </section>
+
+  <section class="theme weak">
+    <h3>&lt; 로봇 · 반도체 소부장(코스닥) &gt; <small>코스닥 하락 진원 — 사이드카 먼저 발동</small></h3>
+    <div class="body">
+      <div class="stk"><span class="lead">대장</span>레인보우로보틱스 <span class="down">(−14.09%)</span> <span class="n">· 512,000</span></div>
+      <div class="stk">로보티스 <span class="down">(−11.94%)</span> / ISC <span class="down">(−13.05%)</span> / 주성엔지니어링 <span class="down">(−9.80%)</span> / 심텍 <span class="down">(−9.64%)</span> / 리노공업 <span class="down">(−7.28%)</span></div>
+      <ul class="news">
+        <li><a href="https://view.asiae.co.kr/article/2026120415483510017">코스피·코스닥 5% 넘게 급락…양 시장서 매도 사이드카도</a> — 아시아경제</li>
+        <li><a href="https://www.seoulfn.com/news/articleView.html?idxno=644996">'전강후약' 코스피, 오픈AI 쇼크에 5200선까지 후퇴</a> — 서울파이낸스</li>
+      </ul>
+      <div class="memo">관찰 메모: 코스닥 시총 상위 20 전부 하락. 코스닥 저가 708.47은 11/27 종가 708.99와 같은 자리 — 월요일 이 구간 종가 이탈 시 코스닥 추가 약세 경계.</div>
+    </div>
+  </section>
+
+  <section class="theme">
+    <h3>&lt; 전력기기 · 원전 &gt; <small>이틀 폭등 뒤 첫 급락 — LEADER에서 ROTATION으로</small></h3>
+    <div class="body">
+      <div class="stk"><span class="lead">대장</span>두산에너빌리티 <span class="down">(−9.51%)</span> <span class="n">· 종가 확인 필요</span></div>
+      <div class="stk">HD현대일렉트릭 · 효성중공업 · LS ELECTRIC · 대한전선 <span class="n">· 오늘 종가 확인 필요(업종 지수 전기·가스 −4.17%, 기계 −7.96%)</span></div>
+      <div class="bg">재료 지속성: <b>[확정: 법·예산·정책 통과]</b> — 미 송전망법(BAAJA) 상·하원 통과. 서명 여부는 확인 필요. 재료는 남아 있으나 오늘은 시장 전체 차익실현에 묶임.</div>
+      <div class="memo">관찰 메모: 어제 약화 신호로 적은 "HD현대일렉트릭 493,000 쪽으로 상승분 절반 이상 반납" 여부는 종가 확인 필요. 월요일에도 약하면 ▼ WEAKENING.</div>
+    </div>
+  </section>
+
+  <section class="theme">
+    <h3>&lt; 상한가 · 급등 &gt; <small>시장 급락 속 개별 재료</small></h3>
+    <div class="body">
+      <div class="stk">부산산업 <span class="up">(+29.76%, 상한가)</span> <span class="n">· 50,800 · [테마] 부산 국비 1조1,038억·가덕도신공항 예산 4,411억 확정 보도(시사저널e) — 연결은 추정</span></div>
+      <div class="stk">라닉스 <span class="up">(+29.99%)</span> <span class="n">· 1,738</span> / 한국정보인증 <span class="up">(+29.94%)</span> <span class="n">· 8,420</span> / 신성델타테크 <span class="up">(+29.97%)</span> <span class="n">· 42,500</span> / 파인텍 <span class="up">(+29.98%)</span> <span class="n">· 1,474 · 모두 [사유 미확인]</span></div>
+      <div class="stk">고려제강 <span class="up">(+13.01%)</span> / 동양고속 <span class="up">(+9.53%)</span> / SG글로벌 <span class="up">(+6.27%)</span> / 롯데웰푸드 <span class="up">(+5.87%)</span> <span class="n">· [사유 미확인]</span></div>
+      <div class="stk">급락: 동양2우B <span class="down">(−35.62%)</span> / 영진약품 <span class="down">(−18.45%)</span> / 미래아이앤지 <span class="down">(−16.60%)</span> / 한진칼 <span class="down">(−16.29%)</span> · 한진칼우 <span class="down">(−15.25%)</span> <span class="n">· [사유 미확인]</span></div>
+      <div class="memo">시장 STOP 상태 — 상한가·급등주 추격 금지. 전부 다음 날 관심종목에서 EXCLUDE.</div>
+    </div>
+  </section>
+
+  <!-- ===== 6. 약세 ===== -->
+  <section>
+    <h2>6. 약세 업종 및 위험 종목</h2>
+    <ul>
+      <li><b>반도체 대형·소부장·AI 인프라</b>: 재료 직접 훼손. 미국 반응 확인 전 저가 매수 금지.</li>
+      <li><b>로봇</b>: 레인보우로보틱스 −14.09%, 로보티스 −11.94% — 고평가·고변동 업종, 급락 지속 위험.</li>
+      <li><b>배터리·증권</b>: 2일 연속 약세 → ▼ WEAKENING.</li>
+      <li><b>한진칼·한진칼우</b>(−16%대), <b>동양2우B</b>(−35.62%), <b>영진약품</b>(−18.45%): 사유 미확인 급락 — 손대지 않음.</li>
+    </ul>
+  </section>
+
+  <!-- ===== 7. 관심종목 ===== -->
+  <section>
+    <h2>7. 다음 날 관심종목 (12/7 월)</h2>
+    <p class="small" style="margin-top:0"><b>시장 게이트 STOP — S·A 등급 없음, 신규매매 없음.</b> 아래 B는 '회복 확인용 관찰'일 뿐 진입 후보가 아님.</p>
+    <div class="stk"><span class="grade g-b">B</span>하나금융지주 <span class="n">086790 · +1.72% · 종가 확인 필요</span></div>
+    <p class="small">급락장에서 오른 대형주. 월요일에도 플러스 유지하면 '방어 업종' 상향 2일차 근거. 종가 미확인이라 지지·저항·수량 <b>계산 보류</b>.</p>
+    <div class="stk"><span class="grade g-b">B</span>삼성바이오로직스 <span class="n">207940 · +0.46% · 종가 확인 필요</span></div>
+    <p class="small">시총 상위 중 유일한 상승. 1주 가격이 커서 매매 대상이 아닌 방향 확인용.</p>
+    <div class="stk"><span class="grade g-x">EXCLUDE</span>삼성전자·SK하이닉스·삼성전기·SK스퀘어(✖ AVOID 업종) · 레인보우로보틱스·로보티스·ISC·주성엔지니어링 · 상한가 5종(부산산업·라닉스·한국정보인증·신성델타테크·파인텍) · 동양2우B·영진약품·미래아이앤지·한진칼</div>
+    <p class="small">분봉 미확인 · 손익비·수량은 STOP이라 계산하지 않음.</p>
+  </section>
+
+  <!-- ===== 8. 위험관리·시나리오 ===== -->
+  <section>
+    <h2>8. 위험관리 및 시나리오 (12월 7일 월요일)</h2>
+    <p class="small" style="margin-top:0"><b>기본</b>: 매매 <b>STOP</b> · 미수 <b>NO</b> · 투입 기준 한도의 <b>0%</b> · 거래당 허용 손실 사용 안 함 · 일일 손실 한도 기준 그대로(기존 보유 관리). 이유: 어제 정한 STOP선(5,348.86) 아래 종가, 하루 −5%·양 시장 사이드카, 외국인 매도 전환, 투매형 거래대금 급증, 주말 사이 미국 고용지표(오늘 22:30)와 다음 주 FOMC(인상 예상)·CPI·12/10 선물옵션 동시만기. 확률은 부여하지 않음.</p>
+    <div class="sc"><b class="t">🟢 Bull — 하루 만의 되돌림</b>조건: 미국이 오픈AI 보도를 소화하고 엔비디아·SOX 유지·반등 + 미 고용지표 무난 → 코스피 <b>5,348.86(12/2 종가) 위 종가</b> + 외국인 매도 멈춤 + 상승:하락 2:1 이상. 확인 지표: 외국인 현물·비차익, VKOSPI. 유리: 반도체 대형(반등 강도 확인용), 전력·전선. 판정: 월요일은 <b>STOP 유지(관찰)</b>, 조건 충족 종가 확인 뒤 12/8(화) <b>LIMITED 재검토</b>. 미수 NO. 무효화: 5,284.58(12/1 종가) 아래 재마감.</div>
+    <div class="sc"><b class="t">🟡 Base — 5,220~5,350 바닥 다지기</b>조건: 코스피 5,226.87(오늘 저가)~5,348.86 사이 등락, 외국인 매도 축소. 판정: <b>STOP</b>, 현금 유지·관찰만. 미수 NO. 무효화: 5,220.55~5,226.87(12/1 저가·오늘 저가) 종가 이탈.</div>
+    <div class="sc"><b class="t">🔴 Bear — 추가 하락</b>조건: 미국 AI·반도체 급락 + 코스피 <b>5,220 구간(오늘 저가 5,226.87 · 11/30 종가 5,221.17 · 12/1 저가 5,220.55) 종가 이탈</b> + 외국인 연속 매도. 다음 확인 가격: 5,012.87(11/30 저가), 4,915.68(11/27 종가). 코스닥은 708.47~708.99 이탈 시 664.52(11/27 시가·저가). 판정: <b>STOP · 현금 100%</b>. 미수 NO. 급락주 저가 매수 금지.</div>
+    <p class="small"><b>공통 매매 중단 조건</b>: 게이트 STOP 해제 전 신규 진입 없음 · 연속 손절 2회 · 일일 누적 손실 한도 도달 · 손절가 불명확. 관문·지지는 장중이 아니라 <b>종가</b> 기준.</p>
+  </section>
+
+  <!-- ===== 9. 일정 ===== -->
+  <section>
+    <h2>9. 주요 일정 (KST)</h2>
+    <table>
+      <tr><td>12월 4일(금) 22:30</td><td>미국 11월 고용보고서 — 예상 +9만 명, 실업률 4.1%(시사저널e) <span class="tag">확정 일정</span></td></tr>
+      <tr><td>12월 8~9일(현지)</td><td>미국 FOMC — 0.25%p 인상 예상(시사저널e), 결과 발표 KST 시각 확인 필요</td></tr>
+      <tr><td>12월 9일</td><td>브로드컴 실적(시사저널e) — 현지/KST 기준 확인 필요 · AI 반도체 심리 확인 이벤트</td></tr>
+      <tr><td>다음 주</td><td>미국 11월 CPI(KB증권 코멘트, 날짜 확인 필요)</td></tr>
+      <tr><td>12월 10일(목)</td><td>선물·옵션 동시만기</td></tr>
+      <tr><td>12월 11일(금)</td><td>KOSPI200 정기변경</td></tr>
+    </table>
+    <p class="small">차트 신호는 20:20 이후 <a href="../signals.html">장마감 신호 페이지</a>에서 확인(이 리포트에는 미반영. 조건 충족 사실일 뿐 매수 신호 아님).</p>
+  </section>
+
+  <!-- ===== 10. 출처 ===== -->
+  <section class="src">
+    <h2>10. 출처 및 데이터 검증</h2>
+    <p class="small" style="margin-top:0"><b>검증 결과</b>: 국내·아시아 bar_date=12/4 ✔ · 미국 bar_date=12/3 ✔ · 자동 수집 17:40(15:35 이후) ✔ · 지수 시·고·저·종 자동 수집과 기사 일치 ✔ · <b>인포스탁 [1204마감체크] 미사용</b>(게시 확인, 본문 접근 실패) · 투자자별 순매수 매체 간 두 묶음 불일치(3장) · 외국인 선물 단위 미표기 · 거래대금은 파이낸셜뉴스 단일 · KRX 확정 거래대금 파일은 12/2까지(11/30 없음, 12/1·12/2 코스닥 없음) · 확인 못 함: VKOSPI, 코스피200·선물 종가, 코스닥 거래대금·종목 수, 거래대금 상위 10, 종목별 외국인·기관 순매수, 전력기기 종목 종가, 미 VIX·금리·유가, 트럼프 발언 내용, 상한가 사유 대부분 · 기준: 모든 표 KRX 정규장(NXT 미포함).</p>
+    <p class="small">마감 시황: <a href="https://www.seoul.co.kr/news/economy/securities/2026/12/04/20261204500201">서울신문</a> · <a href="https://www.sisajournal-e.com/news/articleView.html?idxno=425568">시사저널e</a> · <a href="https://m.inews24.com/v/2034111">아이뉴스24</a> · <a href="https://www.fnnews.com/news/202612041538460624">파이낸셜뉴스</a> · <a href="https://www.seoulfn.com/news/articleView.html?idxno=644996">서울파이낸스</a> · <a href="https://www.newspim.com/news/view/20261204000949">뉴스핌</a> · <a href="https://www.hankyung.com/article/2026120401906">한국경제</a> · <a href="https://view.asiae.co.kr/article/2026120415483510017">아시아경제</a> · <a href="https://news.mtn.co.kr/article/2026120415475548875">MTN</a> · <a href="https://www.g-enews.com/article/Securities/2026/12/202612041552253305923c501012_1">글로벌이코노믹</a> · 인포스탁데일리 [1204마감체크](idxno=219275, 제목만 확인)<br>
+    지수·해외: data/2026-12-04.json · KRX 확정 거래대금: data/krx/ · 과거 가격: archive/2026-11-27~12-03 리포트</p>
+  </section>
+
+<footer><a href="../index.html" style="color:inherit">최신 리포트</a> · <a href="../archive.html" style="color:inherit">지난 리포트 목록</a> · theme-report · 투자 판단과 책임은 본인에게 있습니다</footer>
+</main>
+</body>
+</html>

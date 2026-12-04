@@ -1,0 +1,193 @@
+{
+ "date": "2026-12-04",
+ "source": "MASTER 17:30 자동(1단계)",
+ "gate": "STOP",
+ "gate_note": "미수 NO · 투입 기준 한도의 0% · 해제 조건: 코스피 5,348.86 위 종가 + 외국인 매도 멈춤 → LIMITED 재검토",
+ "sector_grades": [
+  {
+   "sector": "전력·전선",
+   "grade": "―",
+   "master": "ROTATION",
+   "d1": "★ LEADER",
+   "d0": "전기·가스 −4.17%",
+   "memo": "조정 1일차, 이틀 연속 약하면 ▼"
+  },
+  {
+   "sector": "반도체 소·부·장",
+   "grade": "✖",
+   "master": "AVOID",
+   "d1": "★ LEADER",
+   "d0": "ISC −13.05%, 주성 −9.80%",
+   "memo": "오픈AI 쇼크 직접 노출"
+  },
+  {
+   "sector": "AI 소프트웨어(AIDC)",
+   "grade": "✖",
+   "master": "AVOID",
+   "d1": "★ LEADER",
+   "d0": "IT서비스 −3.51%",
+   "memo": "재료 직접 훼손, 종목 수치 확인 필요"
+  },
+  {
+   "sector": "S7(삼성전자·SK하이닉스 등)",
+   "grade": "✖",
+   "master": "AVOID",
+   "d1": "▲ EMERGING",
+   "d0": "−6.07% / −6.28%",
+   "memo": "외국인 매도"
+  },
+  {
+   "sector": "원전",
+   "grade": "▼",
+   "master": "WEAKENING",
+   "d1": "▲ EMERGING",
+   "d0": "두산에너빌리티 −9.51%",
+   "memo": ""
+  },
+  {
+   "sector": "산업재(방산·조선)",
+   "grade": "▼",
+   "master": "WEAKENING",
+   "d1": "▲ EMERGING",
+   "d0": "기계 −7.96%, 운송장비 −4.22%",
+   "memo": ""
+  },
+  {
+   "sector": "배터리·모빌리티",
+   "grade": "▼",
+   "master": "WEAKENING",
+   "d1": "― ROTATION",
+   "d0": "LG엔솔 −4.90%",
+   "memo": "2일 연속 약세"
+  },
+  {
+   "sector": "증권",
+   "grade": "▼",
+   "master": "WEAKENING",
+   "d1": "― ROTATION",
+   "d0": "−5.85%",
+   "memo": "2일 연속 약세"
+  },
+  {
+   "sector": "헬스케어",
+   "grade": "―",
+   "master": "ROTATION",
+   "d1": "― ROTATION",
+   "d0": "삼성바이오 +0.46%",
+   "memo": ""
+  },
+  {
+   "sector": "화장품",
+   "grade": "―",
+   "master": "ROTATION",
+   "d1": "― ROTATION",
+   "d0": "확인 필요",
+   "memo": "판정 보류"
+  },
+  {
+   "sector": "방어(음식료·은행)",
+   "grade": "―",
+   "master": "ROTATION",
+   "d1": "신규",
+   "d0": "음식료 +0.63%, 하나금융 +1.72%",
+   "memo": "상향 보류 1일차"
+  },
+  {
+   "sector": "로봇",
+   "grade": "✖",
+   "master": "AVOID",
+   "d1": "신규",
+   "d0": "레인보우 −14.09%",
+   "memo": ""
+  }
+ ],
+ "checkpoints_for_next_day": [
+  "① 코스피 5,348.86(12/2 종가) 위 종가 회복 — STOP 해제 첫 관문",
+  "② 코스피 5,220 구간(5,226.87 오늘 저가·5,221.17·5,220.55) 종가 지지",
+  "③ 코스닥 708.47~708.99 종가 지지",
+  "④ 미국의 오픈AI 보도 반응 — 엔비디아·SOX(12/4 현지)",
+  "⑤ 미 11월 고용보고서(12/4 22:30) 반응",
+  "⑥ 외국인 매도 하루로 끝나나 — 현물·비차익 순매수 전환",
+  "⑦ SK하이닉스 1,253,000 / 삼성전자 188,800 종가 지지",
+  "⑧ 방어(음식료·은행) 이틀째 강세 — 하나금융지주",
+  "⑨ 일정: FOMC 12/8~9(현지) · 12/10 동시만기 · 12/11 K200 정기변경"
+ ],
+ "checkpoint_results": [
+  {
+   "item": "① KOSPI 5,565~5,570 종가 돌파",
+   "result": "✕",
+   "evidence": "장중 5,682.55, 종가 5,241.55"
+  },
+  {
+   "item": "② 5,448~5,482 눌림 지지",
+   "result": "✕",
+   "evidence": "종가 이탈"
+  },
+  {
+   "item": "③ 청문회 뒤 美 반도체 흐름",
+   "result": "△",
+   "evidence": "SOX +3.90% 반영 +1.83% 출발, 오후 오픈AI 악재로 무력화"
+  },
+  {
+   "item": "④ ISM 서비스업 반응",
+   "result": "…",
+   "evidence": "수치 확인 못 함"
+  },
+  {
+   "item": "⑤ 반등 피로·외국인 매수 지속",
+   "result": "○",
+   "evidence": "외국인 7거래일 만에 −9,579억"
+  },
+  {
+   "item": "⑥ 전력·원전 유지 또는 차익실현",
+   "result": "○",
+   "evidence": "두산에너빌리티 −9.51%, 전기·가스 −4.17%"
+  },
+  {
+   "item": "⑦ ADR 100% 돌파",
+   "result": "✕",
+   "evidence": "상승 127/하락 759, 수치 2단계 확인"
+  },
+  {
+   "item": "⑧ 야간 약세 시초가 반영",
+   "result": "✕",
+   "evidence": "+1.83% 갭상승"
+  },
+  {
+   "item": "⑨ 12/10 동시만기·12/11 정기변경",
+   "result": "…",
+   "evidence": "일정 대기"
+  }
+ ],
+ "hit_record_cumulative": {
+  "total": 22,
+  "hit": 12,
+  "partial": 3,
+  "miss": 4,
+  "pending": 3,
+  "since": "2026-12-02"
+ },
+ "key_levels": {
+  "kospi_close": 5241.55,
+  "kospi_open": 5619.51,
+  "kospi_high": 5682.55,
+  "kospi_low": 5226.87,
+  "kq_close": 711.39,
+  "kq_high": 759.68,
+  "kq_low": 708.47,
+  "k200_close": null,
+  "stop_release_level": 5348.86,
+  "support_zone": [
+   5220.55,
+   5226.87
+  ],
+  "next_support": [
+   5012.87,
+   4915.68
+  ],
+  "kq_support": [
+   708.47,
+   708.99
+  ]
+ }
+}
