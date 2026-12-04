@@ -126,8 +126,8 @@
   },
   {
    "item": "④ ISM 서비스업 반응",
-   "result": "…",
-   "evidence": "수치 확인 못 함"
+   "result": "△",
+   "evidence": "ISM 서비스업 11월 55.8(예상 54.5), 국내는 오픈AI 보도에 묻힘"
   },
   {
    "item": "⑤ 반등 피로·외국인 매수 지속",
@@ -158,9 +158,9 @@
  "hit_record_cumulative": {
   "total": 22,
   "hit": 12,
-  "partial": 3,
+  "partial": 4,
   "miss": 4,
-  "pending": 3,
+  "pending": 2,
   "since": "2026-12-02"
  },
  "key_levels": {
