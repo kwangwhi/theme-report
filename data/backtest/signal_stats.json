@@ -1,11 +1,11 @@
 {
  "period": {
-  "from": "20260901",
-  "to": "20261127",
+  "from": "20260908",
+  "to": "20261204",
   "days": 60
  },
- "generated_at_kst": "2026-11-28 10:45",
- "events_total": 7196,
+ "generated_at_kst": "2026-12-05 16:50",
+ "events_total": 3804,
  "notes": [
   "가격은 통합(KRX+NXT) 일봉 기준: 종가 = NXT 마감가, 시가 = 통합 시가",
   "후보 선정은 KRX 정규장 기준(KRX Open API)",
@@ -20,52 +20,52 @@
    "label": "기준선: 후보 전체",
    "stats": {
     "gap": {
-     "n": 7196,
-     "mean": 0.07,
-     "median": 0.0,
+     "n": 3804,
+     "mean": -0.02,
+     "median": -0.02,
      "win": 45.4,
-     "worst": -50.0,
-     "best": 51.1
+     "worst": -22.22,
+     "best": 30.0
     },
     "d1": {
-     "n": 7196,
-     "mean": -0.54,
-     "median": -0.84,
-     "win": 42.8,
-     "worst": -69.97,
-     "best": 140.0
+     "n": 3804,
+     "mean": -0.47,
+     "median": -0.47,
+     "win": 44.4,
+     "worst": -69.44,
+     "best": 39.68
     },
     "d5": {
-     "n": 6628,
-     "mean": -2.97,
-     "median": -3.55,
-     "win": 35.7,
-     "worst": -92.63,
-     "best": 270.51
+     "n": 3536,
+     "mean": -1.78,
+     "median": -2.61,
+     "win": 36.6,
+     "worst": -90.8,
+     "best": 270.13
     },
     "open_d5": {
-     "n": 6628,
-     "mean": -2.82,
-     "median": -3.45,
-     "win": 36.2,
-     "worst": -91.97,
+     "n": 3536,
+     "mean": -1.68,
+     "median": -2.36,
+     "win": 38.1,
+     "worst": -90.8,
      "best": 285.69
     },
     "max5": {
-     "n": 6628,
-     "mean": 12.16,
-     "median": 7.46,
-     "win": 89.7,
-     "worst": -29.97,
-     "best": 270.51
+     "n": 3536,
+     "mean": 9.03,
+     "median": 5.05,
+     "win": 88.2,
+     "worst": -11.72,
+     "best": 270.13
     },
     "min5": {
-     "n": 6628,
-     "mean": -11.93,
-     "median": -9.92,
-     "win": 5.3,
-     "worst": -92.63,
-     "best": 51.1
+     "n": 3536,
+     "mean": -9.3,
+     "median": -7.47,
+     "win": 6.4,
+     "worst": -90.8,
+     "best": 30.0
     }
    }
   },
@@ -74,52 +74,52 @@
    "label": "기준선: 당일 +10% 이상 전체",
    "stats": {
     "gap": {
-     "n": 2579,
-     "mean": 1.41,
-     "median": 0.06,
-     "win": 50.1,
-     "worst": -23.96,
-     "best": 51.1
+     "n": 624,
+     "mean": 1.34,
+     "median": 0.18,
+     "win": 52.2,
+     "worst": -19.11,
+     "best": 30.0
     },
     "d1": {
-     "n": 2579,
-     "mean": -0.07,
-     "median": -1.17,
-     "win": 41.8,
-     "worst": -55.35,
-     "best": 75.68
+     "n": 624,
+     "mean": -0.01,
+     "median": -0.86,
+     "win": 43.6,
+     "worst": -29.95,
+     "best": 30.91
     },
     "d5": {
-     "n": 2343,
-     "mean": -2.44,
-     "median": -4.65,
-     "win": 35.2,
-     "worst": -77.74,
-     "best": 270.51
+     "n": 556,
+     "mean": 0.41,
+     "median": -2.6,
+     "win": 40.5,
+     "worst": -60.05,
+     "best": 269.83
     },
     "open_d5": {
-     "n": 2343,
-     "mean": -3.76,
-     "median": -5.09,
-     "win": 33.6,
-     "worst": -77.74,
-     "best": 185.3
+     "n": 556,
+     "mean": -0.95,
+     "median": -2.8,
+     "win": 40.3,
+     "worst": -64.0,
+     "best": 184.7
     },
     "max5": {
-     "n": 2343,
-     "mean": 16.13,
-     "median": 9.5,
-     "win": 91.9,
-     "worst": -13.3,
-     "best": 270.51
+     "n": 556,
+     "mean": 18.25,
+     "median": 9.6,
+     "win": 92.1,
+     "worst": -11.72,
+     "best": 269.83
     },
     "min5": {
-     "n": 2343,
-     "mean": -12.55,
-     "median": -11.22,
-     "win": 5.3,
-     "worst": -77.74,
-     "best": 51.1
+     "n": 556,
+     "mean": -11.15,
+     "median": -8.72,
+     "win": 9.5,
+     "worst": -63.64,
+     "best": 30.0
     }
    }
   },
@@ -129,51 +129,51 @@
    "stats": {
     "gap": {
      "n": 2950,
-     "mean": -0.13,
-     "median": -0.11,
-     "win": 46.1,
+     "mean": -0.14,
+     "median": -0.12,
+     "win": 44.9,
      "worst": -16.75,
-     "best": 17.23
+     "best": 16.3
     },
     "d1": {
      "n": 2950,
-     "mean": -0.76,
-     "median": -0.56,
-     "win": 43.9,
-     "worst": -32.1,
-     "best": 43.62
+     "mean": -0.4,
+     "median": -0.34,
+     "win": 45.3,
+     "worst": -20.41,
+     "best": 29.93
     },
     "d5": {
      "n": 2750,
-     "mean": -4.0,
-     "median": -3.56,
-     "win": 32.4,
-     "worst": -62.88,
-     "best": 57.81
+     "mean": -2.16,
+     "median": -2.57,
+     "win": 35.7,
+     "worst": -42.37,
+     "best": 54.81
     },
     "open_d5": {
      "n": 2750,
-     "mean": -3.73,
-     "median": -3.24,
-     "win": 33.3,
-     "worst": -63.63,
-     "best": 61.84
+     "mean": -1.94,
+     "median": -2.3,
+     "win": 37.2,
+     "worst": -47.65,
+     "best": 54.64
     },
     "max5": {
      "n": 2750,
-     "mean": 7.16,
-     "median": 4.8,
-     "win": 86.9,
-     "worst": -9.24,
-     "best": 74.42
+     "mean": 6.38,
+     "median": 4.19,
+     "win": 87.3,
+     "worst": -8.35,
+     "best": 61.21
     },
     "min5": {
      "n": 2750,
-     "mean": -10.19,
-     "median": -7.94,
-     "win": 4.8,
-     "worst": -64.08,
-     "best": 12.66
+     "mean": -8.36,
+     "median": -6.94,
+     "win": 5.7,
+     "worst": -43.46,
+     "best": 7.61
     }
    }
   },
@@ -182,52 +182,52 @@
    "label": "박스권 돌파",
    "stats": {
     "gap": {
-     "n": 13,
-     "mean": 0.66,
-     "median": -0.73,
-     "win": 30.8,
+     "n": 8,
+     "mean": 0.68,
+     "median": -2.28,
+     "win": 25.0,
      "worst": -10.19,
      "best": 29.98
     },
     "d1": {
-     "n": 13,
-     "mean": -3.79,
-     "median": -3.02,
-     "win": 30.8,
-     "worst": -15.79,
+     "n": 8,
+     "mean": -3.23,
+     "median": -3.63,
+     "win": 25.0,
+     "worst": -13.05,
      "best": 5.95
     },
     "d5": {
-     "n": 13,
-     "mean": 0.34,
-     "median": -4.27,
-     "win": 30.8,
-     "worst": -20.15,
+     "n": 8,
+     "mean": 3.76,
+     "median": -6.0,
+     "win": 25.0,
+     "worst": -14.01,
      "best": 70.58
     },
     "open_d5": {
-     "n": 13,
-     "mean": 0.95,
-     "median": -4.7,
-     "win": 38.5,
+     "n": 8,
+     "mean": 5.06,
+     "median": -5.71,
+     "win": 37.5,
      "worst": -32.18,
      "best": 79.81
     },
     "max5": {
-     "n": 13,
-     "mean": 16.52,
-     "median": 8.53,
-     "win": 92.3,
+     "n": 8,
+     "mean": 20.07,
+     "median": 10.21,
+     "win": 87.5,
      "worst": -0.42,
      "best": 81.24
     },
     "min5": {
-     "n": 13,
-     "mean": -11.38,
-     "median": -9.88,
+     "n": 8,
+     "mean": -12.39,
+     "median": -11.86,
      "win": 0.0,
      "worst": -24.03,
-     "best": -2.29
+     "best": -6.28
     }
    }
   },
@@ -236,52 +236,52 @@
    "label": "골든크로스(하방경직)",
    "stats": {
     "gap": {
-     "n": 225,
-     "mean": 2.65,
-     "median": 0.35,
-     "win": 56.4,
-     "worst": -9.98,
-     "best": 31.52
+     "n": 131,
+     "mean": 1.33,
+     "median": 0.65,
+     "win": 62.6,
+     "worst": -8.03,
+     "best": 29.98
     },
     "d1": {
-     "n": 225,
-     "mean": 0.4,
-     "median": -0.53,
-     "win": 44.0,
-     "worst": -24.63,
-     "best": 30.25
+     "n": 131,
+     "mean": 0.26,
+     "median": -0.19,
+     "win": 47.3,
+     "worst": -16.19,
+     "best": 30.0
     },
     "d5": {
-     "n": 211,
-     "mean": -1.47,
+     "n": 85,
+     "mean": -2.1,
      "median": -2.9,
-     "win": 44.1,
+     "win": 40.0,
      "worst": -47.23,
      "best": 168.46
     },
     "open_d5": {
-     "n": 211,
-     "mean": -3.91,
-     "median": -3.66,
-     "win": 38.9,
+     "n": 85,
+     "mean": -3.43,
+     "median": -2.81,
+     "win": 36.5,
      "worst": -50.0,
      "best": 144.91
     },
     "max5": {
-     "n": 211,
-     "mean": 16.12,
-     "median": 10.73,
-     "win": 90.5,
-     "worst": -9.98,
+     "n": 85,
+     "mean": 12.02,
+     "median": 5.91,
+     "win": 87.1,
+     "worst": -7.32,
      "best": 168.46
     },
     "min5": {
-     "n": 211,
-     "mean": -11.27,
-     "median": -9.58,
-     "win": 6.6,
+     "n": 85,
+     "mean": -10.1,
+     "median": -7.13,
+     "win": 4.7,
      "worst": -50.4,
-     "best": 29.99
+     "best": 11.66
     }
    }
   },
@@ -290,52 +290,52 @@
    "label": "볼린저 상단 돌파",
    "stats": {
     "gap": {
-     "n": 901,
-     "mean": 1.75,
-     "median": 0.1,
-     "win": 51.1,
-     "worst": -15.78,
-     "best": 31.52
+     "n": 268,
+     "mean": 1.5,
+     "median": 0.13,
+     "win": 51.9,
+     "worst": -10.19,
+     "best": 29.98
     },
     "d1": {
-     "n": 901,
-     "mean": 0.04,
-     "median": -1.09,
-     "win": 42.8,
-     "worst": -29.94,
-     "best": 34.11
+     "n": 268,
+     "mean": -0.94,
+     "median": -1.7,
+     "win": 38.1,
+     "worst": -29.84,
+     "best": 30.0
     },
     "d5": {
-     "n": 857,
-     "mean": -1.81,
-     "median": -3.55,
-     "win": 38.4,
-     "worst": -51.96,
+     "n": 226,
+     "mean": -1.59,
+     "median": -3.3,
+     "win": 34.1,
+     "worst": -47.66,
      "best": 206.59
     },
     "open_d5": {
-     "n": 857,
-     "mean": -3.34,
-     "median": -4.42,
-     "win": 34.9,
-     "worst": -52.29,
+     "n": 226,
+     "mean": -3.0,
+     "median": -4.15,
+     "win": 32.3,
+     "worst": -50.0,
      "best": 168.46
     },
     "max5": {
-     "n": 857,
-     "mean": 14.57,
-     "median": 9.2,
-     "win": 92.3,
-     "worst": -13.3,
+     "n": 226,
+     "mean": 13.75,
+     "median": 7.54,
+     "win": 91.2,
+     "worst": -7.32,
      "best": 206.59
     },
     "min5": {
-     "n": 857,
-     "mean": -11.1,
-     "median": -9.93,
-     "win": 5.1,
-     "worst": -52.7,
-     "best": 29.99
+     "n": 226,
+     "mean": -10.78,
+     "median": -8.64,
+     "win": 4.9,
+     "worst": -52.17,
+     "best": 11.79
     }
    }
   },
@@ -344,52 +344,52 @@
    "label": "장기 저항선 돌파",
    "stats": {
     "gap": {
-     "n": 84,
-     "mean": 1.52,
-     "median": -0.18,
-     "win": 35.7,
-     "worst": -5.21,
-     "best": 29.99
+     "n": 31,
+     "mean": 1.65,
+     "median": -0.31,
+     "win": 32.3,
+     "worst": -3.18,
+     "best": 29.98
     },
     "d1": {
-     "n": 84,
-     "mean": 0.79,
-     "median": -0.26,
-     "win": 40.5,
+     "n": 31,
+     "mean": 0.07,
+     "median": -0.72,
+     "win": 29.0,
      "worst": -27.13,
      "best": 30.0
     },
     "d5": {
-     "n": 78,
-     "mean": -3.58,
-     "median": -6.38,
-     "win": 25.6,
+     "n": 30,
+     "mean": -1.94,
+     "median": -7.04,
+     "win": 23.3,
      "worst": -33.81,
      "best": 113.55
     },
     "open_d5": {
-     "n": 78,
-     "mean": -5.14,
+     "n": 30,
+     "mean": -3.54,
      "median": -6.61,
-     "win": 28.2,
-     "worst": -38.59,
+     "win": 26.7,
+     "worst": -34.42,
      "best": 100.91
     },
     "max5": {
-     "n": 78,
-     "mean": 16.23,
-     "median": 8.06,
-     "win": 87.2,
-     "worst": -4.65,
+     "n": 30,
+     "mean": 17.95,
+     "median": 5.76,
+     "win": 83.3,
+     "worst": -2.49,
      "best": 119.52
     },
     "min5": {
-     "n": 78,
-     "mean": -12.35,
-     "median": -13.37,
-     "win": 5.1,
+     "n": 30,
+     "mean": -12.16,
+     "median": -11.23,
+     "win": 3.3,
      "worst": -34.99,
-     "best": 22.84
+     "best": 7.57
     }
    }
   },
@@ -398,52 +398,52 @@
    "label": "장기 저항선 시도",
    "stats": {
     "gap": {
-     "n": 162,
-     "mean": 0.07,
-     "median": 0.0,
-     "win": 48.1,
+     "n": 98,
+     "mean": -0.18,
+     "median": -0.29,
+     "win": 38.8,
      "worst": -8.02,
      "best": 10.65
     },
     "d1": {
-     "n": 162,
-     "mean": -0.21,
-     "median": -0.62,
-     "win": 43.2,
-     "worst": -18.74,
+     "n": 98,
+     "mean": -0.53,
+     "median": -0.97,
+     "win": 38.8,
+     "worst": -17.86,
      "best": 29.93
     },
     "d5": {
-     "n": 156,
-     "mean": -2.99,
-     "median": -3.55,
-     "win": 30.8,
+     "n": 95,
+     "mean": -3.27,
+     "median": -2.96,
+     "win": 27.4,
      "worst": -42.07,
-     "best": 58.92
+     "best": 43.14
     },
     "open_d5": {
-     "n": 156,
-     "mean": -2.97,
-     "median": -3.7,
-     "win": 30.8,
+     "n": 95,
+     "mean": -2.94,
+     "median": -2.75,
+     "win": 32.6,
      "worst": -47.65,
-     "best": 61.84
+     "best": 46.28
     },
     "max5": {
-     "n": 156,
-     "mean": 11.31,
-     "median": 5.68,
-     "win": 91.7,
-     "worst": -2.49,
-     "best": 67.19
+     "n": 95,
+     "mean": 7.97,
+     "median": 3.42,
+     "win": 91.6,
+     "worst": -2.4,
+     "best": 57.14
     },
     "min5": {
-     "n": 156,
-     "mean": -11.18,
-     "median": -9.1,
-     "win": 1.3,
+     "n": 95,
+     "mean": -9.39,
+     "median": -6.86,
+     "win": 0.0,
      "worst": -42.6,
-     "best": 2.62
+     "best": -0.92
     }
    }
   },
@@ -452,52 +452,52 @@
    "label": "첫 상한가",
    "stats": {
     "gap": {
-     "n": 197,
-     "mean": 6.84,
-     "median": 5.26,
-     "win": 74.1,
+     "n": 48,
+     "mean": 6.89,
+     "median": 4.5,
+     "win": 70.8,
      "worst": -11.72,
-     "best": 29.99
+     "best": 29.98
     },
     "d1": {
-     "n": 197,
-     "mean": 1.09,
-     "median": -0.6,
-     "win": 46.7,
-     "worst": -55.35,
-     "best": 30.0
+     "n": 48,
+     "mean": -2.05,
+     "median": -5.38,
+     "win": 37.5,
+     "worst": -27.13,
+     "best": 29.9
     },
     "d5": {
-     "n": 181,
-     "mean": 1.19,
-     "median": -8.03,
-     "win": 35.9,
-     "worst": -42.49,
+     "n": 43,
+     "mean": 1.1,
+     "median": -13.98,
+     "win": 20.9,
+     "worst": -38.08,
      "best": 269.83
     },
     "open_d5": {
-     "n": 181,
-     "mean": -5.84,
-     "median": -10.91,
-     "win": 26.0,
-     "worst": -41.99,
+     "n": 43,
+     "mean": -6.27,
+     "median": -17.35,
+     "win": 11.6,
+     "worst": -39.77,
      "best": 184.7
     },
     "max5": {
-     "n": 181,
-     "mean": 30.49,
-     "median": 20.1,
-     "win": 95.0,
+     "n": 43,
+     "mean": 30.65,
+     "median": 20.07,
+     "win": 88.4,
      "worst": -11.72,
-     "best": 270.45
+     "best": 269.83
     },
     "min5": {
-     "n": 181,
-     "mean": -13.41,
-     "median": -14.56,
-     "win": 15.5,
-     "worst": -44.96,
-     "best": 29.99
+     "n": 43,
+     "mean": -17.56,
+     "median": -18.41,
+     "win": 7.0,
+     "worst": -40.79,
+     "best": 29.9
     }
    }
   },
@@ -506,51 +506,51 @@
    "label": "재상한가",
    "stats": {
     "gap": {
-     "n": 130,
-     "mean": 9.74,
-     "median": 7.3,
-     "win": 80.0,
-     "worst": -23.96,
+     "n": 31,
+     "mean": 11.39,
+     "median": 8.2,
+     "win": 77.4,
+     "worst": -6.43,
      "best": 30.0
     },
     "d1": {
-     "n": 130,
-     "mean": 2.23,
-     "median": -0.15,
-     "win": 44.6,
-     "worst": -44.79,
+     "n": 31,
+     "mean": 3.59,
+     "median": 0.0,
+     "win": 48.4,
+     "worst": -29.95,
      "best": 30.0
     },
     "d5": {
-     "n": 120,
-     "mean": -1.3,
-     "median": -10.8,
-     "win": 35.8,
-     "worst": -66.67,
+     "n": 30,
+     "mean": 6.72,
+     "median": -20.76,
+     "win": 33.3,
+     "worst": -52.04,
      "best": 269.81
     },
     "open_d5": {
-     "n": 120,
-     "mean": -10.53,
-     "median": -15.36,
-     "win": 27.5,
-     "worst": -67.74,
+     "n": 30,
+     "mean": -5.81,
+     "median": -30.02,
+     "win": 33.3,
+     "worst": -59.13,
      "best": 184.52
     },
     "max5": {
-     "n": 120,
-     "mean": 45.25,
-     "median": 28.02,
-     "win": 98.3,
+     "n": 30,
+     "mean": 71.12,
+     "median": 33.3,
+     "win": 93.3,
      "worst": -1.0,
      "best": 269.81
     },
     "min5": {
-     "n": 120,
-     "mean": -17.2,
-     "median": -17.92,
-     "win": 16.7,
-     "worst": -68.23,
+     "n": 30,
+     "mean": -20.42,
+     "median": -23.34,
+     "win": 20.0,
+     "worst": -59.68,
      "best": 30.0
     }
    }
@@ -560,76 +560,58 @@
    "label": "겹친 신호(2개 이상)",
    "stats": {
     "gap": {
-     "n": 324,
-     "mean": 3.93,
-     "median": 0.9,
-     "win": 59.0,
+     "n": 106,
+     "mean": 2.93,
+     "median": 0.58,
+     "win": 57.5,
      "worst": -10.19,
-     "best": 31.52
+     "best": 29.98
     },
     "d1": {
-     "n": 324,
-     "mean": 0.52,
-     "median": -0.44,
-     "win": 45.1,
-     "worst": -29.94,
-     "best": 30.25
+     "n": 106,
+     "mean": -0.66,
+     "median": -1.03,
+     "win": 39.6,
+     "worst": -29.84,
+     "best": 29.9
     },
     "d5": {
-     "n": 307,
-     "mean": -1.67,
-     "median": -4.14,
-     "win": 40.1,
+     "n": 89,
+     "mean": -1.91,
+     "median": -4.65,
+     "win": 36.0,
      "worst": -47.66,
      "best": 206.59
     },
     "open_d5": {
-     "n": 307,
-     "mean": -5.2,
-     "median": -5.84,
-     "win": 33.9,
-     "worst": -52.29,
+     "n": 89,
+     "mean": -4.78,
+     "median": -5.67,
+     "win": 32.6,
+     "worst": -50.0,
      "best": 168.46
     },
     "max5": {
-     "n": 307,
-     "mean": 20.0,
-     "median": 13.46,
-     "win": 92.2,
-     "worst": -9.98,
+     "n": 89,
+     "mean": 19.62,
+     "median": 10.06,
+     "win": 89.9,
+     "worst": -7.32,
      "best": 206.59
     },
     "min5": {
-     "n": 307,
-     "mean": -12.21,
-     "median": -10.94,
-     "win": 9.4,
+     "n": 89,
+     "mean": -12.78,
+     "median": -11.06,
+     "win": 6.7,
      "worst": -52.17,
-     "best": 29.99
+     "best": 11.66
     }
    }
   }
  ],
  "recent_events": {
   "box_breakout": [
-   {
-    "date": "20261117",
-    "name": "오리콤",
-    "market": "KOSDAQ",
-    "rate": 19.01,
-    "flags": [
-     "box_breakout",
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": -0.73,
-     "d1": -15.79,
-     "d5": -20.15,
-     "open_d5": -19.56,
-     "max5": 2.36,
-     "min5": -22.87
-    }
-   },
    {
     "date": "20261116",
     "name": "아남전자",
@@ -645,24 +627,6 @@
      "open_d5": -12.03,
      "max5": -0.42,
      "min5": -14.46
-    }
-   },
-   {
-    "date": "20261112",
-    "name": "JYP Ent.",
-    "market": "KOSDAQ",
-    "rate": 16.54,
-    "flags": [
-     "box_breakout",
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": -1.89,
-     "d1": -1.33,
-     "d5": 4.55,
-     "open_d5": 6.56,
-     "max5": 21.86,
-     "min5": -5.88
     }
    },
    {
@@ -756,23 +720,6 @@
     }
    },
    {
-    "date": "20261016",
-    "name": "피에이치에이",
-    "market": "KOSDAQ",
-    "rate": 12.87,
-    "flags": [
-     "box_breakout"
-    ],
-    "fwd": {
-     "gap": -0.42,
-     "d1": 1.19,
-     "d5": 0.93,
-     "open_d5": 1.37,
-     "max5": 3.06,
-     "min5": -2.29
-    }
-   },
-   {
     "date": "20261001",
     "name": "삼성제약",
     "market": "KOSPI",
@@ -788,42 +735,6 @@
      "open_d5": -9.96,
      "max5": 8.53,
      "min5": -11.06
-    }
-   },
-   {
-    "date": "20260922",
-    "name": "동국생명과학",
-    "market": "KOSDAQ",
-    "rate": 29.98,
-    "flags": [
-     "box_breakout"
-    ],
-    "fwd": {
-     "gap": 5.77,
-     "d1": -9.06,
-     "d5": -6.75,
-     "open_d5": -11.84,
-     "max5": 18.62,
-     "min5": -9.88
-    }
-   },
-   {
-    "date": "20260911",
-    "name": "인바이오",
-    "market": "KOSDAQ",
-    "rate": 12.09,
-    "flags": [
-     "box_breakout",
-     "bollinger_break",
-     "lr_try"
-    ],
-    "fwd": {
-     "gap": 0.45,
-     "d1": 1.57,
-     "d5": -4.27,
-     "open_d5": -4.7,
-     "max5": 8.31,
-     "min5": -7.87
     }
    },
    {
@@ -849,909 +760,834 @@
   ],
   "golden_cross": [
    {
-    "date": "20261126",
-    "name": "실리콘투",
-    "market": "KOSDAQ",
-    "rate": 2.42,
-    "flags": [
-     "golden_cross",
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": -0.33,
-     "d1": 0.33
-    }
-   },
-   {
-    "date": "20261126",
-    "name": "에이치브이엠",
-    "market": "KOSDAQ",
-    "rate": 14.51,
+    "date": "20261203",
+    "name": "삼성전자",
+    "market": "KOSPI",
+    "rate": 2.81,
     "flags": [
      "golden_cross"
     ],
     "fwd": {
-     "gap": -3.34,
-     "d1": 6.19
+     "gap": 3.75,
+     "d1": -4.55
     }
    },
    {
-    "date": "20261126",
-    "name": "인산가",
-    "market": "KOSDAQ",
-    "rate": 11.97,
-    "flags": [
-     "golden_cross",
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": 8.63,
-     "d1": 6.19
-    }
-   },
-   {
-    "date": "20261125",
-    "name": "에이피알",
+    "date": "20261203",
+    "name": "삼성전자우",
     "market": "KOSPI",
-    "rate": 10.82,
-    "flags": [
-     "golden_cross",
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": 0.34,
-     "d1": 11.15
-    }
-   },
-   {
-    "date": "20261125",
-    "name": "KH바텍",
-    "market": "KOSDAQ",
-    "rate": 9.11,
+    "rate": 3.84,
     "flags": [
      "golden_cross"
     ],
     "fwd": {
-     "gap": 2.54,
-     "d1": 6.01
+     "gap": 2.36,
+     "d1": -3.94
     }
    },
    {
-    "date": "20261125",
-    "name": "한국화장품제조",
+    "date": "20261203",
+    "name": "LG씨엔에스",
     "market": "KOSPI",
-    "rate": 11.27,
+    "rate": 20.58,
     "flags": [
      "golden_cross",
      "bollinger_break"
     ],
     "fwd": {
-     "gap": -0.58,
-     "d1": 7.6
+     "gap": 2.69,
+     "d1": -8.82
     }
    },
    {
-    "date": "20261125",
-    "name": "루트K",
-    "market": "KOSDAQ",
-    "rate": 16.47,
+    "date": "20261203",
+    "name": "대덕전자",
+    "market": "KOSPI",
+    "rate": 7.45,
     "flags": [
-     "golden_cross",
-     "bollinger_break"
+     "golden_cross"
+    ],
+    "fwd": {
+     "gap": 1.75,
+     "d1": -6.88
+    }
+   },
+   {
+    "date": "20261203",
+    "name": "이수페타시스",
+    "market": "KOSPI",
+    "rate": 6.53,
+    "flags": [
+     "golden_cross"
+    ],
+    "fwd": {
+     "gap": 1.05,
+     "d1": -8.55
+    }
+   },
+   {
+    "date": "20261203",
+    "name": "한미반도체",
+    "market": "KOSPI",
+    "rate": 3.8,
+    "flags": [
+     "golden_cross"
+    ],
+    "fwd": {
+     "gap": 2.25,
+     "d1": -6.74
+    }
+   },
+   {
+    "date": "20261203",
+    "name": "한화솔루션",
+    "market": "KOSPI",
+    "rate": 5.36,
+    "flags": [
+     "golden_cross"
+    ],
+    "fwd": {
+     "gap": -0.2,
+     "d1": -2.63
+    }
+   },
+   {
+    "date": "20261203",
+    "name": "삼성중공업",
+    "market": "KOSPI",
+    "rate": 2.47,
+    "flags": [
+     "golden_cross"
+    ],
+    "fwd": {
+     "gap": 0.6,
+     "d1": -6.82
+    }
+   },
+   {
+    "date": "20261203",
+    "name": "HD현대중공업",
+    "market": "KOSPI",
+    "rate": 4.21,
+    "flags": [
+     "golden_cross"
     ],
     "fwd": {
      "gap": 0.0,
-     "d1": -4.8
+     "d1": -6.59
     }
    },
    {
-    "date": "20261124",
-    "name": "로보티즈",
-    "market": "KOSDAQ",
-    "rate": 19.51,
+    "date": "20261203",
+    "name": "삼성에스디에스",
+    "market": "KOSPI",
+    "rate": 7.64,
+    "flags": [
+     "golden_cross"
+    ],
+    "fwd": {
+     "gap": 7.08,
+     "d1": 2.79
+    }
+   },
+   {
+    "date": "20261203",
+    "name": "신한지주",
+    "market": "KOSPI",
+    "rate": 0.46,
+    "flags": [
+     "golden_cross"
+    ],
+    "fwd": {
+     "gap": -0.23,
+     "d1": 0.23
+    }
+   },
+   {
+    "date": "20261203",
+    "name": "GS건설",
+    "market": "KOSPI",
+    "rate": 8.92,
+    "flags": [
+     "golden_cross"
+    ],
+    "fwd": {
+     "gap": 0.78,
+     "d1": -1.41
+    }
+   },
+   {
+    "date": "20261203",
+    "name": "HD현대에너지솔루션",
+    "market": "KOSPI",
+    "rate": 14.12,
     "flags": [
      "golden_cross",
      "bollinger_break"
     ],
     "fwd": {
-     "gap": 3.73,
-     "d1": 0.53
+     "gap": -0.44,
+     "d1": -5.44
     }
    },
    {
-    "date": "20261124",
-    "name": "휴림로봇",
-    "market": "KOSDAQ",
-    "rate": 29.9,
+    "date": "20261203",
+    "name": "갤럭시아에스엠",
+    "market": "KOSPI",
+    "rate": 11.66,
     "flags": [
      "golden_cross",
-     "repeat_lu"
+     "bollinger_break"
     ],
     "fwd": {
-     "gap": 0.0,
-     "d1": -0.13
+     "gap": 0.58,
+     "d1": -6.37
     }
    },
    {
-    "date": "20261124",
-    "name": "빅웨이브로보틱스",
-    "market": "KOSDAQ",
-    "rate": -0.69,
-    "flags": [
-     "golden_cross"
-    ],
-    "fwd": {
-     "gap": 3.73,
-     "d1": -3.28
-    }
-   },
-   {
-    "date": "20261124",
-    "name": "로보스타",
-    "market": "KOSDAQ",
-    "rate": 13.46,
-    "flags": [
-     "golden_cross"
-    ],
-    "fwd": {
-     "gap": 0.33,
-     "d1": -1.48
-    }
-   },
-   {
-    "date": "20261124",
-    "name": "리브스메드",
-    "market": "KOSDAQ",
-    "rate": 15.14,
-    "flags": [
-     "golden_cross"
-    ],
-    "fwd": {
-     "gap": 3.27,
-     "d1": -6.76
-    }
-   },
-   {
-    "date": "20261124",
-    "name": "휴림에이텍",
-    "market": "KOSDAQ",
-    "rate": 29.84,
+    "date": "20261203",
+    "name": "한전기술",
+    "market": "KOSPI",
+    "rate": 15.56,
     "flags": [
      "golden_cross",
-     "first_lu"
+     "bollinger_break"
     ],
     "fwd": {
-     "gap": 8.91,
-     "d1": -8.22
+     "gap": 2.67,
+     "d1": -5.59
     }
    },
    {
-    "date": "20261123",
-    "name": "큐로셀",
-    "market": "KOSDAQ",
+    "date": "20261203",
+    "name": "현대로템",
+    "market": "KOSPI",
+    "rate": 10.54,
+    "flags": [
+     "golden_cross"
+    ],
+    "fwd": {
+     "gap": 0.26,
+     "d1": -7.01
+    }
+   },
+   {
+    "date": "20261202",
+    "name": "SK하이닉스",
+    "market": "KOSPI",
+    "rate": 2.46,
+    "flags": [
+     "golden_cross"
+    ],
+    "fwd": {
+     "gap": 1.66,
+     "d1": 5.3
+    }
+   },
+   {
+    "date": "20261202",
+    "name": "삼성전기",
+    "market": "KOSPI",
+    "rate": 5.74,
+    "flags": [
+     "golden_cross"
+    ],
+    "fwd": {
+     "gap": 2.06,
+     "d1": 10.32
+    }
+   },
+   {
+    "date": "20261202",
+    "name": "SK스퀘어",
+    "market": "KOSPI",
+    "rate": 3.85,
+    "flags": [
+     "golden_cross"
+    ],
+    "fwd": {
+     "gap": 1.1,
+     "d1": 4.53
+    }
+   },
+   {
+    "date": "20261202",
+    "name": "대원전선",
+    "market": "KOSPI",
     "rate": 29.95,
     "flags": [
-     "golden_cross"
-    ],
-    "fwd": {
-     "gap": -4.36,
-     "d1": -5.26
-    }
-   },
-   {
-    "date": "20261120",
-    "name": "마녀공장",
-    "market": "KOSDAQ",
-    "rate": 18.66,
-    "flags": [
      "golden_cross",
      "bollinger_break"
     ],
     "fwd": {
-     "gap": 4.33,
-     "d1": -5.26,
-     "d5": 0.7,
-     "open_d5": -3.48,
-     "max5": 9.94,
-     "min5": -8.13
+     "gap": 0.28,
+     "d1": 8.23
     }
    },
    {
-    "date": "20261120",
-    "name": "아틀라스링크",
-    "market": "KOSDAQ",
-    "rate": 13.51,
-    "flags": [
-     "golden_cross"
-    ],
-    "fwd": {
-     "gap": 0.0,
-     "d1": -4.76,
-     "d5": -5.14,
-     "open_d5": -5.14,
-     "max5": 0.0,
-     "min5": -14.52
-    }
-   },
-   {
-    "date": "20261119",
-    "name": "한국화장품",
+    "date": "20261202",
+    "name": "삼성SDI",
     "market": "KOSPI",
-    "rate": 29.98,
+    "rate": -2.11,
     "flags": [
-     "golden_cross",
-     "bollinger_break"
+     "golden_cross"
     ],
     "fwd": {
-     "gap": 2.94,
-     "d1": -2.63,
-     "d5": 14.71,
-     "open_d5": 11.43,
-     "max5": 31.58,
-     "min5": -4.02
+     "gap": 3.15,
+     "d1": 3.7
     }
    },
    {
-    "date": "20261119",
-    "name": "호텔신라",
+    "date": "20261202",
+    "name": "두산",
     "market": "KOSPI",
-    "rate": 10.3,
-    "flags": [
-     "golden_cross",
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": -2.34,
-     "d1": -1.82,
-     "d5": 1.56,
-     "open_d5": 3.99,
-     "max5": 2.47,
-     "min5": -5.59
-    }
-   },
-   {
-    "date": "20261119",
-    "name": "CJ ENM",
-    "market": "KOSDAQ",
-    "rate": 28.11,
+    "rate": 5.19,
     "flags": [
      "golden_cross"
     ],
     "fwd": {
-     "gap": -1.14,
-     "d1": -6.45,
-     "d5": 5.69,
-     "open_d5": 6.91,
-     "max5": 5.88,
-     "min5": -9.68
+     "gap": 0.91,
+     "d1": 13.22
     }
    },
    {
-    "date": "20261119",
-    "name": "캠시스",
-    "market": "KOSDAQ",
-    "rate": 10.71,
-    "flags": [
-     "golden_cross",
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": -3.63,
-     "d1": 0.14,
-     "d5": -10.47,
-     "open_d5": -7.1,
-     "max5": 3.35,
-     "min5": -12.15
-    }
-   },
-   {
-    "date": "20261118",
-    "name": "시선AI",
-    "market": "KOSDAQ",
-    "rate": -10.98,
-    "flags": [
-     "golden_cross"
-    ],
-    "fwd": {
-     "gap": 1.85,
-     "d1": 13.11,
-     "d5": -19.16,
-     "open_d5": -20.63,
-     "max5": 19.5,
-     "min5": -21.68
-    }
-   },
-   {
-    "date": "20261118",
-    "name": "씨엔알리서치",
-    "market": "KOSDAQ",
-    "rate": 14.72,
-    "flags": [
-     "golden_cross",
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": -1.86,
-     "d1": 5.75,
-     "d5": 4.64,
-     "open_d5": 6.62,
-     "max5": 12.99,
-     "min5": -3.34
-    }
-   },
-   {
-    "date": "20261117",
-    "name": "가온칩스",
-    "market": "KOSDAQ",
-    "rate": 8.95,
-    "flags": [
-     "golden_cross"
-    ],
-    "fwd": {
-     "gap": 4.22,
-     "d1": 0.26,
-     "d5": -18.45,
-     "open_d5": -21.74,
-     "max5": 6.06,
-     "min5": -20.03
-    }
-   },
-   {
-    "date": "20261117",
-    "name": "좋은사람들",
-    "market": "KOSDAQ",
-    "rate": 26.56,
-    "flags": [
-     "golden_cross"
-    ],
-    "fwd": {
-     "gap": -4.74,
-     "d1": -8.89,
-     "d5": -40.08,
-     "open_d5": -37.1,
-     "max5": 1.58,
-     "min5": -40.71
-    }
-   },
-   {
-    "date": "20261116",
-    "name": "KB금융",
+    "date": "20261202",
+    "name": "대한전선",
     "market": "KOSPI",
-    "rate": 1.64,
+    "rate": 4.38,
     "flags": [
      "golden_cross"
     ],
     "fwd": {
-     "gap": 0.0,
-     "d1": -3.46,
-     "d5": -10.33,
-     "open_d5": -10.33,
-     "max5": 1.24,
-     "min5": -11.19
+     "gap": 2.53,
+     "d1": 20.76
     }
    },
    {
-    "date": "20261116",
-    "name": "M83",
-    "market": "KOSDAQ",
-    "rate": 29.88,
+    "date": "20261202",
+    "name": "산일전기",
+    "market": "KOSPI",
+    "rate": 9.48,
     "flags": [
-     "golden_cross",
-     "first_lu"
+     "golden_cross"
     ],
     "fwd": {
-     "gap": -1.09,
-     "d1": -14.31,
-     "d5": -16.39,
-     "open_d5": -15.48,
-     "max5": 7.79,
-     "min5": -19.47
+     "gap": 2.08,
+     "d1": 7.44
     }
    },
    {
-    "date": "20261116",
-    "name": "사피엔반도체",
-    "market": "KOSDAQ",
-    "rate": 13.09,
+    "date": "20261202",
+    "name": "두산에너빌리티",
+    "market": "KOSPI",
+    "rate": 0.41,
+    "flags": [
+     "golden_cross"
+    ],
+    "fwd": {
+     "gap": 1.67,
+     "d1": 14.91
+    }
+   },
+   {
+    "date": "20261202",
+    "name": "SK",
+    "market": "KOSPI",
+    "rate": 0.91,
+    "flags": [
+     "golden_cross"
+    ],
+    "fwd": {
+     "gap": 1.1,
+     "d1": 3.68
+    }
+   },
+   {
+    "date": "20261202",
+    "name": "삼성생명",
+    "market": "KOSPI",
+    "rate": 2.0,
+    "flags": [
+     "golden_cross"
+    ],
+    "fwd": {
+     "gap": 0.72,
+     "d1": 0.54
+    }
+   },
+   {
+    "date": "20261202",
+    "name": "삼성물산",
+    "market": "KOSPI",
+    "rate": 1.94,
+    "flags": [
+     "golden_cross"
+    ],
+    "fwd": {
+     "gap": 1.39,
+     "d1": 5.05
+    }
+   },
+   {
+    "date": "20261202",
+    "name": "LS",
+    "market": "KOSPI",
+    "rate": 12.37,
     "flags": [
      "golden_cross",
      "bollinger_break"
     ],
     "fwd": {
-     "gap": -6.4,
-     "d1": -24.63,
-     "d5": -24.14,
-     "open_d5": -18.95,
-     "max5": -6.4,
-     "min5": -36.62
+     "gap": 1.43,
+     "d1": 10.71
     }
    },
    {
-    "date": "20261116",
-    "name": "엔투텍",
-    "market": "KOSDAQ",
-    "rate": 13.18,
+    "date": "20261202",
+    "name": "대원전선우",
+    "market": "KOSPI",
+    "rate": 29.96,
     "flags": [
      "golden_cross",
      "bollinger_break"
     ],
     "fwd": {
-     "gap": 1.01,
-     "d1": 3.97,
-     "d5": -1.08,
-     "open_d5": -2.07,
-     "max5": 11.83,
-     "min5": -7.07
-    }
-   },
-   {
-    "date": "20261116",
-    "name": "원익QnC",
-    "market": "KOSDAQ",
-    "rate": -11.72,
-    "flags": [
-     "golden_cross"
-    ],
-    "fwd": {
-     "gap": -1.57,
-     "d1": -1.96,
-     "d5": -2.94,
-     "open_d5": -1.39,
-     "max5": 6.86,
-     "min5": -7.84
-    }
-   },
-   {
-    "date": "20261116",
-    "name": "지슨",
-    "market": "KOSDAQ",
-    "rate": 29.97,
-    "flags": [
-     "golden_cross"
-    ],
-    "fwd": {
-     "gap": 29.31,
-     "d1": 29.96,
-     "d5": 35.13,
-     "open_d5": 4.5,
-     "max5": 70.26,
-     "min5": 8.19
+     "gap": 0.1,
+     "d1": 22.44
     }
    }
   ],
   "bollinger_break": [
    {
-    "date": "20261126",
-    "name": "미래에셋벤처투자",
-    "market": "KOSDAQ",
-    "rate": 21.57,
+    "date": "20261203",
+    "name": "삼성전기",
+    "market": "KOSPI",
+    "rate": 6.53,
     "flags": [
      "bollinger_break"
     ],
     "fwd": {
-     "gap": 0.41,
-     "d1": 2.07
+     "gap": 2.62,
+     "d1": -8.23
     }
    },
    {
-    "date": "20261126",
-    "name": "스피어",
-    "market": "KOSDAQ",
-    "rate": 18.41,
-    "flags": [
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": -0.21,
-     "d1": 4.72
-    }
-   },
-   {
-    "date": "20261126",
-    "name": "실리콘투",
-    "market": "KOSDAQ",
-    "rate": 2.42,
+    "date": "20261203",
+    "name": "LG씨엔에스",
+    "market": "KOSPI",
+    "rate": 20.58,
     "flags": [
      "golden_cross",
      "bollinger_break"
     ],
     "fwd": {
-     "gap": -0.33,
-     "d1": 0.33
+     "gap": 2.69,
+     "d1": -8.82
     }
    },
    {
-    "date": "20261126",
-    "name": "동양고속",
+    "date": "20261203",
+    "name": "대한전선",
     "market": "KOSPI",
-    "rate": 29.96,
-    "flags": [
-     "bollinger_break",
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 0.45,
-     "d1": 6.89
-    }
-   },
-   {
-    "date": "20261126",
-    "name": "천일고속",
-    "market": "KOSPI",
-    "rate": 29.96,
-    "flags": [
-     "bollinger_break",
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 1.01,
-     "d1": 0.71
-    }
-   },
-   {
-    "date": "20261126",
-    "name": "LIG아큐버",
-    "market": "KOSDAQ",
-    "rate": 13.87,
+    "rate": 17.28,
     "flags": [
      "bollinger_break"
     ],
     "fwd": {
-     "gap": 1.99,
-     "d1": 13.43
+     "gap": 0.84,
+     "d1": -9.22
     }
    },
    {
-    "date": "20261126",
-    "name": "나노팀",
-    "market": "KOSDAQ",
-    "rate": 29.9,
+    "date": "20261203",
+    "name": "두산에너빌리티",
+    "market": "KOSPI",
+    "rate": 12.32,
     "flags": [
-     "bollinger_break",
-     "first_lu"
+     "bollinger_break"
+    ],
+    "fwd": {
+     "gap": 1.45,
+     "d1": -8.35
+    }
+   },
+   {
+    "date": "20261203",
+    "name": "LG전자",
+    "market": "KOSPI",
+    "rate": 8.11,
+    "flags": [
+     "bollinger_break"
     ],
     "fwd": {
      "gap": 0.62,
-     "d1": 0.47
+     "d1": -5.29
     }
    },
    {
-    "date": "20261126",
-    "name": "보로노이",
-    "market": "KOSDAQ",
-    "rate": 18.17,
-    "flags": [
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": 0.64,
-     "d1": 8.66
-    }
-   },
-   {
-    "date": "20261126",
-    "name": "쓰리빌리언",
-    "market": "KOSDAQ",
-    "rate": 15.19,
-    "flags": [
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": 4.31,
-     "d1": 1.75
-    }
-   },
-   {
-    "date": "20261126",
-    "name": "알지노믹스",
-    "market": "KOSDAQ",
-    "rate": 14.98,
-    "flags": [
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": 0.4,
-     "d1": 8.5
-    }
-   },
-   {
-    "date": "20261126",
-    "name": "와이즈버즈",
-    "market": "KOSDAQ",
-    "rate": 13.57,
-    "flags": [
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": 0.13,
-     "d1": 7.13
-    }
-   },
-   {
-    "date": "20261126",
-    "name": "윙스풋",
-    "market": "KOSDAQ",
-    "rate": 29.94,
-    "flags": [
-     "bollinger_break",
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": 29.85,
-     "d1": -5.97
-    }
-   },
-   {
-    "date": "20261126",
-    "name": "인산가",
-    "market": "KOSDAQ",
-    "rate": 11.97,
-    "flags": [
-     "golden_cross",
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": 8.63,
-     "d1": 6.19
-    }
-   },
-   {
-    "date": "20261126",
-    "name": "진코스텍",
-    "market": "KOSDAQ",
-    "rate": 30.0,
-    "flags": [
-     "bollinger_break",
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 2.2,
-     "d1": 3.94
-    }
-   },
-   {
-    "date": "20261126",
-    "name": "케이엠더블유",
-    "market": "KOSDAQ",
-    "rate": 11.58,
-    "flags": [
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": 1.16,
-     "d1": 18.79
-    }
-   },
-   {
-    "date": "20261126",
-    "name": "타임X AI",
-    "market": "KOSDAQ",
-    "rate": 18.81,
-    "flags": [
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": 2.35,
-     "d1": 12.51
-    }
-   },
-   {
-    "date": "20261125",
-    "name": "안랩",
-    "market": "KOSDAQ",
-    "rate": 29.96,
-    "flags": [
-     "bollinger_break",
-     "lr_break",
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": -2.03,
-     "d1": 3.42
-    }
-   },
-   {
-    "date": "20261125",
-    "name": "에이피알",
+    "date": "20261203",
+    "name": "한화에어로스페이스",
     "market": "KOSPI",
-    "rate": 10.82,
+    "rate": 8.06,
     "flags": [
-     "golden_cross",
      "bollinger_break"
     ],
     "fwd": {
-     "gap": 0.34,
-     "d1": 11.15
+     "gap": 2.13,
+     "d1": -2.93
     }
    },
    {
-    "date": "20261125",
-    "name": "아모레퍼시픽",
+    "date": "20261203",
+    "name": "두산",
     "market": "KOSPI",
-    "rate": 5.72,
+    "rate": 10.01,
     "flags": [
      "bollinger_break"
     ],
     "fwd": {
-     "gap": 0.61,
-     "d1": 0.0
+     "gap": 1.74,
+     "d1": -9.53
     }
    },
    {
-    "date": "20261125",
-    "name": "다올투자증권",
+    "date": "20261203",
+    "name": "산일전기",
     "market": "KOSPI",
-    "rate": 25.94,
+    "rate": 5.96,
     "flags": [
      "bollinger_break"
     ],
     "fwd": {
-     "gap": -1.72,
-     "d1": 1.06
+     "gap": 0.8,
+     "d1": -8.19
     }
    },
    {
-    "date": "20261125",
-    "name": "코스맥스",
+    "date": "20261203",
+    "name": "미래에셋증권",
     "market": "KOSPI",
-    "rate": 12.18,
+    "rate": 8.46,
     "flags": [
-     "bollinger_break",
-     "lr_break"
+     "bollinger_break"
     ],
     "fwd": {
-     "gap": -0.76,
-     "d1": 4.25
+     "gap": -0.54,
+     "d1": -5.95
     }
    },
    {
-    "date": "20261125",
-    "name": "한국화장품제조",
+    "date": "20261203",
+    "name": "LG이노텍",
     "market": "KOSPI",
-    "rate": 11.27,
+    "rate": 7.4,
     "flags": [
-     "golden_cross",
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": -0.58,
-     "d1": 7.6
-    }
-   },
-   {
-    "date": "20261125",
-    "name": "TPC로보틱스",
-    "market": "KOSDAQ",
-    "rate": 29.99,
-    "flags": [
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": 19.82,
-     "d1": -3.14
-    }
-   },
-   {
-    "date": "20261125",
-    "name": "루트K",
-    "market": "KOSDAQ",
-    "rate": 16.47,
-    "flags": [
-     "golden_cross",
      "bollinger_break"
     ],
     "fwd": {
      "gap": 0.0,
-     "d1": -4.8
+     "d1": -7.37
     }
    },
    {
-    "date": "20261125",
-    "name": "뷰티스킨",
-    "market": "KOSDAQ",
-    "rate": 29.9,
+    "date": "20261203",
+    "name": "대우건설",
+    "market": "KOSPI",
+    "rate": 7.02,
     "flags": [
      "bollinger_break"
     ],
     "fwd": {
-     "gap": -2.26,
-     "d1": -4.52
+     "gap": 0.48,
+     "d1": -6.34
     }
    },
    {
-    "date": "20261125",
-    "name": "이글루",
-    "market": "KOSDAQ",
-    "rate": 13.28,
+    "date": "20261203",
+    "name": "SK",
+    "market": "KOSPI",
+    "rate": 2.89,
     "flags": [
      "bollinger_break"
     ],
     "fwd": {
-     "gap": -3.1,
-     "d1": -1.97
+     "gap": 3.2,
+     "d1": -0.36
     }
    },
    {
-    "date": "20261125",
-    "name": "제닉",
-    "market": "KOSDAQ",
-    "rate": 10.86,
-    "flags": [
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": -0.64,
-     "d1": 4.4
-    }
-   },
-   {
-    "date": "20261125",
-    "name": "지아이이노베이션",
-    "market": "KOSDAQ",
-    "rate": 15.91,
-    "flags": [
-     "bollinger_break"
-    ],
-    "fwd": {
-     "gap": 2.38,
-     "d1": 1.55
-    }
-   },
-   {
-    "date": "20261125",
-    "name": "파수AI",
-    "market": "KOSDAQ",
-    "rate": 29.95,
-    "flags": [
-     "bollinger_break",
-     "lr_break",
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 1.59,
-     "d1": 4.11
-    }
-   },
-   {
-    "date": "20261124",
-    "name": "로보티즈",
-    "market": "KOSDAQ",
-    "rate": 19.51,
+    "date": "20261203",
+    "name": "HD현대에너지솔루션",
+    "market": "KOSPI",
+    "rate": 14.12,
     "flags": [
      "golden_cross",
      "bollinger_break"
     ],
     "fwd": {
-     "gap": 3.73,
-     "d1": 0.53
+     "gap": -0.44,
+     "d1": -5.44
+    }
+   },
+   {
+    "date": "20261203",
+    "name": "갤럭시아에스엠",
+    "market": "KOSPI",
+    "rate": 11.66,
+    "flags": [
+     "golden_cross",
+     "bollinger_break"
+    ],
+    "fwd": {
+     "gap": 0.58,
+     "d1": -6.37
+    }
+   },
+   {
+    "date": "20261203",
+    "name": "두산퓨얼셀",
+    "market": "KOSPI",
+    "rate": 12.07,
+    "flags": [
+     "bollinger_break"
+    ],
+    "fwd": {
+     "gap": -0.3,
+     "d1": -9.09
+    }
+   },
+   {
+    "date": "20261203",
+    "name": "무림P&P",
+    "market": "KOSPI",
+    "rate": 12.83,
+    "flags": [
+     "bollinger_break"
+    ],
+    "fwd": {
+     "gap": 0.65,
+     "d1": -3.18
+    }
+   },
+   {
+    "date": "20261203",
+    "name": "티엠씨",
+    "market": "KOSPI",
+    "rate": 10.43,
+    "flags": [
+     "bollinger_break"
+    ],
+    "fwd": {
+     "gap": 1.08,
+     "d1": -5.28
+    }
+   },
+   {
+    "date": "20261203",
+    "name": "한전기술",
+    "market": "KOSPI",
+    "rate": 15.56,
+    "flags": [
+     "golden_cross",
+     "bollinger_break"
+    ],
+    "fwd": {
+     "gap": 2.67,
+     "d1": -5.59
+    }
+   },
+   {
+    "date": "20261202",
+    "name": "대원전선",
+    "market": "KOSPI",
+    "rate": 29.95,
+    "flags": [
+     "golden_cross",
+     "bollinger_break"
+    ],
+    "fwd": {
+     "gap": 0.28,
+     "d1": 8.23
+    }
+   },
+   {
+    "date": "20261202",
+    "name": "LS ELECTRIC",
+    "market": "KOSPI",
+    "rate": 7.36,
+    "flags": [
+     "bollinger_break"
+    ],
+    "fwd": {
+     "gap": 1.4,
+     "d1": 15.54
+    }
+   },
+   {
+    "date": "20261202",
+    "name": "LS",
+    "market": "KOSPI",
+    "rate": 12.37,
+    "flags": [
+     "golden_cross",
+     "bollinger_break"
+    ],
+    "fwd": {
+     "gap": 1.43,
+     "d1": 10.71
+    }
+   },
+   {
+    "date": "20261202",
+    "name": "계양전기",
+    "market": "KOSPI",
+    "rate": 16.61,
+    "flags": [
+     "bollinger_break"
+    ],
+    "fwd": {
+     "gap": 0.0,
+     "d1": 1.09
+    }
+   },
+   {
+    "date": "20261202",
+    "name": "고려제강",
+    "market": "KOSPI",
+    "rate": 16.09,
+    "flags": [
+     "bollinger_break"
+    ],
+    "fwd": {
+     "gap": -4.31,
+     "d1": -3.37
+    }
+   },
+   {
+    "date": "20261202",
+    "name": "대원전선우",
+    "market": "KOSPI",
+    "rate": 29.96,
+    "flags": [
+     "golden_cross",
+     "bollinger_break"
+    ],
+    "fwd": {
+     "gap": 0.1,
+     "d1": 22.44
+    }
+   },
+   {
+    "date": "20261202",
+    "name": "선도전기",
+    "market": "KOSPI",
+    "rate": 30.0,
+    "flags": [
+     "golden_cross",
+     "bollinger_break"
+    ],
+    "fwd": {
+     "gap": -5.98,
+     "d1": 0.49
+    }
+   },
+   {
+    "date": "20261201",
+    "name": "에이피알",
+    "market": "KOSPI",
+    "rate": 6.85,
+    "flags": [
+     "bollinger_break"
+    ],
+    "fwd": {
+     "gap": 0.15,
+     "d1": 0.61
+    }
+   },
+   {
+    "date": "20261201",
+    "name": "효성중공업",
+    "market": "KOSPI",
+    "rate": 4.75,
+    "flags": [
+     "golden_cross",
+     "bollinger_break"
+    ],
+    "fwd": {
+     "gap": 3.99,
+     "d1": 3.74
+    }
+   },
+   {
+    "date": "20261201",
+    "name": "SK",
+    "market": "KOSPI",
+    "rate": 4.17,
+    "flags": [
+     "bollinger_break"
+    ],
+    "fwd": {
+     "gap": 0.72,
+     "d1": -1.81
+    }
+   },
+   {
+    "date": "20261201",
+    "name": "HD현대일렉트릭",
+    "market": "KOSPI",
+    "rate": 5.96,
+    "flags": [
+     "bollinger_break"
+    ],
+    "fwd": {
+     "gap": 0.51,
+     "d1": -1.32
+    }
+   },
+   {
+    "date": "20261201",
+    "name": "삼성생명",
+    "market": "KOSPI",
+    "rate": 4.97,
+    "flags": [
+     "bollinger_break"
+    ],
+    "fwd": {
+     "gap": 0.36,
+     "d1": 0.18
     }
    }
   ],
   "lr_break": [
    {
-    "date": "20261126",
-    "name": "안랩",
-    "market": "KOSDAQ",
-    "rate": 4.18,
+    "date": "20261130",
+    "name": "한진칼",
+    "market": "KOSPI",
+    "rate": 9.11,
     "flags": [
+     "bollinger_break",
      "lr_break"
     ],
     "fwd": {
-     "gap": 2.39,
-     "d1": 6.55
+     "gap": 0.36,
+     "d1": -1.82
     }
    },
    {
-    "date": "20261126",
-    "name": "파수AI",
-    "market": "KOSDAQ",
-    "rate": 0.66,
+    "date": "20261127",
+    "name": "한진칼",
+    "market": "KOSPI",
+    "rate": 4.55,
     "flags": [
      "lr_break"
     ],
     "fwd": {
-     "gap": 0.0,
-     "d1": -0.13
+     "gap": -0.2,
+     "d1": 8.5,
+     "d5": -12.85,
+     "open_d5": -12.67,
+     "max5": 15.02,
+     "min5": -15.81
     }
    },
    {
@@ -1764,22 +1600,11 @@
     ],
     "fwd": {
      "gap": -2.33,
-     "d1": -8.59
-    }
-   },
-   {
-    "date": "20261125",
-    "name": "안랩",
-    "market": "KOSDAQ",
-    "rate": 29.96,
-    "flags": [
-     "bollinger_break",
-     "lr_break",
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": -2.03,
-     "d1": 3.42
+     "d1": -8.59,
+     "d5": -2.91,
+     "open_d5": -0.6,
+     "max5": -1.31,
+     "min5": -10.92
     }
    },
    {
@@ -1793,22 +1618,11 @@
     ],
     "fwd": {
      "gap": -0.76,
-     "d1": 4.25
-    }
-   },
-   {
-    "date": "20261125",
-    "name": "파수AI",
-    "market": "KOSDAQ",
-    "rate": 29.95,
-    "flags": [
-     "bollinger_break",
-     "lr_break",
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 1.59,
-     "d1": 4.11
+     "d1": 4.25,
+     "d5": 2.58,
+     "open_d5": 3.36,
+     "max5": 5.61,
+     "min5": -7.13
     }
    },
    {
@@ -1900,23 +1714,6 @@
     }
    },
    {
-    "date": "20261112",
-    "name": "에스텍",
-    "market": "KOSDAQ",
-    "rate": 19.83,
-    "flags": [
-     "lr_break"
-    ],
-    "fwd": {
-     "gap": 0.0,
-     "d1": 0.21,
-     "d5": 0.21,
-     "open_d5": 0.21,
-     "max5": 1.05,
-     "min5": 0.0
-    }
-   },
-   {
     "date": "20261111",
     "name": "NHN",
     "market": "KOSPI",
@@ -1931,42 +1728,6 @@
      "open_d5": -7.8,
      "max5": -2.49,
      "min5": -18.56
-    }
-   },
-   {
-    "date": "20261111",
-    "name": "에스텍",
-    "market": "KOSDAQ",
-    "rate": 29.97,
-    "flags": [
-     "lr_break",
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 19.83,
-     "d1": 19.83,
-     "d5": 20.59,
-     "open_d5": 0.63,
-     "max5": 21.09,
-     "min5": 19.83
-    }
-   },
-   {
-    "date": "20261111",
-    "name": "타이거일렉",
-    "market": "KOSDAQ",
-    "rate": 18.34,
-    "flags": [
-     "bollinger_break",
-     "lr_break"
-    ],
-    "fwd": {
-     "gap": 3.52,
-     "d1": 7.69,
-     "d5": -11.77,
-     "open_d5": -14.77,
-     "max5": 11.21,
-     "min5": -21.96
     }
    },
    {
@@ -2041,23 +1802,6 @@
    },
    {
     "date": "20261109",
-    "name": "대한항공우",
-    "market": "KOSPI",
-    "rate": 29.87,
-    "flags": [
-     "lr_break"
-    ],
-    "fwd": {
-     "gap": 29.98,
-     "d1": 29.98,
-     "d5": -10.39,
-     "open_d5": -31.06,
-     "max5": 61.84,
-     "min5": -15.5
-    }
-   },
-   {
-    "date": "20261109",
     "name": "아시아나IDT",
     "market": "KOSPI",
     "rate": 29.99,
@@ -2072,6 +1816,23 @@
      "open_d5": -22.43,
      "max5": 29.94,
      "min5": -11.25
+    }
+   },
+   {
+    "date": "20261109",
+    "name": "대한항공우",
+    "market": "KOSPI",
+    "rate": 29.87,
+    "flags": [
+     "lr_break"
+    ],
+    "fwd": {
+     "gap": 29.98,
+     "d1": 29.98,
+     "d5": -10.39,
+     "open_d5": -31.06,
+     "max5": 61.84,
+     "min5": -15.5
     }
    },
    {
@@ -2180,60 +1941,202 @@
     }
    },
    {
-    "date": "20261030",
-    "name": "안랩",
-    "market": "KOSDAQ",
-    "rate": 17.98,
+    "date": "20261022",
+    "name": "유니퀘스트",
+    "market": "KOSPI",
+    "rate": 14.58,
     "flags": [
      "bollinger_break",
      "lr_break"
     ],
     "fwd": {
-     "gap": -0.25,
-     "d1": -4.29,
-     "d5": -16.18,
-     "open_d5": -15.98,
-     "max5": 13.38,
-     "min5": -26.42
+     "gap": -2.91,
+     "d1": -8.32,
+     "d5": 1.0,
+     "open_d5": 4.03,
+     "max5": 2.0,
+     "min5": -13.39
     }
    },
    {
-    "date": "20261029",
-    "name": "아스플로",
-    "market": "KOSDAQ",
-    "rate": 12.46,
+    "date": "20261019",
+    "name": "에스엠벡셀",
+    "market": "KOSPI",
+    "rate": 29.9,
+    "flags": [
+     "lr_break"
+    ],
+    "fwd": {
+     "gap": 0.12,
+     "d1": -4.58,
+     "d5": -24.01,
+     "open_d5": -24.1,
+     "max5": 2.72,
+     "min5": -25.99
+    }
+   },
+   {
+    "date": "20261014",
+    "name": "팬오션",
+    "market": "KOSPI",
+    "rate": 10.53,
+    "flags": [
+     "lr_break"
+    ],
+    "fwd": {
+     "gap": -3.18,
+     "d1": -6.92,
+     "d5": -9.82,
+     "open_d5": -6.86,
+     "max5": 8.3,
+     "min5": -14.11
+    }
+   },
+   {
+    "date": "20261001",
+    "name": "디아이",
+    "market": "KOSPI",
+    "rate": 13.08,
     "flags": [
      "bollinger_break",
      "lr_break"
     ],
     "fwd": {
-     "gap": -0.42,
-     "d1": -15.62,
-     "d5": -27.62,
-     "open_d5": -27.31,
-     "max5": -0.14,
-     "min5": -30.68
+     "gap": -3.06,
+     "d1": 0.0,
+     "d5": 0.35,
+     "open_d5": 3.52,
+     "max5": 7.88,
+     "min5": -4.94
     }
    },
    {
-    "date": "20261029",
-    "name": "케이아이엔엑스",
-    "market": "KOSDAQ",
-    "rate": 13.28,
+    "date": "20261001",
+    "name": "한국공항",
+    "market": "KOSPI",
+    "rate": 10.65,
     "flags": [
      "lr_break"
     ],
     "fwd": {
-     "gap": -0.17,
-     "d1": -0.34,
-     "d5": -0.62,
-     "open_d5": -0.45,
-     "max5": 1.47,
-     "min5": -1.36
+     "gap": -0.79,
+     "d1": -3.74,
+     "d5": -7.29,
+     "open_d5": -6.55,
+     "max5": -0.79,
+     "min5": -7.78
+    }
+   },
+   {
+    "date": "20260922",
+    "name": "대한항공",
+    "market": "KOSPI",
+    "rate": 8.84,
+    "flags": [
+     "bollinger_break",
+     "lr_break"
+    ],
+    "fwd": {
+     "gap": -0.47,
+     "d1": -0.47,
+     "d5": -1.9,
+     "open_d5": -1.43,
+     "max5": 2.69,
+     "min5": -2.69
+    }
+   },
+   {
+    "date": "20260914",
+    "name": "키다리스튜디오",
+    "market": "KOSPI",
+    "rate": 11.11,
+    "flags": [
+     "lr_break"
+    ],
+    "fwd": {
+     "gap": -0.11,
+     "d1": -0.44,
+     "d5": -6.78,
+     "open_d5": -6.67,
+     "max5": 5.0,
+     "min5": -15.78
+    }
+   },
+   {
+    "date": "20260911",
+    "name": "한국화장품제조",
+    "market": "KOSPI",
+    "rate": 19.38,
+    "flags": [
+     "lr_break"
+    ],
+    "fwd": {
+     "gap": 2.48,
+     "d1": -7.45,
+     "d5": -0.7,
+     "open_d5": -3.11,
+     "max5": 14.0,
+     "min5": -8.66
     }
    }
   ],
   "lr_try": [
+   {
+    "date": "20261203",
+    "name": "진양화학",
+    "market": "KOSPI",
+    "rate": 17.58,
+    "flags": [
+     "lr_try"
+    ],
+    "fwd": {
+     "gap": 2.6,
+     "d1": -5.39
+    }
+   },
+   {
+    "date": "20261202",
+    "name": "한진칼",
+    "market": "KOSPI",
+    "rate": 1.86,
+    "flags": [
+     "lr_try"
+    ],
+    "fwd": {
+     "gap": 0.36,
+     "d1": -3.64
+    }
+   },
+   {
+    "date": "20261201",
+    "name": "한진칼",
+    "market": "KOSPI",
+    "rate": -2.36,
+    "flags": [
+     "lr_try"
+    ],
+    "fwd": {
+     "gap": 0.37,
+     "d1": 2.04
+    }
+   },
+   {
+    "date": "20261127",
+    "name": "코스맥스",
+    "market": "KOSPI",
+    "rate": -6.39,
+    "flags": [
+     "lr_try"
+    ],
+    "fwd": {
+     "gap": -0.64,
+     "d1": 2.71,
+     "d5": 4.14,
+     "open_d5": 4.81,
+     "max5": 8.92,
+     "min5": -2.55
+    }
+   },
    {
     "date": "20261126",
     "name": "한진칼",
@@ -2244,20 +2147,11 @@
     ],
     "fwd": {
      "gap": -0.62,
-     "d1": 3.9
-    }
-   },
-   {
-    "date": "20261125",
-    "name": "지니언스",
-    "market": "KOSDAQ",
-    "rate": 18.79,
-    "flags": [
-     "lr_try"
-    ],
-    "fwd": {
-     "gap": -3.47,
-     "d1": -3.95
+     "d1": 3.9,
+     "d5": 8.83,
+     "open_d5": 9.5,
+     "max5": 19.51,
+     "min5": -1.85
     }
    },
    {
@@ -2270,33 +2164,11 @@
     ],
     "fwd": {
      "gap": -1.43,
-     "d1": -0.61
-    }
-   },
-   {
-    "date": "20261125",
-    "name": "코스리거글로벌",
-    "market": "KOSDAQ",
-    "rate": 19.77,
-    "flags": [
-     "lr_try"
-    ],
-    "fwd": {
-     "gap": 8.17,
-     "d1": -2.17
-    }
-   },
-   {
-    "date": "20261124",
-    "name": "심텍홀딩스",
-    "market": "KOSDAQ",
-    "rate": 12.74,
-    "flags": [
-     "lr_try"
-    ],
-    "fwd": {
-     "gap": -0.64,
-     "d1": -10.97
+     "d1": -0.61,
+     "d5": 12.24,
+     "open_d5": 13.87,
+     "max5": 18.78,
+     "min5": -4.69
     }
    },
    {
@@ -2309,7 +2181,11 @@
     ],
     "fwd": {
      "gap": -0.92,
-     "d1": 4.85
+     "d1": 4.85,
+     "d5": 26.79,
+     "open_d5": 27.97,
+     "max5": 29.1,
+     "min5": -0.92
     }
    },
    {
@@ -2347,23 +2223,6 @@
     }
    },
    {
-    "date": "20261120",
-    "name": "엘디티",
-    "market": "KOSDAQ",
-    "rate": -13.55,
-    "flags": [
-     "lr_try"
-    ],
-    "fwd": {
-     "gap": -5.59,
-     "d1": -14.3,
-     "d5": -32.96,
-     "open_d5": -28.99,
-     "max5": 1.64,
-     "min5": -35.26
-    }
-   },
-   {
     "date": "20261119",
     "name": "대한항공",
     "market": "KOSPI",
@@ -2381,23 +2240,6 @@
     }
    },
    {
-    "date": "20261119",
-    "name": "파수AI",
-    "market": "KOSDAQ",
-    "rate": 13.97,
-    "flags": [
-     "lr_try"
-    ],
-    "fwd": {
-     "gap": -0.48,
-     "d1": 4.49,
-     "d5": 26.16,
-     "open_d5": 26.77,
-     "max5": 41.25,
-     "min5": -10.75
-    }
-   },
-   {
     "date": "20261118",
     "name": "삼성E&A",
     "market": "KOSPI",
@@ -2412,23 +2254,6 @@
      "open_d5": -10.06,
      "max5": 1.72,
      "min5": -17.19
-    }
-   },
-   {
-    "date": "20261118",
-    "name": "지니언스",
-    "market": "KOSDAQ",
-    "rate": 5.05,
-    "flags": [
-     "lr_try"
-    ],
-    "fwd": {
-     "gap": 4.17,
-     "d1": 7.23,
-     "d5": 16.13,
-     "open_d5": 11.48,
-     "max5": 26.29,
-     "min5": -7.93
     }
    },
    {
@@ -2467,40 +2292,6 @@
    },
    {
     "date": "20261117",
-    "name": "지니언스",
-    "market": "KOSDAQ",
-    "rate": 6.4,
-    "flags": [
-     "lr_try"
-    ],
-    "fwd": {
-     "gap": 1.5,
-     "d1": -1.78,
-     "d5": -5.74,
-     "open_d5": -7.13,
-     "max5": 22.95,
-     "min5": -9.56
-    }
-   },
-   {
-    "date": "20261117",
-    "name": "아리바이오랩",
-    "market": "KOSDAQ",
-    "rate": -29.95,
-    "flags": [
-     "lr_try"
-    ],
-    "fwd": {
-     "gap": 3.68,
-     "d1": 14.63,
-     "d5": -18.2,
-     "open_d5": -21.11,
-     "max5": 39.76,
-     "min5": -20.48
-    }
-   },
-   {
-    "date": "20261117",
     "name": "대한항공",
     "market": "KOSPI",
     "rate": 0.79,
@@ -2535,23 +2326,6 @@
    },
    {
     "date": "20261116",
-    "name": "지니언스",
-    "market": "KOSDAQ",
-    "rate": 0.29,
-    "flags": [
-     "lr_try"
-    ],
-    "fwd": {
-     "gap": -1.01,
-     "d1": 5.32,
-     "d5": 2.45,
-     "open_d5": 3.49,
-     "max5": 29.5,
-     "min5": -6.91
-    }
-   },
-   {
-    "date": "20261116",
     "name": "대한항공",
     "market": "KOSPI",
     "rate": 0.48,
@@ -2565,23 +2339,6 @@
      "open_d5": -4.7,
      "max5": 3.94,
      "min5": -5.52
-    }
-   },
-   {
-    "date": "20261116",
-    "name": "아스플로",
-    "market": "KOSDAQ",
-    "rate": -16.71,
-    "flags": [
-     "lr_try"
-    ],
-    "fwd": {
-     "gap": -3.17,
-     "d1": -10.11,
-     "d5": -13.88,
-     "open_d5": -11.06,
-     "max5": -2.26,
-     "min5": -24.89
     }
    },
    {
@@ -2603,37 +2360,19 @@
    },
    {
     "date": "20261113",
-    "name": "지니언스",
-    "market": "KOSDAQ",
-    "rate": 9.41,
+    "name": "대한항공",
+    "market": "KOSPI",
+    "rate": -0.32,
     "flags": [
      "lr_try"
     ],
     "fwd": {
-     "gap": 2.2,
-     "d1": 1.76,
-     "d5": 0.73,
-     "open_d5": -1.43,
-     "max5": 31.77,
-     "min5": -5.86
-    }
-   },
-   {
-    "date": "20261113",
-    "name": "엑시콘",
-    "market": "KOSDAQ",
-    "rate": 6.2,
-    "flags": [
-     "golden_cross",
-     "lr_try"
-    ],
-    "fwd": {
-     "gap": -0.8,
-     "d1": -11.2,
-     "d5": -20.08,
-     "open_d5": -19.44,
-     "max5": -0.8,
-     "min5": -24.72
+     "gap": -0.32,
+     "d1": 0.32,
+     "d5": -0.95,
+     "open_d5": -0.63,
+     "max5": 4.27,
+     "min5": -2.85
     }
    },
    {
@@ -2721,9 +2460,199 @@
      "max5": 39.95,
      "min5": -4.07
     }
+   },
+   {
+    "date": "20261111",
+    "name": "한진칼",
+    "market": "KOSPI",
+    "rate": -14.64,
+    "flags": [
+     "lr_try"
+    ],
+    "fwd": {
+     "gap": 1.83,
+     "d1": 0.92,
+     "d5": 13.4,
+     "open_d5": 11.36,
+     "max5": 16.72,
+     "min5": -5.25
+    }
+   },
+   {
+    "date": "20261111",
+    "name": "삼성E&A",
+    "market": "KOSPI",
+    "rate": 2.79,
+    "flags": [
+     "lr_try"
+    ],
+    "fwd": {
+     "gap": -0.9,
+     "d1": -1.35,
+     "d5": -3.9,
+     "open_d5": -3.03,
+     "max5": 5.56,
+     "min5": -7.66
+    }
+   },
+   {
+    "date": "20261111",
+    "name": "한진칼우",
+    "market": "KOSPI",
+    "rate": -2.67,
+    "flags": [
+     "lr_try"
+    ],
+    "fwd": {
+     "gap": 6.97,
+     "d1": 29.93,
+     "d5": -18.94,
+     "open_d5": -24.22,
+     "max5": 51.13,
+     "min5": -25.42
+    }
+   },
+   {
+    "date": "20261111",
+    "name": "대한항공",
+    "market": "KOSPI",
+    "rate": -2.93,
+    "flags": [
+     "lr_try"
+    ],
+    "fwd": {
+     "gap": -0.95,
+     "d1": 0.48,
+     "d5": 0.0,
+     "open_d5": 0.96,
+     "max5": 2.38,
+     "min5": -3.8
+    }
+   },
+   {
+    "date": "20261111",
+    "name": "대한항공우",
+    "market": "KOSPI",
+    "rate": -24.77,
+    "flags": [
+     "lr_try"
+    ],
+    "fwd": {
+     "gap": 1.98,
+     "d1": 19.06,
+     "d5": -11.69,
+     "open_d5": -13.4,
+     "max5": 31.47,
+     "min5": -16.19
+    }
+   },
+   {
+    "date": "20261111",
+    "name": "진에어",
+    "market": "KOSPI",
+    "rate": 2.38,
+    "flags": [
+     "lr_try"
+    ],
+    "fwd": {
+     "gap": -2.07,
+     "d1": -1.1,
+     "d5": -4.75,
+     "open_d5": -2.74,
+     "max5": 4.14,
+     "min5": -12.18
+    }
+   },
+   {
+    "date": "20261111",
+    "name": "아시아나IDT",
+    "market": "KOSPI",
+    "rate": -21.71,
+    "flags": [
+     "lr_try"
+    ],
+    "fwd": {
+     "gap": -0.94,
+     "d1": -1.73,
+     "d5": -12.27,
+     "open_d5": -11.43,
+     "max5": 15.73,
+     "min5": -17.75
+    }
    }
   ],
   "first_lu": [
+   {
+    "date": "20261201",
+    "name": "미래에셋생명",
+    "market": "KOSPI",
+    "rate": 30.0,
+    "flags": [
+     "golden_cross",
+     "bollinger_break",
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": 1.92,
+     "d1": 4.06
+    }
+   },
+   {
+    "date": "20261201",
+    "name": "유니온머티리얼",
+    "market": "KOSPI",
+    "rate": 29.98,
+    "flags": [
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": -0.31,
+     "d1": -7.12
+    }
+   },
+   {
+    "date": "20261130",
+    "name": "SG글로벌",
+    "market": "KOSPI",
+    "rate": 29.94,
+    "flags": [
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": 29.87,
+     "d1": 29.87
+    }
+   },
+   {
+    "date": "20261130",
+    "name": "한성기업",
+    "market": "KOSPI",
+    "rate": 29.86,
+    "flags": [
+     "golden_cross",
+     "bollinger_break",
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": 4.01,
+     "d1": -10.38
+    }
+   },
+   {
+    "date": "20261130",
+    "name": "형지엘리트",
+    "market": "KOSPI",
+    "rate": 29.97,
+    "flags": [
+     "golden_cross",
+     "bollinger_break",
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": 6.87,
+     "d1": 2.35
+    }
+   },
    {
     "date": "20261126",
     "name": "동양고속",
@@ -2735,7 +2664,11 @@
     ],
     "fwd": {
      "gap": 0.45,
-     "d1": 6.89
+     "d1": 6.89,
+     "d5": 11.38,
+     "open_d5": 10.88,
+     "max5": 27.1,
+     "min5": -8.68
     }
    },
    {
@@ -2749,89 +2682,11 @@
     ],
     "fwd": {
      "gap": 1.01,
-     "d1": 0.71
-    }
-   },
-   {
-    "date": "20261126",
-    "name": "나노팀",
-    "market": "KOSDAQ",
-    "rate": 29.9,
-    "flags": [
-     "bollinger_break",
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 0.62,
-     "d1": 0.47
-    }
-   },
-   {
-    "date": "20261126",
-    "name": "아리바이오랩",
-    "market": "KOSDAQ",
-    "rate": 29.89,
-    "flags": [
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 7.2,
-     "d1": -4.03
-    }
-   },
-   {
-    "date": "20261126",
-    "name": "에이유브랜즈",
-    "market": "KOSDAQ",
-    "rate": 29.89,
-    "flags": [
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": -1.83,
-     "d1": 5.39
-    }
-   },
-   {
-    "date": "20261126",
-    "name": "진코스텍",
-    "market": "KOSDAQ",
-    "rate": 30.0,
-    "flags": [
-     "bollinger_break",
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 2.2,
-     "d1": 3.94
-    }
-   },
-   {
-    "date": "20261126",
-    "name": "하나에어로",
-    "market": "KOSDAQ",
-    "rate": 30.0,
-    "flags": [
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 10.77,
-     "d1": 4.81
-    }
-   },
-   {
-    "date": "20261125",
-    "name": "안랩",
-    "market": "KOSDAQ",
-    "rate": 29.96,
-    "flags": [
-     "bollinger_break",
-     "lr_break",
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": -2.03,
-     "d1": 3.42
+     "d1": 0.71,
+     "d5": 0.76,
+     "open_d5": -0.25,
+     "max5": 22.6,
+     "min5": -6.17
     }
    },
    {
@@ -2844,143 +2699,11 @@
     ],
     "fwd": {
      "gap": 15.45,
-     "d1": -7.5
-    }
-   },
-   {
-    "date": "20261125",
-    "name": "파수AI",
-    "market": "KOSDAQ",
-    "rate": 29.95,
-    "flags": [
-     "bollinger_break",
-     "lr_break",
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 1.59,
-     "d1": 4.11
-    }
-   },
-   {
-    "date": "20261124",
-    "name": "애드바이오텍",
-    "market": "KOSDAQ",
-    "rate": 29.98,
-    "flags": [
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 0.74,
-     "d1": -3.8
-    }
-   },
-   {
-    "date": "20261124",
-    "name": "액트로",
-    "market": "KOSDAQ",
-    "rate": 29.92,
-    "flags": [
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 1.66,
-     "d1": -6.22
-    }
-   },
-   {
-    "date": "20261124",
-    "name": "휴림에이텍",
-    "market": "KOSDAQ",
-    "rate": 29.84,
-    "flags": [
-     "golden_cross",
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 8.91,
-     "d1": -8.22
-    }
-   },
-   {
-    "date": "20261123",
-    "name": "코스모로보틱스",
-    "market": "KOSDAQ",
-    "rate": 29.97,
-    "flags": [
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 0.86,
-     "d1": -4.31
-    }
-   },
-   {
-    "date": "20261123",
-    "name": "휴림로봇",
-    "market": "KOSDAQ",
-    "rate": 30.0,
-    "flags": [
-     "bollinger_break",
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 11.54,
-     "d1": 29.9
-    }
-   },
-   {
-    "date": "20261120",
-    "name": "삐아",
-    "market": "KOSDAQ",
-    "rate": 29.95,
-    "flags": [
-     "bollinger_break",
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 6.27,
-     "d1": 6.91,
-     "d5": 1.28,
-     "open_d5": -4.7,
-     "max5": 18.31,
-     "min5": -0.64
-    }
-   },
-   {
-    "date": "20261120",
-    "name": "타임X AI",
-    "market": "KOSDAQ",
-    "rate": 30.0,
-    "flags": [
-     "bollinger_break",
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 26.73,
-     "d1": 9.27,
-     "d5": 29.89,
-     "open_d5": 2.49,
-     "max5": 52.59,
-     "min5": -11.73
-    }
-   },
-   {
-    "date": "20261118",
-    "name": "에스엠",
-    "market": "KOSDAQ",
-    "rate": 14.3,
-    "flags": [
-     "bollinger_break",
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": -2.8,
-     "d1": -6.41,
-     "d5": -5.21,
-     "open_d5": -2.47,
-     "max5": 1.7,
-     "min5": -10.01
+     "d1": -7.5,
+     "d5": -13.98,
+     "open_d5": -25.49,
+     "max5": 19.32,
+     "min5": -15.91
     }
    },
    {
@@ -3001,111 +2724,6 @@
     }
    },
    {
-    "date": "20261117",
-    "name": "지슨",
-    "market": "KOSDAQ",
-    "rate": 29.96,
-    "flags": [
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 2.82,
-     "d1": -11.77,
-     "d5": -9.78,
-     "open_d5": -12.26,
-     "max5": 31.01,
-     "min5": -16.75
-    }
-   },
-   {
-    "date": "20261116",
-    "name": "LK삼양",
-    "market": "KOSDAQ",
-    "rate": 29.9,
-    "flags": [
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 4.12,
-     "d1": -3.8,
-     "d5": -20.49,
-     "open_d5": -23.63,
-     "max5": 19.75,
-     "min5": -25.87
-    }
-   },
-   {
-    "date": "20261116",
-    "name": "M83",
-    "market": "KOSDAQ",
-    "rate": 29.88,
-    "flags": [
-     "golden_cross",
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": -1.09,
-     "d1": -14.31,
-     "d5": -16.39,
-     "open_d5": -15.48,
-     "max5": 7.79,
-     "min5": -19.47
-    }
-   },
-   {
-    "date": "20261113",
-    "name": "DSC인베스트먼트",
-    "market": "KOSDAQ",
-    "rate": 29.92,
-    "flags": [
-     "golden_cross",
-     "bollinger_break",
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 1.35,
-     "d1": -10.47,
-     "d5": -25.62,
-     "open_d5": -26.61,
-     "max5": 2.22,
-     "min5": -26.23
-    }
-   },
-   {
-    "date": "20261113",
-    "name": "가온칩스",
-    "market": "KOSDAQ",
-    "rate": 29.92,
-    "flags": [
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": -1.68,
-     "d1": -11.51,
-     "d5": -15.39,
-     "open_d5": -13.95,
-     "max5": 12.16,
-     "min5": -16.17
-    }
-   },
-   {
-    "date": "20261113",
-    "name": "지니틱스",
-    "market": "KOSDAQ",
-    "rate": 29.89,
-    "flags": [
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 20.16,
-     "d1": 29.94,
-     "d5": -16.29,
-     "open_d5": -30.34,
-     "max5": 39.51,
-     "min5": -19.65
-    }
-   },
-   {
     "date": "20261112",
     "name": "티와이홀딩스우",
     "market": "KOSPI",
@@ -3123,101 +2741,376 @@
     }
    },
    {
-    "date": "20261112",
-    "name": "DGI",
-    "market": "KOSDAQ",
-    "rate": 29.87,
-    "flags": [
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 0.0,
-     "d1": -4.82,
-     "d5": -11.72,
-     "open_d5": -11.72,
-     "max5": 19.82,
-     "min5": -17.85
-    }
-   },
-   {
-    "date": "20261112",
-    "name": "모아라이프플러스",
-    "market": "KOSDAQ",
-    "rate": 30.0,
-    "flags": [
-     "first_lu"
-    ],
-    "fwd": {
-     "gap": 0.0,
-     "d1": 0.0,
-     "d5": 0.0,
-     "open_d5": 0.0,
-     "max5": 0.0,
-     "min5": 0.0
-    }
-   },
-   {
-    "date": "20261112",
-    "name": "바이브컴퍼니",
-    "market": "KOSDAQ",
-    "rate": 24.06,
+    "date": "20261111",
+    "name": "계양전기우",
+    "market": "KOSPI",
+    "rate": 29.77,
     "flags": [
      "bollinger_break",
      "first_lu"
     ],
     "fwd": {
-     "gap": 24.02,
-     "d1": 24.02,
-     "d5": 6.71,
-     "open_d5": -13.95,
-     "max5": 60.99,
-     "min5": 0.26
+     "gap": 0.0,
+     "d1": -8.33,
+     "d5": -5.06,
+     "open_d5": -5.06,
+     "max5": 30.71,
+     "min5": -22.66
     }
    },
    {
-    "date": "20261112",
-    "name": "베셀",
-    "market": "KOSDAQ",
-    "rate": 30.0,
+    "date": "20261111",
+    "name": "금호건설우",
+    "market": "KOSPI",
+    "rate": 29.99,
+    "flags": [
+     "bollinger_break",
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": 2.9,
+     "d1": -8.59,
+     "d5": -8.03,
+     "open_d5": -10.62,
+     "max5": 18.65,
+     "min5": -16.92
+    }
+   },
+   {
+    "date": "20261111",
+    "name": "태영건설우",
+    "market": "KOSPI",
+    "rate": 29.97,
     "flags": [
      "first_lu"
     ],
     "fwd": {
-     "gap": 14.96,
-     "d1": -13.35,
-     "d5": -13.25,
-     "open_d5": -24.54,
-     "max5": 14.96,
-     "min5": -26.28
+     "gap": 15.05,
+     "d1": -13.59,
+     "d5": -30.7,
+     "open_d5": -39.77,
+     "max5": 15.29,
+     "min5": -31.43
+    }
+   },
+   {
+    "date": "20261110",
+    "name": "대한항공우",
+    "market": "KOSPI",
+    "rate": 29.98,
+    "flags": [
+     "lr_break",
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": 0.92,
+     "d1": -27.13,
+     "d5": -33.81,
+     "open_d5": -34.42,
+     "max5": 24.51,
+     "min5": -34.99
+    }
+   },
+   {
+    "date": "20261110",
+    "name": "메타랩스",
+    "market": "KOSPI",
+    "rate": 29.96,
+    "flags": [
+     "bollinger_break",
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": 18.51,
+     "d1": 19.97,
+     "d5": -15.99,
+     "open_d5": -29.11,
+     "max5": 29.95,
+     "min5": -18.02
+    }
+   },
+   {
+    "date": "20261110",
+    "name": "코아스",
+    "market": "KOSPI",
+    "rate": 29.96,
+    "flags": [
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": 8.61,
+     "d1": -4.82,
+     "d5": -23.98,
+     "open_d5": -30.0,
+     "max5": 11.37,
+     "min5": -25.61
+    }
+   },
+   {
+    "date": "20261109",
+    "name": "아시아나IDT",
+    "market": "KOSPI",
+    "rate": 29.99,
+    "flags": [
+     "lr_break",
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": 15.78,
+     "d1": 22.29,
+     "d5": -10.19,
+     "open_d5": -22.43,
+     "max5": 29.94,
+     "min5": -11.25
+    }
+   },
+   {
+    "date": "20261109",
+    "name": "대원전선우",
+    "market": "KOSPI",
+    "rate": 29.9,
+    "flags": [
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": -3.02,
+     "d1": -7.04,
+     "d5": -15.42,
+     "open_d5": -12.79,
+     "max5": 15.75,
+     "min5": -16.2
+    }
+   },
+   {
+    "date": "20261109",
+    "name": "덕성우",
+    "market": "KOSPI",
+    "rate": 29.93,
+    "flags": [
+     "bollinger_break",
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": -6.01,
+     "d1": -17.88,
+     "d5": -22.32,
+     "open_d5": -17.35,
+     "max5": 3.0,
+     "min5": -27.47
+    }
+   },
+   {
+    "date": "20261105",
+    "name": "깨끗한나라",
+    "market": "KOSPI",
+    "rate": 29.93,
+    "flags": [
+     "bollinger_break",
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": 9.91,
+     "d1": -0.26,
+     "d5": -14.99,
+     "open_d5": -22.66,
+     "max5": 37.71,
+     "min5": -18.98
+    }
+   },
+   {
+    "date": "20261105",
+    "name": "동양우",
+    "market": "KOSPI",
+    "rate": 30.0,
+    "flags": [
+     "bollinger_break",
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": 25.16,
+     "d1": -1.83,
+     "d5": -6.13,
+     "open_d5": -25.0,
+     "max5": 29.99,
+     "min5": -17.21
+    }
+   },
+   {
+    "date": "20261105",
+    "name": "성창기업지주",
+    "market": "KOSPI",
+    "rate": 29.86,
+    "flags": [
+     "golden_cross",
+     "bollinger_break",
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": -8.03,
+     "d1": -10.71,
+     "d5": -13.86,
+     "open_d5": -6.34,
+     "max5": -3.31,
+     "min5": -18.74
+    }
+   },
+   {
+    "date": "20261102",
+    "name": "깨끗한나라우",
+    "market": "KOSPI",
+    "rate": 29.94,
+    "flags": [
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": 29.9,
+     "d1": 29.9,
+     "d5": 269.83,
+     "open_d5": 184.7,
+     "max5": 269.83,
+     "min5": 29.9
+    }
+   },
+   {
+    "date": "20261102",
+    "name": "동양2우B",
+    "market": "KOSPI",
+    "rate": 29.93,
+    "flags": [
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": 0.0,
+     "d1": -9.21,
+     "d5": 83.2,
+     "open_d5": 83.2,
+     "max5": 83.2,
+     "min5": -21.95
+    }
+   },
+   {
+    "date": "20261102",
+    "name": "샘표식품",
+    "market": "KOSPI",
+    "rate": 29.86,
+    "flags": [
+     "golden_cross",
+     "bollinger_break",
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": -3.65,
+     "d1": -15.69,
+     "d5": -17.34,
+     "open_d5": -14.2,
+     "max5": -1.82,
+     "min5": -19.53
+    }
+   },
+   {
+    "date": "20261102",
+    "name": "한진칼우",
+    "market": "KOSPI",
+    "rate": 14.07,
+    "flags": [
+     "bollinger_break",
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": 14.2,
+     "d1": 14.2,
+     "d5": 206.59,
+     "open_d5": 168.46,
+     "max5": 206.59,
+     "min5": 3.07
+    }
+   },
+   {
+    "date": "20261023",
+    "name": "진양화학",
+    "market": "KOSPI",
+    "rate": 29.81,
+    "flags": [
+     "bollinger_break",
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": 9.75,
+     "d1": -7.84,
+     "d5": 34.96,
+     "open_d5": 22.97,
+     "max5": 34.96,
+     "min5": -13.14
+    }
+   },
+   {
+    "date": "20261021",
+    "name": "혜인",
+    "market": "KOSPI",
+    "rate": 29.98,
+    "flags": [
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": 0.86,
+     "d1": 3.35,
+     "d5": -15.6,
+     "open_d5": -16.32,
+     "max5": 21.15,
+     "min5": -27.18
+    }
+   },
+   {
+    "date": "20261020",
+    "name": "KR모터스",
+    "market": "KOSPI",
+    "rate": 29.94,
+    "flags": [
+     "bollinger_break",
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": 8.77,
+     "d1": -3.18,
+     "d5": -12.18,
+     "open_d5": -19.26,
+     "max5": 15.21,
+     "min5": -18.46
+    }
+   },
+   {
+    "date": "20261020",
+    "name": "형지엘리트",
+    "market": "KOSPI",
+    "rate": 30.0,
+    "flags": [
+     "golden_cross",
+     "bollinger_break",
+     "first_lu"
+    ],
+    "fwd": {
+     "gap": 20.06,
+     "d1": 11.23,
+     "d5": -10.6,
+     "open_d5": -25.54,
+     "max5": 38.25,
+     "min5": -11.64
     }
    }
   ],
   "repeat_lu": [
    {
-    "date": "20261126",
-    "name": "LK삼양",
-    "market": "KOSDAQ",
-    "rate": 29.93,
-    "flags": [
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": 3.38,
-     "d1": 0.98
-    }
-   },
-   {
-    "date": "20261126",
-    "name": "윙스풋",
-    "market": "KOSDAQ",
-    "rate": 29.94,
+    "date": "20261201",
+    "name": "SG글로벌",
+    "market": "KOSPI",
+    "rate": 29.87,
     "flags": [
      "bollinger_break",
      "repeat_lu"
     ],
     "fwd": {
-     "gap": 29.85,
-     "d1": -5.97
+     "gap": 2.96,
+     "d1": -7.89
     }
    },
    {
@@ -3230,34 +3123,11 @@
     ],
     "fwd": {
      "gap": 5.38,
-     "d1": -5.13
-    }
-   },
-   {
-    "date": "20261125",
-    "name": "윙스풋",
-    "market": "KOSDAQ",
-    "rate": 29.92,
-    "flags": [
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": 29.94,
-     "d1": 29.94
-    }
-   },
-   {
-    "date": "20261124",
-    "name": "휴림로봇",
-    "market": "KOSDAQ",
-    "rate": 29.9,
-    "flags": [
-     "golden_cross",
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": 0.0,
-     "d1": -0.13
+     "d1": -5.13,
+     "d5": -41.03,
+     "open_d5": -44.04,
+     "max5": 21.41,
+     "min5": -41.03
     }
    },
    {
@@ -3270,33 +3140,11 @@
     ],
     "fwd": {
      "gap": 0.0,
-     "d1": 10.69
-    }
-   },
-   {
-    "date": "20261124",
-    "name": "바이오인프라",
-    "market": "KOSDAQ",
-    "rate": 29.97,
-    "flags": [
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": 2.02,
-     "d1": 6.7
-    }
-   },
-   {
-    "date": "20261123",
-    "name": "벡트로보틱스",
-    "market": "KOSDAQ",
-    "rate": 29.78,
-    "flags": [
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": -0.72,
-     "d1": 6.28
+     "d1": 10.69,
+     "d5": -2.81,
+     "open_d5": -2.81,
+     "max5": 33.21,
+     "min5": -2.81
     }
    },
    {
@@ -3314,143 +3162,6 @@
      "open_d5": 5.77,
      "max5": 33.4,
      "min5": -22.57
-    }
-   },
-   {
-    "date": "20261119",
-    "name": "썸에이지",
-    "market": "KOSDAQ",
-    "rate": 29.91,
-    "flags": [
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": 6.27,
-     "d1": -5.83,
-     "d5": 17.34,
-     "open_d5": 10.42,
-     "max5": 21.77,
-     "min5": -14.02
-    }
-   },
-   {
-    "date": "20261119",
-    "name": "지슨",
-    "market": "KOSDAQ",
-    "rate": 29.85,
-    "flags": [
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": 5.64,
-     "d1": -12.98,
-     "d5": -38.36,
-     "open_d5": -41.66,
-     "max5": 11.42,
-     "min5": -39.49
-    }
-   },
-   {
-    "date": "20261119",
-    "name": "한울앤제주",
-    "market": "KOSDAQ",
-    "rate": 29.96,
-    "flags": [
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": -4.13,
-     "d1": -8.26,
-     "d5": -7.0,
-     "open_d5": -2.99,
-     "max5": 18.46,
-     "min5": -15.14
-    }
-   },
-   {
-    "date": "20261118",
-    "name": "바이오인프라",
-    "market": "KOSDAQ",
-    "rate": 29.96,
-    "flags": [
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": 3.83,
-     "d1": 0.12,
-     "d5": 11.25,
-     "open_d5": 7.14,
-     "max5": 34.73,
-     "min5": -22.06
-    }
-   },
-   {
-    "date": "20261118",
-    "name": "빅웨이브로보틱스",
-    "market": "KOSDAQ",
-    "rate": 29.96,
-    "flags": [
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": 1.52,
-     "d1": 3.92,
-     "d5": 13.75,
-     "open_d5": 12.05,
-     "max5": 42.48,
-     "min5": -2.57
-    }
-   },
-   {
-    "date": "20261118",
-    "name": "썸에이지",
-    "market": "KOSDAQ",
-    "rate": 29.89,
-    "flags": [
-     "bollinger_break",
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": 11.98,
-     "d1": 29.91,
-     "d5": 43.82,
-     "open_d5": 28.42,
-     "max5": 58.2,
-     "min5": 11.6
-    }
-   },
-   {
-    "date": "20261118",
-    "name": "예선테크",
-    "market": "KOSDAQ",
-    "rate": 29.93,
-    "flags": [
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": -2.6,
-     "d1": -11.52,
-     "d5": -16.85,
-     "open_d5": -14.64,
-     "max5": 8.71,
-     "min5": -19.94
-    }
-   },
-   {
-    "date": "20261118",
-    "name": "파이온엑스",
-    "market": "KOSDAQ",
-    "rate": 29.92,
-    "flags": [
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": -5.15,
-     "d1": -10.74,
-     "d5": -27.96,
-     "open_d5": -24.05,
-     "max5": 5.0,
-     "min5": -30.98
     }
    },
    {
@@ -3489,41 +3200,6 @@
     }
    },
    {
-    "date": "20261117",
-    "name": "윙스풋",
-    "market": "KOSDAQ",
-    "rate": 29.87,
-    "flags": [
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": 7.62,
-     "d1": -3.18,
-     "d5": -19.31,
-     "open_d5": -25.03,
-     "max5": 14.36,
-     "min5": -23.51
-    }
-   },
-   {
-    "date": "20261116",
-    "name": "지니틱스",
-    "market": "KOSDAQ",
-    "rate": 29.94,
-    "flags": [
-     "bollinger_break",
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": 2.04,
-     "d1": -29.94,
-     "d5": -39.66,
-     "open_d5": -40.86,
-     "max5": 7.37,
-     "min5": -42.01
-    }
-   },
-   {
     "date": "20261113",
     "name": "금호건설우",
     "market": "KOSPI",
@@ -3538,23 +3214,6 @@
      "open_d5": -29.59,
      "max5": 0.0,
      "min5": -31.48
-    }
-   },
-   {
-    "date": "20261113",
-    "name": "윙스풋",
-    "market": "KOSDAQ",
-    "rate": 29.86,
-    "flags": [
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": 19.11,
-     "d1": -16.07,
-     "d5": -9.7,
-     "open_d5": -24.19,
-     "max5": 24.65,
-     "min5": -17.87
     }
    },
    {
@@ -3594,59 +3253,6 @@
     }
    },
    {
-    "date": "20261111",
-    "name": "노을",
-    "market": "KOSDAQ",
-    "rate": 29.92,
-    "flags": [
-     "golden_cross",
-     "bollinger_break",
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": 9.47,
-     "d1": -9.68,
-     "d5": -19.96,
-     "open_d5": -26.88,
-     "max5": 14.53,
-     "min5": -30.11
-    }
-   },
-   {
-    "date": "20261111",
-    "name": "바이오인프라",
-    "market": "KOSDAQ",
-    "rate": 29.96,
-    "flags": [
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": 4.29,
-     "d1": -15.21,
-     "d5": -15.42,
-     "open_d5": -18.9,
-     "max5": 18.14,
-     "min5": -34.92
-    }
-   },
-   {
-    "date": "20261111",
-    "name": "예선테크",
-    "market": "KOSDAQ",
-    "rate": 30.0,
-    "flags": [
-     "repeat_lu"
-    ],
-    "fwd": {
-     "gap": 29.98,
-     "d1": -9.6,
-     "d5": -6.38,
-     "open_d5": -27.97,
-     "max5": 29.98,
-     "min5": -29.13
-    }
-   },
-   {
     "date": "20261110",
     "name": "깨끗한나라우",
     "market": "KOSPI",
@@ -3678,6 +3284,338 @@
      "open_d5": -50.88,
      "max5": 29.95,
      "min5": -59.68
+    }
+   },
+   {
+    "date": "20261109",
+    "name": "깨끗한나라우",
+    "market": "KOSPI",
+    "rate": 29.83,
+    "flags": [
+     "repeat_lu"
+    ],
+    "fwd": {
+     "gap": 17.82,
+     "d1": 29.9,
+     "d5": -29.23,
+     "open_d5": -39.94,
+     "max5": 68.78,
+     "min5": -29.23
+    }
+   },
+   {
+    "date": "20261109",
+    "name": "동양2우B",
+    "market": "KOSPI",
+    "rate": 30.0,
+    "flags": [
+     "golden_cross",
+     "bollinger_break",
+     "repeat_lu"
+    ],
+    "fwd": {
+     "gap": 0.59,
+     "d1": 29.88,
+     "d5": -42.9,
+     "open_d5": -43.24,
+     "max5": 68.79,
+     "min5": -47.63
+    }
+   },
+   {
+    "date": "20261109",
+    "name": "한진칼우",
+    "market": "KOSPI",
+    "rate": 29.9,
+    "flags": [
+     "lr_break",
+     "repeat_lu"
+    ],
+    "fwd": {
+     "gap": 0.0,
+     "d1": 0.0,
+     "d5": -12.13,
+     "open_d5": -12.13,
+     "max5": 47.09,
+     "min5": -17.19
+    }
+   },
+   {
+    "date": "20261106",
+    "name": "깨끗한나라우",
+    "market": "KOSPI",
+    "rate": 29.78,
+    "flags": [
+     "golden_cross",
+     "bollinger_break",
+     "repeat_lu"
+    ],
+    "fwd": {
+     "gap": 11.66,
+     "d1": 29.83,
+     "d5": 20.46,
+     "open_d5": 7.88,
+     "max5": 119.12,
+     "min5": 11.66
+    }
+   },
+   {
+    "date": "20261106",
+    "name": "동양2우B",
+    "market": "KOSPI",
+    "rate": 30.0,
+    "flags": [
+     "repeat_lu"
+    ],
+    "fwd": {
+     "gap": 30.0,
+     "d1": 30.0,
+     "d5": -20.96,
+     "open_d5": -39.2,
+     "max5": 119.42,
+     "min5": -20.96
+    }
+   },
+   {
+    "date": "20261106",
+    "name": "한진칼우",
+    "market": "KOSPI",
+    "rate": 30.0,
+    "flags": [
+     "lr_break",
+     "repeat_lu"
+    ],
+    "fwd": {
+     "gap": 17.87,
+     "d1": 29.9,
+     "d5": 38.96,
+     "open_d5": 17.89,
+     "max5": 91.07,
+     "min5": 7.57
+    }
+   },
+   {
+    "date": "20261105",
+    "name": "깨끗한나라우",
+    "market": "KOSPI",
+    "rate": 30.0,
+    "flags": [
+     "repeat_lu"
+    ],
+    "fwd": {
+     "gap": 29.78,
+     "d1": 29.78,
+     "d5": 122.83,
+     "open_d5": 71.7,
+     "max5": 184.37,
+     "min5": 29.78
+    }
+   },
+   {
+    "date": "20261105",
+    "name": "동양2우B",
+    "market": "KOSPI",
+    "rate": 29.87,
+    "flags": [
+     "repeat_lu"
+    ],
+    "fwd": {
+     "gap": 30.0,
+     "d1": 30.0,
+     "d5": 38.0,
+     "open_d5": 6.15,
+     "max5": 185.25,
+     "min5": 27.25
+    }
+   },
+   {
+    "date": "20261104",
+    "name": "깨끗한나라우",
+    "market": "KOSPI",
+    "rate": 29.98,
+    "flags": [
+     "repeat_lu"
+    ],
+    "fwd": {
+     "gap": 30.0,
+     "d1": 30.0,
+     "d5": 122.9,
+     "open_d5": 71.46,
+     "max5": 269.68,
+     "min5": 30.0
+    }
+   },
+   {
+    "date": "20261104",
+    "name": "한진칼우",
+    "market": "KOSPI",
+    "rate": 22.44,
+    "flags": [
+     "repeat_lu"
+    ],
+    "fwd": {
+     "gap": 7.5,
+     "d1": 22.29,
+     "d5": 100.99,
+     "open_d5": 86.97,
+     "max5": 168.44,
+     "min5": 0.0
+    }
+   },
+   {
+    "date": "20261103",
+    "name": "깨끗한나라우",
+    "market": "KOSPI",
+    "rate": 29.9,
+    "flags": [
+     "repeat_lu"
+    ],
+    "fwd": {
+     "gap": 29.98,
+     "d1": 29.98,
+     "d5": 269.81,
+     "open_d5": 184.52,
+     "max5": 269.81,
+     "min5": 21.59
+    }
+   },
+   {
+    "date": "20261030",
+    "name": "진양화학",
+    "market": "KOSPI",
+    "rate": 30.0,
+    "flags": [
+     "repeat_lu"
+    ],
+    "fwd": {
+     "gap": 5.18,
+     "d1": 3.77,
+     "d5": 28.1,
+     "open_d5": 21.79,
+     "max5": 33.12,
+     "min5": -3.61
+    }
+   },
+   {
+    "date": "20261030",
+    "name": "형지엘리트",
+    "market": "KOSPI",
+    "rate": 29.94,
+    "flags": [
+     "repeat_lu"
+    ],
+    "fwd": {
+     "gap": 8.7,
+     "d1": -17.72,
+     "d5": -27.23,
+     "open_d5": -33.05,
+     "max5": 13.32,
+     "min5": -29.35
+    }
+   },
+   {
+    "date": "20261016",
+    "name": "대양금속",
+    "market": "KOSPI",
+    "rate": 29.99,
+    "flags": [
+     "repeat_lu"
+    ],
+    "fwd": {
+     "gap": 8.2,
+     "d1": -5.24,
+     "d5": -33.08,
+     "open_d5": -38.15,
+     "max5": 14.2,
+     "min5": -35.18
+    }
+   },
+   {
+    "date": "20261015",
+    "name": "에이엔피",
+    "market": "KOSPI",
+    "rate": 29.79,
+    "flags": [
+     "golden_cross",
+     "bollinger_break",
+     "repeat_lu"
+    ],
+    "fwd": {
+     "gap": 5.54,
+     "d1": 12.93,
+     "d5": -47.23,
+     "open_d5": -50.0,
+     "max5": 37.99,
+     "min5": -50.4
+    }
+   },
+   {
+    "date": "20261014",
+    "name": "에이엔피",
+    "market": "KOSPI",
+    "rate": 29.78,
+    "flags": [
+     "repeat_lu"
+    ],
+    "fwd": {
+     "gap": 0.0,
+     "d1": 29.79,
+     "d5": -20.55,
+     "open_d5": -20.55,
+     "max5": 79.11,
+     "min5": -20.55
+    }
+   },
+   {
+    "date": "20261014",
+    "name": "천일고속",
+    "market": "KOSPI",
+    "rate": 29.78,
+    "flags": [
+     "bollinger_break",
+     "repeat_lu"
+    ],
+    "fwd": {
+     "gap": 2.68,
+     "d1": -1.79,
+     "d5": -10.71,
+     "open_d5": -13.04,
+     "max5": 20.09,
+     "min5": -11.61
+    }
+   },
+   {
+    "date": "20261008",
+    "name": "에이엔피",
+    "market": "KOSPI",
+    "rate": 29.69,
+    "flags": [
+     "repeat_lu"
+    ],
+    "fwd": {
+     "gap": -6.43,
+     "d1": -20.88,
+     "d5": 71.89,
+     "open_d5": 83.69,
+     "max5": 97.59,
+     "min5": -24.1
+    }
+   },
+   {
+    "date": "20260915",
+    "name": "SHD",
+    "market": "KOSPI",
+    "rate": 29.97,
+    "flags": [
+     "repeat_lu"
+    ],
+    "fwd": {
+     "gap": 17.35,
+     "d1": -27.14,
+     "d5": -52.04,
+     "open_d5": -59.13,
+     "max5": 27.14,
+     "min5": -52.04
     }
    }
   ]
