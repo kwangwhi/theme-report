@@ -322,6 +322,24 @@
    "안랩": -80
   }
  },
+ "quantity_2006": {
+  "unit": "천 주(주식)·계약(선물옵션), HTS 통합 20:06",
+  "kospi": {
+   "individual": -15651,
+   "foreign": 10608,
+   "institution": 2201
+  },
+  "kosdaq": {
+   "individual": 10548,
+   "foreign": -8280,
+   "institution": -2540
+  },
+  "k200_futures": {
+   "individual": -736,
+   "foreign": 1606,
+   "institution": -870
+  }
+ },
  "night_futures": "808.30 (+0.19%) 19:56 HTS 캡처 시각 값 (야간장 05:00 마감)",
  "aftermarket_2000": {
   "소재": 8.0,
