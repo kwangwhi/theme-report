@@ -1,6 +1,6 @@
 {
  "date": "2026-12-07",
- "source": "MASTER 17:30 자동(1단계) + 2단계 HTS 통합 반영(19:56) · MARKETRY 정규장 15:35·애프터마켓 20:00 · ADR · esignal · HTS 테마·거래대금 순위",
+ "source": "MASTER 17:30 자동(1단계) + 2단계 HTS 통합 반영(20:06 최종) · MARKETRY 정규장 15:35·애프터마켓 20:00 · ADR · esignal · HTS 테마·거래대금 순위",
  "gate": "STOP",
  "gate_note": "미수 NO · 투입 기준 한도의 0% · 해제 조건: 코스피 5,348.86 위 종가 + 외국인 현물 매수 전환 → LIMITED 재검토",
  "regime": "하락 추세",
@@ -242,24 +242,27 @@
   "vkospi": 50.8
  },
  "supply_integrated": {
-  "basis": "통합 KRX+NXT, HTS 19:56",
+  "basis": "통합 KRX+NXT, HTS 투자자 매매현황 20:06 최종(프로그램은 19:56 시장종합)",
   "kospi": {
-   "foreign": -8009,
+   "foreign": -8010,
    "individual": 1842,
-   "institution": -2779
+   "institution": -2781,
+   "other_corp": 8996,
+   "pension": -644,
+   "private_fund": 676
   },
   "kosdaq": {
    "foreign": -1491,
-   "individual": 2970,
+   "individual": 2961,
    "institution": -1504
   },
-  "futures_foreign_eok": 3219,
+  "futures_foreign_eok": 3218,
   "program_arb_eok": -418,
   "program_nonarb_eok": -5077,
   "nxt_share_kospi": {
-   "foreign": -2103,
+   "foreign": -2104,
    "individual": 1854,
-   "institution": 256
+   "institution": 254
   }
  },
  "adr": {
