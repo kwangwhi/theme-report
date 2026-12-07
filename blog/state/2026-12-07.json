@@ -1,6 +1,6 @@
 {
  "date": "2026-12-07",
- "source": "MASTER 17:30 자동(1단계) + 2단계 일부 반영(사용자 캡처: HTS 시장종합 통합 18:08 중간값·MARKETRY 정규장 15:35·ADR 15:30·esignal 15:45·HTS 테마)",
+ "source": "MASTER 17:30 자동(1단계) + 2단계 HTS 통합 반영(19:56) · MARKETRY 정규장 15:35·애프터마켓 20:00 · ADR · esignal · HTS 테마·거래대금 순위",
  "gate": "STOP",
  "gate_note": "미수 NO · 투입 기준 한도의 0% · 해제 조건: 코스피 5,348.86 위 종가 + 외국인 현물 매수 전환 → LIMITED 재검토",
  "regime": "하락 추세",
@@ -241,27 +241,49 @@
   "k200_fut_close": 806.8,
   "vkospi": 50.8
  },
- "supply_integrated_interim": {
-  "basis": "통합 KRX+NXT, HTS 18:08 (NXT 마감 전 중간값)",
+ "supply_integrated": {
+  "basis": "통합 KRX+NXT, HTS 19:56",
   "kospi": {
-   "foreign": -7750,
-   "individual": 1635,
-   "institution": -2824
+   "foreign": -8009,
+   "individual": 1842,
+   "institution": -2779
   },
   "kosdaq": {
-   "foreign": -1465,
-   "individual": 2889,
-   "institution": -1446
+   "foreign": -1491,
+   "individual": 2970,
+   "institution": -1504
   },
   "futures_foreign_eok": 3219,
-  "program_arb_eok": -461,
-  "program_nonarb_eok": -4821
+  "program_arb_eok": -418,
+  "program_nonarb_eok": -5077,
+  "nxt_share_kospi": {
+   "foreign": -2103,
+   "individual": 1854,
+   "institution": 256
+  }
  },
  "adr": {
   "kospi": 106.04,
   "kosdaq": 108.18
  },
- "night_futures": "812.95 (+0.76%) 18:0x HTS",
+ "night_futures": "808.30 (+0.19%) 19:56 HTS 캡처 시각 값 (야간장 05:00 마감)",
+ "aftermarket_2000": {
+  "소재": 8.0,
+  "운송": 4.2,
+  "소프트웨어": 4.1,
+  "로봇": 2.9,
+  "에너지·화학": 2.5,
+  "AI 인프라": 2.3,
+  "필수소비재": 2.0,
+  "금융": 1.8,
+  "경기소비재": 0.8,
+  "산업재": 0.8,
+  "모빌리티": 0.8,
+  "헬스케어": 0.5,
+  "반도체 소부장": -1.4,
+  "S7": -1.4,
+  "배터리": -1.6
+ },
  "holding_co_reason": "정부 '자본시장 대전환위' 출범 + 독소조항 뺀 주가누르기 방지법 기대(HTS 테마 분류)",
  "trading_value_kospi_trillion": 15.08,
  "breadth_kospi": [
