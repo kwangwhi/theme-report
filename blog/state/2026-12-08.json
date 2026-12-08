@@ -172,7 +172,7 @@
   {
    "item": "④ 외국인 3일 연속 매도 여부 · 선물 매수 유지",
    "result": "✕",
-   "evidence": "현물 −1조2,232억(3일 연속, 인포스탁), 선물 −2,917계약 매도 전환"
+   "evidence": "현물 −1조14억(3일 연속, 인포스탁), 선물 −2,917계약 매도 전환"
   },
   {
    "item": "⑤ SOX 반등 · 엔비디아 분기보고서",
@@ -241,7 +241,7 @@
  "supply_krx_regular": {
   "basis": "KRX 정규장, 인포스탁 [1208마감체크], 억원 (매체별 외국인 −9,432~−12,232 불일치 — 20시 HTS로 재확인)",
   "kospi": {
-   "foreign": -12232,
+   "foreign": -10014,
    "individual": -2232,
    "institution": 3078,
    "other_corp_approx": 9000,
@@ -311,12 +311,24 @@
    "individual": 1370,
    "institution": -762
   },
-  "note": "정규장 외국인 매체별 −9,432~−12,232억 → NXT 몫 계산 보류",
+  "note": "정규장 = 인포스탁 증시요약(1) 외국인 −10,014 · 기관 +3,078 · 개인 −2,232",
   "quantity_thousand_shares": {
    "kospi": {
     "foreign": 1644,
     "institution": 5018,
     "individual": -9068
+   }
+  },
+  "nxt_share": {
+   "kospi": {
+    "foreign": -122,
+    "individual": 848,
+    "institution": -647
+   },
+   "kosdaq": {
+    "foreign": -48,
+    "individual": 75,
+    "institution": -12
    }
   }
  },
@@ -482,5 +494,6 @@
    }
   },
   "note": "기간 조회 화면의 외국인 값은 [0785]와 달라 외국인은 [0785] 사용"
- }
+ },
+ "infostock_summary_used": true
 }
