@@ -1,0 +1,3278 @@
+{
+ "date": "2026-12-09",
+ "generated_at_kst": "2026-12-09 07:28",
+ "rules": {
+  "price_basis": "신호·표시 가격은 통합(KRX+NXT) 일봉 기준, NXT 마감(20:00) 후 계산. 후보 선정(movers·top_value_50)은 실행 시점 전 종목 시세(FinanceDataReader) 기준 — 20시 이후엔 NXT 가격이 반영되며, 거래대금에 NXT 포함 여부는 확인 필요",
+  "movers": "등락률 ±10.0% 이상",
+  "top_value": "거래대금 상위 50",
+  "box_breakout": "직전 60일 (고가최고-저가최저)/저가최저 ≤ 25% + 종가 > 직전 60일 최고가 + 거래량 ≥ 직전 20일 평균×2",
+  "golden_cross": "전일 MA5 ≤ MA20 → 당일 MA5 > MA20, 당일 저가 ≥ 당일 MA20",
+  "bollinger_break": "20일·2σ(모표준편차). 전일 종가 밴드 안 → 당일 종가 > 상단",
+  "long_resistance": "당일 고가 ≥ 직전 250일 최고가×0.97. 종가 ≥ 최고가 '돌파', 아니면 '시도'",
+  "limit_up": "일간 상승률 ≥ 29.5% 를 상한가로 판정, 직전 20거래일 상한가 횟수"
+ },
+ "sources": {
+  "market_today": "FinanceDataReader",
+  "investors": "pykrx",
+  "daily": {}
+ },
+ "movers": [
+  {
+   "code": "001527",
+   "name": "동양2우B",
+   "market": "KOSPI",
+   "close": 5200,
+   "rate": 71.9,
+   "value": 1038835420
+  },
+  {
+   "code": "354200",
+   "name": "엔젠바이오",
+   "market": "KOSDAQ",
+   "close": 984,
+   "rate": 29.99,
+   "value": 3921143544
+  },
+  {
+   "code": "438700",
+   "name": "버넥트",
+   "market": "KOSDAQ",
+   "close": 1331,
+   "rate": 29.98,
+   "value": 722488843
+  },
+  {
+   "code": "402030",
+   "name": "코난테크놀로지",
+   "market": "KOSDAQ",
+   "close": 15010,
+   "rate": 29.96,
+   "value": 245638650
+  },
+  {
+   "code": "443670",
+   "name": "에스피소프트",
+   "market": "KOSDAQ",
+   "close": 9980,
+   "rate": 29.95,
+   "value": 340852816765
+  },
+  {
+   "code": "0035S0",
+   "name": "빅웨이브로보틱스",
+   "market": "KOSDAQ",
+   "close": 24600,
+   "rate": 29.95,
+   "value": 49455012815
+  },
+  {
+   "code": "465480",
+   "name": "인스피언",
+   "market": "KOSDAQ",
+   "close": 6270,
+   "rate": 29.95,
+   "value": 6722156445
+  },
+  {
+   "code": "465770",
+   "name": "STX그린로지스",
+   "market": "KOSPI",
+   "close": 2010,
+   "rate": 29.84,
+   "value": 2445172210
+  },
+  {
+   "code": "042000",
+   "name": "카페24",
+   "market": "KOSDAQ",
+   "close": 22100,
+   "rate": 29.77,
+   "value": 57976661310
+  },
+  {
+   "code": "067920",
+   "name": "이글루",
+   "market": "KOSDAQ",
+   "close": 12450,
+   "rate": 28.62,
+   "value": 120687965285
+  },
+  {
+   "code": "304100",
+   "name": "솔트룩스",
+   "market": "KOSDAQ",
+   "close": 16530,
+   "rate": 27.55,
+   "value": 28867676150
+  },
+  {
+   "code": "092200",
+   "name": "디아이씨",
+   "market": "KOSPI",
+   "close": 5540,
+   "rate": 23.94,
+   "value": 19545161856
+  },
+  {
+   "code": "290270",
+   "name": "휴네시온",
+   "market": "KOSDAQ",
+   "close": 4080,
+   "rate": 22.71,
+   "value": 21280763595
+  },
+  {
+   "code": "471800",
+   "name": "에이엘로봇",
+   "market": "KOSDAQ",
+   "close": 17280,
+   "rate": 21.95,
+   "value": 287390337555
+  },
+  {
+   "code": "281740",
+   "name": "레이크머티리얼즈",
+   "market": "KOSDAQ",
+   "close": 13290,
+   "rate": 20.82,
+   "value": 23619104135
+  },
+  {
+   "code": "457190",
+   "name": "이수스페셜티케미컬",
+   "market": "KOSPI",
+   "close": 87500,
+   "rate": 20.36,
+   "value": 77668024300
+  },
+  {
+   "code": "065770",
+   "name": "CS",
+   "market": "KOSDAQ",
+   "close": 948,
+   "rate": 19.25,
+   "value": 3987197619
+  },
+  {
+   "code": "288180",
+   "name": "케이피항공산업",
+   "market": "KOSDAQ",
+   "close": 6650,
+   "rate": 18.54,
+   "value": 761398250
+  },
+  {
+   "code": "007860",
+   "name": "서연",
+   "market": "KOSPI",
+   "close": 7560,
+   "rate": 18.5,
+   "value": 2789373945
+  },
+  {
+   "code": "027050",
+   "name": "코리아나",
+   "market": "KOSDAQ",
+   "close": 1523,
+   "rate": 18.43,
+   "value": 8247934646
+  },
+  {
+   "code": "340360",
+   "name": "다보링크",
+   "market": "KOSDAQ",
+   "close": 357,
+   "rate": 17.82,
+   "value": 465765730
+  },
+  {
+   "code": "230240",
+   "name": "에치에프알",
+   "market": "KOSDAQ",
+   "close": 12150,
+   "rate": 16.6,
+   "value": 3134058480
+  },
+  {
+   "code": "170790",
+   "name": "파이오링크",
+   "market": "KOSDAQ",
+   "close": 19360,
+   "rate": 16.35,
+   "value": 48267520585
+  },
+  {
+   "code": "309930",
+   "name": "온길 넥스트",
+   "market": "KOSDAQ",
+   "close": 1005,
+   "rate": 16.18,
+   "value": 1508069567
+  },
+  {
+   "code": "005010",
+   "name": "휴스틸",
+   "market": "KOSPI",
+   "close": 3235,
+   "rate": 16.16,
+   "value": 4423684955
+  },
+  {
+   "code": "453450",
+   "name": "그리드위즈",
+   "market": "KOSDAQ",
+   "close": 11440,
+   "rate": 16.02,
+   "value": 236584555
+  },
+  {
+   "code": "303030",
+   "name": "지니틱스",
+   "market": "KOSDAQ",
+   "close": 1240,
+   "rate": 16.0,
+   "value": 205444280
+  },
+  {
+   "code": "159010",
+   "name": "아스플로",
+   "market": "KOSDAQ",
+   "close": 30050,
+   "rate": 14.91,
+   "value": 9817697875
+  },
+  {
+   "code": "0015S0",
+   "name": "페스카로",
+   "market": "KOSDAQ",
+   "close": 8630,
+   "rate": 14.76,
+   "value": 21992032680
+  },
+  {
+   "code": "136540",
+   "name": "윈스테크넷",
+   "market": "KOSDAQ",
+   "close": 19630,
+   "rate": 14.73,
+   "value": 97937793265
+  },
+  {
+   "code": "007700",
+   "name": "F&F홀딩스",
+   "market": "KOSPI",
+   "close": 16250,
+   "rate": 14.6,
+   "value": 2180202850
+  },
+  {
+   "code": "044480",
+   "name": "빌리언스",
+   "market": "KOSDAQ",
+   "close": 2370,
+   "rate": 14.49,
+   "value": 13184218
+  },
+  {
+   "code": "096250",
+   "name": "와이즈넛",
+   "market": "KOSDAQ",
+   "close": 6620,
+   "rate": 14.34,
+   "value": 6740326860
+  },
+  {
+   "code": "218410",
+   "name": "RFHIC",
+   "market": "KOSDAQ",
+   "close": 74100,
+   "rate": 14.18,
+   "value": 61001245350
+  },
+  {
+   "code": "108860",
+   "name": "셀바스AI",
+   "market": "KOSDAQ",
+   "close": 9290,
+   "rate": 13.99,
+   "value": 35638855830
+  },
+  {
+   "code": "0011A0",
+   "name": "액스비스",
+   "market": "KOSDAQ",
+   "close": 9000,
+   "rate": 13.35,
+   "value": 10690976950
+  },
+  {
+   "code": "004020",
+   "name": "현대제철",
+   "market": "KOSPI",
+   "close": 31900,
+   "rate": 13.32,
+   "value": 50693251200
+  },
+  {
+   "code": "098660",
+   "name": "에스티오",
+   "market": "KOSDAQ",
+   "close": 1661,
+   "rate": 13.22,
+   "value": 398551306
+  },
+  {
+   "code": "475960",
+   "name": "토모큐브",
+   "market": "KOSDAQ",
+   "close": 28050,
+   "rate": 13.1,
+   "value": 2252386575
+  },
+  {
+   "code": "450520",
+   "name": "인스웨이브",
+   "market": "KOSDAQ",
+   "close": 2145,
+   "rate": 12.89,
+   "value": 182689792
+  },
+  {
+   "code": "003030",
+   "name": "세아제강지주",
+   "market": "KOSPI",
+   "close": 131000,
+   "rate": 12.64,
+   "value": 6728720400
+  },
+  {
+   "code": "089790",
+   "name": "제이티",
+   "market": "KOSDAQ",
+   "close": 4475,
+   "rate": 12.44,
+   "value": 141839400
+  },
+  {
+   "code": "032500",
+   "name": "케이엠더블유",
+   "market": "KOSDAQ",
+   "close": 24950,
+   "rate": 12.39,
+   "value": 14649321975
+  },
+  {
+   "code": "310210",
+   "name": "보로노이",
+   "market": "KOSDAQ",
+   "close": 176800,
+   "rate": 12.33,
+   "value": 35808285350
+  },
+  {
+   "code": "430690",
+   "name": "한싹",
+   "market": "KOSDAQ",
+   "close": 5440,
+   "rate": 12.28,
+   "value": 32212438973
+  },
+  {
+   "code": "271160",
+   "name": "하나에어로",
+   "market": "KOSDAQ",
+   "close": 7800,
+   "rate": 12.23,
+   "value": 168522843440
+  },
+  {
+   "code": "039980",
+   "name": "폴라리스AI",
+   "market": "KOSDAQ",
+   "close": 5260,
+   "rate": 12.03,
+   "value": 37379608810
+  },
+  {
+   "code": "032940",
+   "name": "원익",
+   "market": "KOSDAQ",
+   "close": 7920,
+   "rate": 12.02,
+   "value": 12683008935
+  },
+  {
+   "code": "393890",
+   "name": "더블유씨피",
+   "market": "KOSDAQ",
+   "close": 6720,
+   "rate": 12.0,
+   "value": 1716313000
+  },
+  {
+   "code": "494120",
+   "name": "큐리오시스",
+   "market": "KOSDAQ",
+   "close": 14230,
+   "rate": 11.87,
+   "value": 3040626125
+  },
+  {
+   "code": "469750",
+   "name": "아이비젼웍스",
+   "market": "KOSDAQ",
+   "close": 3785,
+   "rate": 11.65,
+   "value": 67442780
+  },
+  {
+   "code": "036830",
+   "name": "솔브레인홀딩스",
+   "market": "KOSDAQ",
+   "close": 37500,
+   "rate": 11.61,
+   "value": 1691845125
+  },
+  {
+   "code": "247540",
+   "name": "에코프로비엠",
+   "market": "KOSDAQ",
+   "close": 97100,
+   "rate": 11.48,
+   "value": 49505349050
+  },
+  {
+   "code": "016670",
+   "name": "디모아",
+   "market": "KOSDAQ",
+   "close": 3065,
+   "rate": 11.45,
+   "value": 712014432
+  },
+  {
+   "code": "412350",
+   "name": "레이저쎌",
+   "market": "KOSDAQ",
+   "close": 4575,
+   "rate": 11.31,
+   "value": 6763625374
+  },
+  {
+   "code": "001720",
+   "name": "신영증권",
+   "market": "KOSPI",
+   "close": 141300,
+   "rate": 11.26,
+   "value": 3268126000
+  },
+  {
+   "code": "099390",
+   "name": "브레인즈컴퍼니",
+   "market": "KOSDAQ",
+   "close": 3725,
+   "rate": 11.19,
+   "value": 370006073
+  },
+  {
+   "code": "002380",
+   "name": "KCC",
+   "market": "KOSPI",
+   "close": 449000,
+   "rate": 11.14,
+   "value": 19863064750
+  },
+  {
+   "code": "348210",
+   "name": "넥스틴",
+   "market": "KOSDAQ",
+   "close": 25600,
+   "rate": 11.06,
+   "value": 1645903325
+  },
+  {
+   "code": "397030",
+   "name": "에이프릴바이오",
+   "market": "KOSDAQ",
+   "close": 16970,
+   "rate": 11.06,
+   "value": 3725677260
+  },
+  {
+   "code": "006840",
+   "name": "AK홀딩스",
+   "market": "KOSPI",
+   "close": 9090,
+   "rate": 10.99,
+   "value": 1015371725
+  },
+  {
+   "code": "468670",
+   "name": "브릴스",
+   "market": "KOSDAQ",
+   "close": 12370,
+   "rate": 10.94,
+   "value": 9760576815
+  },
+  {
+   "code": "460940",
+   "name": "피앤에스로보틱스",
+   "market": "KOSDAQ",
+   "close": 6100,
+   "rate": 10.91,
+   "value": 9313089305
+  },
+  {
+   "code": "445680",
+   "name": "큐리옥스바이오시스템즈",
+   "market": "KOSDAQ",
+   "close": 43250,
+   "rate": 10.9,
+   "value": 12173044675
+  },
+  {
+   "code": "138070",
+   "name": "신진에스엠",
+   "market": "KOSDAQ",
+   "close": 1448,
+   "rate": 10.87,
+   "value": 7690005
+  },
+  {
+   "code": "066970",
+   "name": "엘앤에프",
+   "market": "KOSPI",
+   "close": 77100,
+   "rate": 10.62,
+   "value": 32786096950
+  },
+  {
+   "code": "039560",
+   "name": "다산네트웍스",
+   "market": "KOSDAQ",
+   "close": 2820,
+   "rate": 10.59,
+   "value": 3650674347
+  },
+  {
+   "code": "038680",
+   "name": "에스넷",
+   "market": "KOSDAQ",
+   "close": 4290,
+   "rate": 10.57,
+   "value": 34231911638
+  },
+  {
+   "code": "092040",
+   "name": "아미코젠",
+   "market": "KOSDAQ",
+   "close": 1258,
+   "rate": 10.54,
+   "value": 890705212
+  },
+  {
+   "code": "006110",
+   "name": "삼아알미늄",
+   "market": "KOSPI",
+   "close": 53000,
+   "rate": 10.42,
+   "value": 15706478475
+  },
+  {
+   "code": "0009K0",
+   "name": "에임드바이오",
+   "market": "KOSDAQ",
+   "close": 19280,
+   "rate": 10.42,
+   "value": 8638459050
+  },
+  {
+   "code": "067390",
+   "name": "아스트",
+   "market": "KOSDAQ",
+   "close": 4665,
+   "rate": 10.41,
+   "value": 405628059
+  },
+  {
+   "code": "005440",
+   "name": "현대지에프홀딩스",
+   "market": "KOSPI",
+   "close": 12630,
+   "rate": 10.4,
+   "value": 8302023995
+  },
+  {
+   "code": "0053F0",
+   "name": "티앤이코리아",
+   "market": "KOSDAQ",
+   "close": 21250,
+   "rate": 10.39,
+   "value": 4247554505
+  },
+  {
+   "code": "365590",
+   "name": "하이딥",
+   "market": "KOSDAQ",
+   "close": 1446,
+   "rate": 10.38,
+   "value": 27778887
+  },
+  {
+   "code": "232830",
+   "name": "아이티센피엔에스",
+   "market": "KOSDAQ",
+   "close": 3380,
+   "rate": -10.58,
+   "value": 2670892380
+  },
+  {
+   "code": "005430",
+   "name": "한국공항",
+   "market": "KOSPI",
+   "close": 95600,
+   "rate": -10.65,
+   "value": 5013444350
+  },
+  {
+   "code": "203650",
+   "name": "드림시큐리티",
+   "market": "KOSDAQ",
+   "close": 3385,
+   "rate": -10.8,
+   "value": 30363829753
+  },
+  {
+   "code": "056360",
+   "name": "코위버",
+   "market": "KOSDAQ",
+   "close": 7850,
+   "rate": -11.0,
+   "value": 3155403120
+  },
+  {
+   "code": "115440",
+   "name": "우리넷",
+   "market": "KOSDAQ",
+   "close": 10740,
+   "rate": -11.17,
+   "value": 3874201980
+  },
+  {
+   "code": "087010",
+   "name": "펩트론",
+   "market": "KOSDAQ",
+   "close": 75100,
+   "rate": -11.54,
+   "value": 94744670150
+  },
+  {
+   "code": "131760",
+   "name": "파인텍",
+   "market": "KOSDAQ",
+   "close": 1313,
+   "rate": -11.64,
+   "value": 1131540462
+  },
+  {
+   "code": "304840",
+   "name": "타임X AI",
+   "market": "KOSDAQ",
+   "close": 1928,
+   "rate": -11.96,
+   "value": 5711829886
+  },
+  {
+   "code": "373200",
+   "name": "엑스플러스",
+   "market": "KOSDAQ",
+   "close": 1056,
+   "rate": -12.0,
+   "value": 1693526443
+  },
+  {
+   "code": "317120",
+   "name": "라닉스",
+   "market": "KOSDAQ",
+   "close": 1694,
+   "rate": -13.97,
+   "value": 3320956672
+  },
+  {
+   "code": "070300",
+   "name": "퀀텀레일",
+   "market": "KOSDAQ",
+   "close": 382,
+   "rate": -14.35,
+   "value": 4666824847
+  },
+  {
+   "code": "060900",
+   "name": "에이전트AI",
+   "market": "KOSDAQ",
+   "close": 2375,
+   "rate": -19.49,
+   "value": 2337965541
+  },
+  {
+   "code": "950160",
+   "name": "코오롱티슈진",
+   "market": "KOSDAQ",
+   "close": 8730,
+   "rate": -29.94,
+   "value": 5355833640
+  }
+ ],
+ "top_value_50": [
+  {
+   "code": "000660",
+   "name": "SK하이닉스",
+   "market": "KOSPI",
+   "close": 1267000,
+   "rate": 2.67,
+   "value": 3890170980000
+  },
+  {
+   "code": "005930",
+   "name": "삼성전자",
+   "market": "KOSPI",
+   "close": 187000,
+   "rate": 0.81,
+   "value": 2246885573350
+  },
+  {
+   "code": "009150",
+   "name": "삼성전기",
+   "market": "KOSPI",
+   "close": 968000,
+   "rate": 0.94,
+   "value": 660501230000
+  },
+  {
+   "code": "005935",
+   "name": "삼성전자우",
+   "market": "KOSPI",
+   "close": 155500,
+   "rate": 0.97,
+   "value": 471846128400
+  },
+  {
+   "code": "402340",
+   "name": "SK스퀘어",
+   "market": "KOSPI",
+   "close": 771000,
+   "rate": 0.52,
+   "value": 366465247000
+  },
+  {
+   "code": "053300",
+   "name": "한국정보인증",
+   "market": "KOSDAQ",
+   "close": 10990,
+   "rate": 0.46,
+   "value": 363606348355
+  },
+  {
+   "code": "443670",
+   "name": "에스피소프트",
+   "market": "KOSDAQ",
+   "close": 9980,
+   "rate": 29.95,
+   "value": 340852816765
+  },
+  {
+   "code": "263860",
+   "name": "지니언스",
+   "market": "KOSDAQ",
+   "close": 66700,
+   "rate": -5.66,
+   "value": 306657786250
+  },
+  {
+   "code": "471800",
+   "name": "에이엘로봇",
+   "market": "KOSDAQ",
+   "close": 17280,
+   "rate": 21.95,
+   "value": 287390337555
+  },
+  {
+   "code": "018260",
+   "name": "삼성에스디에스",
+   "market": "KOSPI",
+   "close": 279000,
+   "rate": 6.49,
+   "value": 254867404750
+  },
+  {
+   "code": "064400",
+   "name": "LG씨엔에스",
+   "market": "KOSPI",
+   "close": 90000,
+   "rate": 4.65,
+   "value": 229993590950
+  },
+  {
+   "code": "006400",
+   "name": "삼성SDI",
+   "market": "KOSPI",
+   "close": 473000,
+   "rate": 7.13,
+   "value": 222352377000
+  },
+  {
+   "code": "034730",
+   "name": "SK",
+   "market": "KOSPI",
+   "close": 598000,
+   "rate": 2.75,
+   "value": 170314455500
+  },
+  {
+   "code": "271160",
+   "name": "하나에어로",
+   "market": "KOSDAQ",
+   "close": 7800,
+   "rate": 12.23,
+   "value": 168522843440
+  },
+  {
+   "code": "036930",
+   "name": "주성엔지니어링",
+   "market": "KOSDAQ",
+   "close": 154600,
+   "rate": 6.25,
+   "value": 165618406450
+  },
+  {
+   "code": "028260",
+   "name": "삼성물산",
+   "market": "KOSPI",
+   "close": 314000,
+   "rate": 6.08,
+   "value": 151180015000
+  },
+  {
+   "code": "005490",
+   "name": "POSCO홀딩스",
+   "market": "KOSPI",
+   "close": 289500,
+   "rate": 8.43,
+   "value": 145247514750
+  },
+  {
+   "code": "053800",
+   "name": "안랩",
+   "market": "KOSDAQ",
+   "close": 199000,
+   "rate": 3.27,
+   "value": 134926837200
+  },
+  {
+   "code": "356680",
+   "name": "엑스게이트",
+   "market": "KOSDAQ",
+   "close": 32600,
+   "rate": -4.12,
+   "value": 132663861925
+  },
+  {
+   "code": "158430",
+   "name": "아톤",
+   "market": "KOSDAQ",
+   "close": 9100,
+   "rate": -0.76,
+   "value": 130187541060
+  },
+  {
+   "code": "373220",
+   "name": "LG에너지솔루션",
+   "market": "KOSPI",
+   "close": 324500,
+   "rate": 7.45,
+   "value": 130143897500
+  },
+  {
+   "code": "105560",
+   "name": "KB금융",
+   "market": "KOSPI",
+   "close": 154500,
+   "rate": 3.48,
+   "value": 124897809400
+  },
+  {
+   "code": "067920",
+   "name": "이글루",
+   "market": "KOSDAQ",
+   "close": 12450,
+   "rate": 28.62,
+   "value": 120687965285
+  },
+  {
+   "code": "028050",
+   "name": "삼성E&A",
+   "market": "KOSPI",
+   "close": 68200,
+   "rate": 1.19,
+   "value": 113712627100
+  },
+  {
+   "code": "277810",
+   "name": "레인보우로보틱스",
+   "market": "KOSDAQ",
+   "close": 521000,
+   "rate": 0.77,
+   "value": 112442006000
+  },
+  {
+   "code": "267260",
+   "name": "HD현대일렉트릭",
+   "market": "KOSPI",
+   "close": 548000,
+   "rate": -1.44,
+   "value": 105911695000
+  },
+  {
+   "code": "010120",
+   "name": "LS ELECTRIC",
+   "market": "KOSPI",
+   "close": 154300,
+   "rate": 0.85,
+   "value": 99896702250
+  },
+  {
+   "code": "000270",
+   "name": "기아",
+   "market": "KOSPI",
+   "close": 100300,
+   "rate": 0.3,
+   "value": 98045136598
+  },
+  {
+   "code": "136540",
+   "name": "윈스테크넷",
+   "market": "KOSDAQ",
+   "close": 19630,
+   "rate": 14.73,
+   "value": 97937793265
+  },
+  {
+   "code": "298040",
+   "name": "효성중공업",
+   "market": "KOSPI",
+   "close": 2200000,
+   "rate": 0.09,
+   "value": 97912845500
+  },
+  {
+   "code": "086790",
+   "name": "하나금융지주",
+   "market": "KOSPI",
+   "close": 126200,
+   "rate": 2.1,
+   "value": 97171299500
+  },
+  {
+   "code": "087010",
+   "name": "펩트론",
+   "market": "KOSDAQ",
+   "close": 75100,
+   "rate": -11.54,
+   "value": 94744670150
+  },
+  {
+   "code": "267250",
+   "name": "HD현대",
+   "market": "KOSPI",
+   "close": 157600,
+   "rate": 9.9,
+   "value": 93372697200
+  },
+  {
+   "code": "316140",
+   "name": "우리금융지주",
+   "market": "KOSPI",
+   "close": 33200,
+   "rate": 4.08,
+   "value": 89825155225
+  },
+  {
+   "code": "034020",
+   "name": "두산에너빌리티",
+   "market": "KOSPI",
+   "close": 49900,
+   "rate": 0.71,
+   "value": 87038383375
+  },
+  {
+   "code": "180640",
+   "name": "한진칼",
+   "market": "KOSPI",
+   "close": 193900,
+   "rate": -9.18,
+   "value": 85785538250
+  },
+  {
+   "code": "006340",
+   "name": "대원전선",
+   "market": "KOSPI",
+   "close": 11530,
+   "rate": 3.13,
+   "value": 85033254890
+  },
+  {
+   "code": "207940",
+   "name": "삼성바이오로직스",
+   "market": "KOSPI",
+   "close": 1357000,
+   "rate": 1.42,
+   "value": 83687965000
+  },
+  {
+   "code": "012330",
+   "name": "현대모비스",
+   "market": "KOSPI",
+   "close": 345500,
+   "rate": 0.73,
+   "value": 83041620250
+  },
+  {
+   "code": "005380",
+   "name": "현대차",
+   "market": "KOSPI",
+   "close": 270500,
+   "rate": 0.93,
+   "value": 80870704000
+  },
+  {
+   "code": "042700",
+   "name": "한미반도체",
+   "market": "KOSPI",
+   "close": 171300,
+   "rate": 2.27,
+   "value": 80010223200
+  },
+  {
+   "code": "055550",
+   "name": "신한지주",
+   "market": "KOSPI",
+   "close": 91200,
+   "rate": 2.7,
+   "value": 78137937950
+  },
+  {
+   "code": "457190",
+   "name": "이수스페셜티케미컬",
+   "market": "KOSPI",
+   "close": 87500,
+   "rate": 20.36,
+   "value": 77668024300
+  },
+  {
+   "code": "353200",
+   "name": "대덕전자",
+   "market": "KOSPI",
+   "close": 85800,
+   "rate": 4.89,
+   "value": 76614918500
+  },
+  {
+   "code": "068270",
+   "name": "셀트리온",
+   "market": "KOSPI",
+   "close": 219000,
+   "rate": 0.69,
+   "value": 76444329000
+  },
+  {
+   "code": "090710",
+   "name": "휴림로봇",
+   "market": "KOSDAQ",
+   "close": 7700,
+   "rate": 5.48,
+   "value": 75184146815
+  },
+  {
+   "code": "222800",
+   "name": "심텍",
+   "market": "KOSDAQ",
+   "close": 108100,
+   "rate": 2.08,
+   "value": 75010739450
+  },
+  {
+   "code": "030530",
+   "name": "원익홀딩스",
+   "market": "KOSDAQ",
+   "close": 30550,
+   "rate": 7.01,
+   "value": 72598152750
+  },
+  {
+   "code": "066570",
+   "name": "LG전자",
+   "market": "KOSPI",
+   "close": 152200,
+   "rate": 1.4,
+   "value": 72209888050
+  },
+  {
+   "code": "058610",
+   "name": "에스피지",
+   "market": "KOSDAQ",
+   "close": 102100,
+   "rate": 6.24,
+   "value": 71073093750
+  }
+ ],
+ "investors": {},
+ "net_buy_top10": {
+  "KOSPI": {},
+  "KOSDAQ": {}
+ },
+ "signals": [
+  {
+   "code": "005930",
+   "name": "삼성전자",
+   "market": "KOSPI",
+   "close": 187000,
+   "rate": 0.81,
+   "value": 2246885573350,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "000660",
+   "name": "SK하이닉스",
+   "market": "KOSPI",
+   "close": 1267000,
+   "rate": 2.67,
+   "value": 3890170980000,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "005935",
+   "name": "삼성전자우",
+   "market": "KOSPI",
+   "close": 155500,
+   "rate": 0.97,
+   "value": 471846128400,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "402340",
+   "name": "SK스퀘어",
+   "market": "KOSPI",
+   "close": 771000,
+   "rate": 0.52,
+   "value": 366465247000,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "373220",
+   "name": "LG에너지솔루션",
+   "market": "KOSPI",
+   "close": 324500,
+   "rate": 7.45,
+   "value": 130143897500,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "009150",
+   "name": "삼성전기",
+   "market": "KOSPI",
+   "close": 968000,
+   "rate": 0.94,
+   "value": 660501230000,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "207940",
+   "name": "삼성바이오로직스",
+   "market": "KOSPI",
+   "close": 1357000,
+   "rate": 1.42,
+   "value": 83687965000,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "005380",
+   "name": "현대차",
+   "market": "KOSPI",
+   "close": 270500,
+   "rate": 0.93,
+   "value": 80870704000,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "105560",
+   "name": "KB금융",
+   "market": "KOSPI",
+   "close": 154500,
+   "rate": 3.48,
+   "value": 124897809400,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "068270",
+   "name": "셀트리온",
+   "market": "KOSPI",
+   "close": 219000,
+   "rate": 0.69,
+   "value": 76444329000,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "028260",
+   "name": "삼성물산",
+   "market": "KOSPI",
+   "close": 314000,
+   "rate": 6.08,
+   "value": 151180015000,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "034730",
+   "name": "SK",
+   "market": "KOSPI",
+   "close": 598000,
+   "rate": 2.75,
+   "value": 170314455500,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "055550",
+   "name": "신한지주",
+   "market": "KOSPI",
+   "close": 91200,
+   "rate": 2.7,
+   "value": 78137937950,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "000270",
+   "name": "기아",
+   "market": "KOSPI",
+   "close": 100300,
+   "rate": 0.3,
+   "value": 98045136598,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "006400",
+   "name": "삼성SDI",
+   "market": "KOSPI",
+   "close": 473000,
+   "rate": 7.13,
+   "value": 222352377000,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "086790",
+   "name": "하나금융지주",
+   "market": "KOSPI",
+   "close": 126200,
+   "rate": 2.1,
+   "value": 97171299500,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "034020",
+   "name": "두산에너빌리티",
+   "market": "KOSPI",
+   "close": 49900,
+   "rate": 0.71,
+   "value": 87038383375,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "012330",
+   "name": "현대모비스",
+   "market": "KOSPI",
+   "close": 345500,
+   "rate": 0.73,
+   "value": 83041620250,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "066570",
+   "name": "LG전자",
+   "market": "KOSPI",
+   "close": 152200,
+   "rate": 1.4,
+   "value": 72209888050,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "316140",
+   "name": "우리금융지주",
+   "market": "KOSPI",
+   "close": 33200,
+   "rate": 4.08,
+   "value": 89825155225,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "010120",
+   "name": "LS ELECTRIC",
+   "market": "KOSPI",
+   "close": 154300,
+   "rate": 0.85,
+   "value": 99896702250,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "005490",
+   "name": "POSCO홀딩스",
+   "market": "KOSPI",
+   "close": 289500,
+   "rate": 8.43,
+   "value": 145247514750,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "018260",
+   "name": "삼성에스디에스",
+   "market": "KOSPI",
+   "close": 279000,
+   "rate": 6.49,
+   "value": 254867404750,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "298040",
+   "name": "효성중공업",
+   "market": "KOSPI",
+   "close": 2200000,
+   "rate": 0.09,
+   "value": 97912845500,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "267260",
+   "name": "HD현대일렉트릭",
+   "market": "KOSPI",
+   "close": 548000,
+   "rate": -1.44,
+   "value": 105911695000,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "042700",
+   "name": "한미반도체",
+   "market": "KOSPI",
+   "close": 171300,
+   "rate": 2.27,
+   "value": 80010223200,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "028050",
+   "name": "삼성E&A",
+   "market": "KOSPI",
+   "close": 68200,
+   "rate": 1.19,
+   "value": 113712627100,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "180640",
+   "name": "한진칼",
+   "market": "KOSPI",
+   "close": 193900,
+   "rate": -9.18,
+   "value": 85785538250,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "267250",
+   "name": "HD현대",
+   "market": "KOSPI",
+   "close": 157600,
+   "rate": 9.9,
+   "value": 93372697200,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "064400",
+   "name": "LG씨엔에스",
+   "market": "KOSPI",
+   "close": 90000,
+   "rate": 4.65,
+   "value": 229993590950,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "353200",
+   "name": "대덕전자",
+   "market": "KOSPI",
+   "close": 85800,
+   "rate": 4.89,
+   "value": 76614918500,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "004020",
+   "name": "현대제철",
+   "market": "KOSPI",
+   "close": 31900,
+   "rate": 13.32,
+   "value": 50693251200,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "002380",
+   "name": "KCC",
+   "market": "KOSPI",
+   "close": 449000,
+   "rate": 11.14,
+   "value": 19863064750,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "066970",
+   "name": "엘앤에프",
+   "market": "KOSPI",
+   "close": 77100,
+   "rate": 10.62,
+   "value": 32786096950,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "457190",
+   "name": "이수스페셜티케미컬",
+   "market": "KOSPI",
+   "close": 87500,
+   "rate": 20.36,
+   "value": 77668024300,
+   "selected_by": [
+    "top_value_50",
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "001720",
+   "name": "신영증권",
+   "market": "KOSPI",
+   "close": 141300,
+   "rate": 11.26,
+   "value": 3268126000,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "005440",
+   "name": "현대지에프홀딩스",
+   "market": "KOSPI",
+   "close": 12630,
+   "rate": 10.4,
+   "value": 8302023995,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "006340",
+   "name": "대원전선",
+   "market": "KOSPI",
+   "close": 11530,
+   "rate": 3.13,
+   "value": 85033254890,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "006110",
+   "name": "삼아알미늄",
+   "market": "KOSPI",
+   "close": 53000,
+   "rate": 10.42,
+   "value": 15706478475,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "007700",
+   "name": "F&F홀딩스",
+   "market": "KOSPI",
+   "close": 16250,
+   "rate": 14.6,
+   "value": 2180202850,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "003030",
+   "name": "세아제강지주",
+   "market": "KOSPI",
+   "close": 131000,
+   "rate": 12.64,
+   "value": 6728720400,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "005430",
+   "name": "한국공항",
+   "market": "KOSPI",
+   "close": 95600,
+   "rate": -10.65,
+   "value": 5013444350,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "092200",
+   "name": "디아이씨",
+   "market": "KOSPI",
+   "close": 5540,
+   "rate": 23.94,
+   "value": 19545161856,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "005010",
+   "name": "휴스틸",
+   "market": "KOSPI",
+   "close": 3235,
+   "rate": 16.16,
+   "value": 4423684955,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "007860",
+   "name": "서연",
+   "market": "KOSPI",
+   "close": 7560,
+   "rate": 18.5,
+   "value": 2789373945,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "006840",
+   "name": "AK홀딩스",
+   "market": "KOSPI",
+   "close": 9090,
+   "rate": 10.99,
+   "value": 1015371725,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "465770",
+   "name": "STX그린로지스",
+   "market": "KOSPI",
+   "close": 2010,
+   "rate": 29.84,
+   "value": 2445172210,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "001527",
+   "name": "동양2우B",
+   "market": "KOSPI",
+   "close": 5200,
+   "rate": 71.9,
+   "value": 1038835420,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "247540",
+   "name": "에코프로비엠",
+   "market": "KOSDAQ",
+   "close": 97100,
+   "rate": 11.48,
+   "value": 49505349050,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "277810",
+   "name": "레인보우로보틱스",
+   "market": "KOSDAQ",
+   "close": 521000,
+   "rate": 0.77,
+   "value": 112442006000,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "036930",
+   "name": "주성엔지니어링",
+   "market": "KOSDAQ",
+   "close": 154600,
+   "rate": 6.25,
+   "value": 165618406450,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "222800",
+   "name": "심텍",
+   "market": "KOSDAQ",
+   "close": 108100,
+   "rate": 2.08,
+   "value": 75010739450,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "310210",
+   "name": "보로노이",
+   "market": "KOSDAQ",
+   "close": 176800,
+   "rate": 12.33,
+   "value": 35808285350,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "030530",
+   "name": "원익홀딩스",
+   "market": "KOSDAQ",
+   "close": 30550,
+   "rate": 7.01,
+   "value": 72598152750,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "058610",
+   "name": "에스피지",
+   "market": "KOSDAQ",
+   "close": 102100,
+   "rate": 6.24,
+   "value": 71073093750,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "053800",
+   "name": "안랩",
+   "market": "KOSDAQ",
+   "close": 199000,
+   "rate": 3.27,
+   "value": 134926837200,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "218410",
+   "name": "RFHIC",
+   "market": "KOSDAQ",
+   "close": 74100,
+   "rate": 14.18,
+   "value": 61001245350,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "087010",
+   "name": "펩트론",
+   "market": "KOSDAQ",
+   "close": 75100,
+   "rate": -11.54,
+   "value": 94744670150,
+   "selected_by": [
+    "top_value_50",
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "0009K0",
+   "name": "에임드바이오",
+   "market": "KOSDAQ",
+   "close": 19280,
+   "rate": 10.42,
+   "value": 8638459050,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "032500",
+   "name": "케이엠더블유",
+   "market": "KOSDAQ",
+   "close": 24950,
+   "rate": 12.39,
+   "value": 14649321975,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "356680",
+   "name": "엑스게이트",
+   "market": "KOSDAQ",
+   "close": 32600,
+   "rate": -4.12,
+   "value": 132663861925,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "090710",
+   "name": "휴림로봇",
+   "market": "KOSDAQ",
+   "close": 7700,
+   "rate": 5.48,
+   "value": 75184146815,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "281740",
+   "name": "레이크머티리얼즈",
+   "market": "KOSDAQ",
+   "close": 13290,
+   "rate": 20.82,
+   "value": 23619104135,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "036830",
+   "name": "솔브레인홀딩스",
+   "market": "KOSDAQ",
+   "close": 37500,
+   "rate": 11.61,
+   "value": 1691845125,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "445680",
+   "name": "큐리옥스바이오시스템즈",
+   "market": "KOSDAQ",
+   "close": 43250,
+   "rate": 10.9,
+   "value": 12173044675,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "950160",
+   "name": "코오롱티슈진",
+   "market": "KOSDAQ",
+   "close": 8730,
+   "rate": -29.94,
+   "value": 5355833640,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "263860",
+   "name": "지니언스",
+   "market": "KOSDAQ",
+   "close": 66700,
+   "rate": -5.66,
+   "value": 306657786250,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "042000",
+   "name": "카페24",
+   "market": "KOSDAQ",
+   "close": 22100,
+   "rate": 29.77,
+   "value": 57976661310,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "397030",
+   "name": "에이프릴바이오",
+   "market": "KOSDAQ",
+   "close": 16970,
+   "rate": 11.06,
+   "value": 3725677260,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "053300",
+   "name": "한국정보인증",
+   "market": "KOSDAQ",
+   "close": 10990,
+   "rate": 0.46,
+   "value": 363606348355,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "159010",
+   "name": "아스플로",
+   "market": "KOSDAQ",
+   "close": 30050,
+   "rate": 14.91,
+   "value": 9817697875,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "475960",
+   "name": "토모큐브",
+   "market": "KOSDAQ",
+   "close": 28050,
+   "rate": 13.1,
+   "value": 2252386575,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "203650",
+   "name": "드림시큐리티",
+   "market": "KOSDAQ",
+   "close": 3385,
+   "rate": -10.8,
+   "value": 30363829753,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "348210",
+   "name": "넥스틴",
+   "market": "KOSDAQ",
+   "close": 25600,
+   "rate": 11.06,
+   "value": 1645903325,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "108860",
+   "name": "셀바스AI",
+   "market": "KOSDAQ",
+   "close": 9290,
+   "rate": 13.99,
+   "value": 35638855830,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "0035S0",
+   "name": "빅웨이브로보틱스",
+   "market": "KOSDAQ",
+   "close": 24600,
+   "rate": 29.95,
+   "value": 49455012815,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "0053F0",
+   "name": "티앤이코리아",
+   "market": "KOSDAQ",
+   "close": 21250,
+   "rate": 10.39,
+   "value": 4247554505,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "443670",
+   "name": "에스피소프트",
+   "market": "KOSDAQ",
+   "close": 9980,
+   "rate": 29.95,
+   "value": 340852816765,
+   "selected_by": [
+    "top_value_50",
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "136540",
+   "name": "윈스테크넷",
+   "market": "KOSDAQ",
+   "close": 19630,
+   "rate": 14.73,
+   "value": 97937793265,
+   "selected_by": [
+    "top_value_50",
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "393890",
+   "name": "더블유씨피",
+   "market": "KOSDAQ",
+   "close": 6720,
+   "rate": 12.0,
+   "value": 1716313000,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "158430",
+   "name": "아톤",
+   "market": "KOSDAQ",
+   "close": 9100,
+   "rate": -0.76,
+   "value": 130187541060,
+   "selected_by": [
+    "top_value_50"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "494120",
+   "name": "큐리오시스",
+   "market": "KOSDAQ",
+   "close": 14230,
+   "rate": 11.87,
+   "value": 3040626125,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "471800",
+   "name": "에이엘로봇",
+   "market": "KOSDAQ",
+   "close": 17280,
+   "rate": 21.95,
+   "value": 287390337555,
+   "selected_by": [
+    "top_value_50",
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "304100",
+   "name": "솔트룩스",
+   "market": "KOSDAQ",
+   "close": 16530,
+   "rate": 27.55,
+   "value": 28867676150,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "067390",
+   "name": "아스트",
+   "market": "KOSDAQ",
+   "close": 4665,
+   "rate": 10.41,
+   "value": 405628059,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "402030",
+   "name": "코난테크놀로지",
+   "market": "KOSDAQ",
+   "close": 15010,
+   "rate": 29.96,
+   "value": 245638650,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "032940",
+   "name": "원익",
+   "market": "KOSDAQ",
+   "close": 7920,
+   "rate": 12.02,
+   "value": 12683008935,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "230240",
+   "name": "에치에프알",
+   "market": "KOSDAQ",
+   "close": 12150,
+   "rate": 16.6,
+   "value": 3134058480,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "468670",
+   "name": "브릴스",
+   "market": "KOSDAQ",
+   "close": 12370,
+   "rate": 10.94,
+   "value": 9760576815,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "271160",
+   "name": "하나에어로",
+   "market": "KOSDAQ",
+   "close": 7800,
+   "rate": 12.23,
+   "value": 168522843440,
+   "selected_by": [
+    "top_value_50",
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "067920",
+   "name": "이글루",
+   "market": "KOSDAQ",
+   "close": 12450,
+   "rate": 28.62,
+   "value": 120687965285,
+   "selected_by": [
+    "top_value_50",
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "170790",
+   "name": "파이오링크",
+   "market": "KOSDAQ",
+   "close": 19360,
+   "rate": 16.35,
+   "value": 48267520585,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "039560",
+   "name": "다산네트웍스",
+   "market": "KOSDAQ",
+   "close": 2820,
+   "rate": 10.59,
+   "value": 3650674347,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "115440",
+   "name": "우리넷",
+   "market": "KOSDAQ",
+   "close": 10740,
+   "rate": -11.17,
+   "value": 3874201980,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "092040",
+   "name": "아미코젠",
+   "market": "KOSDAQ",
+   "close": 1258,
+   "rate": 10.54,
+   "value": 890705212,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "038680",
+   "name": "에스넷",
+   "market": "KOSDAQ",
+   "close": 4290,
+   "rate": 10.57,
+   "value": 34231911638,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "0011A0",
+   "name": "액스비스",
+   "market": "KOSDAQ",
+   "close": 9000,
+   "rate": 13.35,
+   "value": 10690976950,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "0015S0",
+   "name": "페스카로",
+   "market": "KOSDAQ",
+   "close": 8630,
+   "rate": 14.76,
+   "value": 21992032680,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "460940",
+   "name": "피앤에스로보틱스",
+   "market": "KOSDAQ",
+   "close": 6100,
+   "rate": 10.91,
+   "value": 9313089305,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "453450",
+   "name": "그리드위즈",
+   "market": "KOSDAQ",
+   "close": 11440,
+   "rate": 16.02,
+   "value": 236584555,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "096250",
+   "name": "와이즈넛",
+   "market": "KOSDAQ",
+   "close": 6620,
+   "rate": 14.34,
+   "value": 6740326860,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "056360",
+   "name": "코위버",
+   "market": "KOSDAQ",
+   "close": 7850,
+   "rate": -11.0,
+   "value": 3155403120,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "039980",
+   "name": "폴라리스AI",
+   "market": "KOSDAQ",
+   "close": 5260,
+   "rate": 12.03,
+   "value": 37379608810,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "412350",
+   "name": "레이저쎌",
+   "market": "KOSDAQ",
+   "close": 4575,
+   "rate": 11.31,
+   "value": 6763625374,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "465480",
+   "name": "인스피언",
+   "market": "KOSDAQ",
+   "close": 6270,
+   "rate": 29.95,
+   "value": 6722156445,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "027050",
+   "name": "코리아나",
+   "market": "KOSDAQ",
+   "close": 1523,
+   "rate": 18.43,
+   "value": 8247934646,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "430690",
+   "name": "한싹",
+   "market": "KOSDAQ",
+   "close": 5440,
+   "rate": 12.28,
+   "value": 32212438973,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "232830",
+   "name": "아이티센피엔에스",
+   "market": "KOSDAQ",
+   "close": 3380,
+   "rate": -10.58,
+   "value": 2670892380,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "288180",
+   "name": "케이피항공산업",
+   "market": "KOSDAQ",
+   "close": 6650,
+   "rate": 18.54,
+   "value": 761398250,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "089790",
+   "name": "제이티",
+   "market": "KOSDAQ",
+   "close": 4475,
+   "rate": 12.44,
+   "value": 141839400,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "290270",
+   "name": "휴네시온",
+   "market": "KOSDAQ",
+   "close": 4080,
+   "rate": 22.71,
+   "value": 21280763595,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "450520",
+   "name": "인스웨이브",
+   "market": "KOSDAQ",
+   "close": 2145,
+   "rate": 12.89,
+   "value": 182689792,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "016670",
+   "name": "디모아",
+   "market": "KOSDAQ",
+   "close": 3065,
+   "rate": 11.45,
+   "value": 712014432,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "099390",
+   "name": "브레인즈컴퍼니",
+   "market": "KOSDAQ",
+   "close": 3725,
+   "rate": 11.19,
+   "value": 370006073,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "373200",
+   "name": "엑스플러스",
+   "market": "KOSDAQ",
+   "close": 1056,
+   "rate": -12.0,
+   "value": 1693526443,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "469750",
+   "name": "아이비젼웍스",
+   "market": "KOSDAQ",
+   "close": 3785,
+   "rate": 11.65,
+   "value": 67442780,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "317120",
+   "name": "라닉스",
+   "market": "KOSDAQ",
+   "close": 1694,
+   "rate": -13.97,
+   "value": 3320956672,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "365590",
+   "name": "하이딥",
+   "market": "KOSDAQ",
+   "close": 1446,
+   "rate": 10.38,
+   "value": 27778887,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "304840",
+   "name": "타임X AI",
+   "market": "KOSDAQ",
+   "close": 1928,
+   "rate": -11.96,
+   "value": 5711829886,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "138070",
+   "name": "신진에스엠",
+   "market": "KOSDAQ",
+   "close": 1448,
+   "rate": 10.87,
+   "value": 7690005,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "098660",
+   "name": "에스티오",
+   "market": "KOSDAQ",
+   "close": 1661,
+   "rate": 13.22,
+   "value": 398551306,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "309930",
+   "name": "온길 넥스트",
+   "market": "KOSDAQ",
+   "close": 1005,
+   "rate": 16.18,
+   "value": 1508069567,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "340360",
+   "name": "다보링크",
+   "market": "KOSDAQ",
+   "close": 357,
+   "rate": 17.82,
+   "value": 465765730,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "354200",
+   "name": "엔젠바이오",
+   "market": "KOSDAQ",
+   "close": 984,
+   "rate": 29.99,
+   "value": 3921143544,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "060900",
+   "name": "에이전트AI",
+   "market": "KOSDAQ",
+   "close": 2375,
+   "rate": -19.49,
+   "value": 2337965541,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "438700",
+   "name": "버넥트",
+   "market": "KOSDAQ",
+   "close": 1331,
+   "rate": 29.98,
+   "value": 722488843,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "070300",
+   "name": "퀀텀레일",
+   "market": "KOSDAQ",
+   "close": 382,
+   "rate": -14.35,
+   "value": 4666824847,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "044480",
+   "name": "빌리언스",
+   "market": "KOSDAQ",
+   "close": 2370,
+   "rate": 14.49,
+   "value": 13184218,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "131760",
+   "name": "파인텍",
+   "market": "KOSDAQ",
+   "close": 1313,
+   "rate": -11.64,
+   "value": 1131540462,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "303030",
+   "name": "지니틱스",
+   "market": "KOSDAQ",
+   "close": 1240,
+   "rate": 16.0,
+   "value": 205444280,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "code": "065770",
+   "name": "CS",
+   "market": "KOSDAQ",
+   "close": 948,
+   "rate": 19.25,
+   "value": 3987197619,
+   "selected_by": [
+    "movers_10pct"
+   ],
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  }
+ ],
+ "summary": {
+  "candidates": 131,
+  "box_breakout": [],
+  "golden_cross": [],
+  "bollinger_break": [],
+  "long_resistance_break": [],
+  "long_resistance_try": [],
+  "first_limit_up": [],
+  "repeat_limit_up": [],
+  "signal_errors": 131
+ },
+ "errors": [
+  {
+   "where": "전 종목 당일 시세(pykrx)",
+   "error": "KeyError: \"None of [Index(['시가', '고가', '저가', '종가'], dtype='object')] are in the [columns]\""
+  },
+  {
+   "where": "투자자별 순매수(KOSPI)",
+   "error": "RuntimeError: 빈 데이터 (KRX 로그인 필요 가능)"
+  },
+  {
+   "where": "투자자별 순매수(KOSDAQ)",
+   "error": "RuntimeError: 빈 데이터 (KRX 로그인 필요 가능)"
+  },
+  {
+   "where": "순매수 상위(KOSPI 외국인)",
+   "error": "RuntimeError: 빈 데이터 (KRX 로그인 필요 가능)"
+  },
+  {
+   "where": "순매수 상위(KOSPI 기관)",
+   "error": "RuntimeError: 빈 데이터 (KRX 로그인 필요 가능)"
+  },
+  {
+   "where": "순매수 상위(KOSDAQ 외국인)",
+   "error": "RuntimeError: 빈 데이터 (KRX 로그인 필요 가능)"
+  },
+  {
+   "where": "순매수 상위(KOSDAQ 기관)",
+   "error": "RuntimeError: 빈 데이터 (KRX 로그인 필요 가능)"
+  },
+  {
+   "where": "일봉·신호(005930 삼성전자)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(000660 SK하이닉스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(005935 삼성전자우)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(402340 SK스퀘어)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(373220 LG에너지솔루션)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(009150 삼성전기)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(207940 삼성바이오로직스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(005380 현대차)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(105560 KB금융)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(068270 셀트리온)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(028260 삼성물산)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(034730 SK)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(055550 신한지주)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(000270 기아)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(006400 삼성SDI)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(086790 하나금융지주)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(034020 두산에너빌리티)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(012330 현대모비스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(066570 LG전자)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(316140 우리금융지주)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(010120 LS ELECTRIC)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(005490 POSCO홀딩스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(018260 삼성에스디에스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(298040 효성중공업)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(267260 HD현대일렉트릭)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(042700 한미반도체)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(028050 삼성E&A)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(180640 한진칼)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(267250 HD현대)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(064400 LG씨엔에스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(353200 대덕전자)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(004020 현대제철)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(002380 KCC)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(066970 엘앤에프)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(457190 이수스페셜티케미컬)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(001720 신영증권)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(005440 현대지에프홀딩스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(006340 대원전선)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(006110 삼아알미늄)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(007700 F&F홀딩스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(003030 세아제강지주)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(005430 한국공항)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(092200 디아이씨)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(005010 휴스틸)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(007860 서연)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(006840 AK홀딩스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(465770 STX그린로지스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(001527 동양2우B)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(247540 에코프로비엠)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(277810 레인보우로보틱스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(036930 주성엔지니어링)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(222800 심텍)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(310210 보로노이)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(030530 원익홀딩스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(058610 에스피지)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(053800 안랩)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(218410 RFHIC)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(087010 펩트론)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(0009K0 에임드바이오)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(032500 케이엠더블유)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(356680 엑스게이트)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(090710 휴림로봇)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(281740 레이크머티리얼즈)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(036830 솔브레인홀딩스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(445680 큐리옥스바이오시스템즈)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(950160 코오롱티슈진)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(263860 지니언스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(042000 카페24)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(397030 에이프릴바이오)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(053300 한국정보인증)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(159010 아스플로)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(475960 토모큐브)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(203650 드림시큐리티)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(348210 넥스틴)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(108860 셀바스AI)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(0035S0 빅웨이브로보틱스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(0053F0 티앤이코리아)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(443670 에스피소프트)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(136540 윈스테크넷)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(393890 더블유씨피)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(158430 아톤)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(494120 큐리오시스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(471800 에이엘로봇)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(304100 솔트룩스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(067390 아스트)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(402030 코난테크놀로지)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(032940 원익)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(230240 에치에프알)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(468670 브릴스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(271160 하나에어로)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(067920 이글루)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(170790 파이오링크)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(039560 다산네트웍스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(115440 우리넷)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(092040 아미코젠)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(038680 에스넷)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(0011A0 액스비스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(0015S0 페스카로)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(460940 피앤에스로보틱스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(453450 그리드위즈)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(096250 와이즈넛)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(056360 코위버)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(039980 폴라리스AI)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(412350 레이저쎌)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(465480 인스피언)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(027050 코리아나)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(430690 한싹)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(232830 아이티센피엔에스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(288180 케이피항공산업)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(089790 제이티)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(290270 휴네시온)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(450520 인스웨이브)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(016670 디모아)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(099390 브레인즈컴퍼니)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(373200 엑스플러스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(469750 아이비젼웍스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(317120 라닉스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(365590 하이딥)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(304840 타임X AI)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(138070 신진에스엠)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(098660 에스티오)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(309930 온길 넥스트)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(340360 다보링크)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(354200 엔젠바이오)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(060900 에이전트AI)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(438700 버넥트)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(070300 퀀텀레일)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(044480 빌리언스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(131760 파인텍)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(303030 지니틱스)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  },
+  {
+   "where": "일봉·신호(065770 CS)",
+   "error": "RuntimeError: FDR: RuntimeError: 일봉 마지막 날짜가 2026-12-08 (오늘 데이터 없음)"
+  }
+ ]
+}
