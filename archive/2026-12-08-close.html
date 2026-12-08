@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장마감 시황 · 테마 리포트</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #1a1d21; --muted: #6b7280;
+    --line: #e5e7eb; --up: #d92d20; --down: #1d64d8; --warn-bg: #fff7e6; --warn: #8a5a00;
+    --soft: #f3f5f8; --accent: #6d28d9; --accent-bg: #f3efff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --card: #181b21; --text: #e8eaed; --muted: #9aa0a6;
+      --line: #2a2e36; --up: #ff6b5e; --down: #5b9bff; --warn-bg: #2a2212; --warn: #f2c46d;
+      --soft: #20242c; --accent: #b79cff; --accent-bg: #241d38;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.6; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .stamp { color: var(--muted); font-size: .9rem; margin-bottom: 16px; }
+  .notice { background: var(--warn-bg); color: var(--warn); border-radius: 10px;
+    padding: 10px 14px; font-size: .9rem; margin-bottom: 16px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px; margin-bottom: 14px; }
+  h2 { font-size: 1.1rem; margin: 0 0 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .up { color: var(--up); font-weight: 600; }
+  .down { color: var(--down); font-weight: 600; }
+  .tag { display: inline-block; font-size: .72rem; color: var(--muted); border: 1px solid var(--line);
+    border-radius: 999px; padding: 0 7px; margin-left: 3px; font-weight: 400; vertical-align: 1px; }
+  .small { color: var(--muted); font-size: .85rem; margin: 8px 0 0; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  .idx { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .idx div { background: var(--soft); border-radius: 10px; padding: 10px 12px; }
+  .idx b { display: block; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+  .idx span { font-size: .8rem; color: var(--muted); }
+  /* 테마 딥 */
+  .deep-title { font-size: 1.15rem; margin: 22px 0 10px; }
+  .theme { padding: 0; overflow: hidden; }
+  .theme > h3 { margin: 0; padding: 10px 16px; font-size: 1rem; background: var(--accent-bg); color: var(--accent); }
+  .theme > h3 small { font-weight: 400; color: var(--muted); margin-left: 6px; font-size: .8rem; }
+  .theme .body { padding: 12px 16px 14px; }
+  .stk { margin: 10px 0 2px; font-weight: 700; line-height: 1.5; }
+  .stk:first-child { margin-top: 0; }
+  .stk .n { font-weight: 400; color: var(--muted); font-size: .85rem; }
+  .lead { display: inline-block; font-size: .7rem; font-weight: 700; color: #fff; background: var(--up);
+    border-radius: 4px; padding: 0 5px; margin-right: 4px; vertical-align: 2px; }
+  .news { list-style: none; padding: 0; margin: 4px 0 0; font-size: .9rem; }
+  .news li { padding-left: 14px; position: relative; }
+  .news li:before { content: "▸"; position: absolute; left: 0; color: var(--muted); }
+  .news a { color: inherit; }
+  .bg { background: var(--soft); border-radius: 8px; padding: 8px 12px; font-size: .88rem; margin-top: 6px; }
+  .rel { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+  .memo { font-size: .88rem; margin-top: 8px; border-left: 3px solid var(--accent); padding-left: 10px; }
+  .sched { font-size: .88rem; margin-top: 8px; }
+  .sched b { color: var(--accent); }
+  .weak h3 { background: var(--soft); color: var(--down); }
+  .src a { color: var(--muted); word-break: break-all; }
+  section { overflow-x: auto; }
+  footer { color: var(--muted); font-size: .8rem; text-align: center; margin-top: 20px; }
+  /* 종합판정 대시보드 */
+  .dash { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .dash div { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: .88rem; }
+  .dash div.wide { grid-column: 1 / -1; }
+  .dash span.k { display: block; font-size: .75rem; color: var(--muted); }
+  .badge { display: inline-block; font-weight: 700; font-size: .85rem; border-radius: 6px; padding: 1px 8px; color: #fff; }
+  .b-red { background: #d92d20; } .b-yel { background: #b7791f; } .b-grn { background: #15803d; } .b-gry { background: #6b7280; } .b-blu { background: #1d64d8; }
+  .grade { display: inline-block; font-size: .72rem; font-weight: 700; border-radius: 4px; padding: 0 6px; margin-right: 4px; color: #fff; vertical-align: 1px; }
+  .g-s { background: #6d28d9; } .g-a { background: #15803d; } .g-b { background: #b7791f; } .g-x { background: #6b7280; }
+  .sc { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: var(--soft); font-size: .88rem; }
+  .sc b.t { display: block; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>장마감 종합 리포트</h1>
+  <div class="stamp">2026년 12월 8일(화) · 종가 기준 · 18:20 작성 · 1단계(자동)</div>
+  <div class="notice">지수·환율·해외는 자동 수집 data/2026-12-08.json(17:40, 국내·아시아 bar_date=12/8 · 미국 12/7 ✔). <b>인포스탁 [1208마감체크](idxno=219332) 사용</b> — 정규장 투자자별 순매수는 이 값을 우선. 지수 거래대금·종목 수·프로그램은 자동 수집 실패 → 이비엔(EBN, 16:03) 기사 값 <span class="tag">기사·잠정</span>. 사용자가 올린 HTS 시장종합(15:5x 통합 중간값)·MARKETRY 정규장 히트맵(15:35)·ADR(15:30)·esignal(15:45) 메모(assets/charts/2026-12-08/README.md)를 보조로 사용. 테마게이지(17:43) 보조 — 가격에 NXT가 섞일 수 있어 정규장 기사 값을 우선. 분봉은 이 환경에서 받을 수 없어 <span class="tag">분봉 미확인</span>. 표는 <b>KRX 정규장</b> 기준(예외는 표시). 통합(KRX+NXT) 최종 수급은 20시 이후 블로그 2단계에서. 다음 거래일은 <b>12월 9일(수)</b>. 투자 판단 보조 자료이며 매매 권유가 아닙니다.</div>
+
+  <!-- ===== 종합판정 ===== -->
+  <section>
+    <h2>오늘의 종합판정</h2>
+    <div class="dash">
+      <div class="wide"><span class="k">① 오늘 시장 한 줄</span>간밤 미국 기술주 급락(나스닥 −1.49%·필라델피아 반도체 −3.96%) 여파로 <b>−2.11%(5,113.64) 출발 → 저가 5,105.98</b> 뒤, <b>배터리·철강·화학·지주사로 매수가 몰리며</b> 장중 고가로 마감: 코스피 <b>5,328.41</b>(<span class="up">+2.00%</span>), 코스닥 <b>729.53</b>(<span class="up">+3.15%</span>). 상승 724 : 하락 158로 <b>시장 폭은 매우 강함</b>. 하지만 <b>외국인은 현물 1조 원 넘게 팔아 3일 연속 매도</b>, 선물도 매도로 돌아섬 — 지수를 올린 건 기관·기타법인. STOP 해제선(5,348.86)까지 <b>약 20p 모자람</b>.</div>
+      <div><span class="k">② 장세 (MARKET REGIME)</span><span class="badge b-red">하락 추세</span><br>반등 1일차 · 5,106~5,349 박스 안 · V-KOSPI 51.27 · FOMC(12/10 04:00)·동시만기(12/10) 대기</div>
+      <div><span class="k">③ 다음 거래일(12/9 수) 매매 게이트</span><span class="badge b-red">STOP</span><br>신규매매 중단 유지. 코스피 <b>5,348.86 위 종가 + 외국인 현물 순매수 전환</b> 두 가지가 같이 나와야 LIMITED 재검토</div>
+      <div><span class="k">④ 미수 사용</span><span class="badge b-red">NO</span><br>하락 추세 · V-KOSPI 50 위 · 외국인 4조건 0/4 · FOMC 인상 예상·동시만기 직전</div>
+      <div><span class="k">⑤ 권장 투입 · 허용 손실</span><b>기준 한도의 0%</b><br>신규 진입 없음 → 거래당 허용 손실 사용 안 함 · 일일 손실 한도 기준 그대로(기존 보유 관리용)</div>
+      <div class="wide"><span class="k">⑥ 주도업종 TOP 3 (오늘 돈이 간 곳)</span>1. <b>배터리(2차전지)</b> — 배터리 +8.4%(MARKETRY 정규장), LG에너지솔루션 생산시설 15곳 중 13곳 재가동 + 양극재 수요 통계. 등급은 <b>▼ WEAKENING → 상향 보류(1일차)</b>(규칙: 하루 반등으로 상향 안 함) &nbsp;2. <b>소재(철강)</b> — ▲ EMERGING → <b>★ LEADER</b>(2일 연속 + 기관 순매수, 현대제철 +12.26%·POSCO홀딩스 +8.43%) &nbsp;3. <b>지주사</b> — ▲ EMERGING → <b>★ LEADER</b>(2일 연속 + 기관 순매수, DL·HD현대·롯데지주·삼성물산, 단 외국인은 매도). 관찰: <b>석유화학</b>(신규 ▲, LG화학 +10.00%)·<b>AI 소프트웨어</b>(― → ▲, AI 에이전트 상한가)</div>
+    </div>
+    <p class="small"><b>판정 근거</b>: 종가 5,328.41 — STOP 해제선 5,348.86 <b>미회복</b>(장중 고가 = 종가) · <b>외국인 3일 연속 현물 매도</b>(인포스탁 −1조2,232억, 매체별 −9,432~−1조2,232억) · 외국인 <b>K200 선물 −2,917계약 순매도 전환</b>(전일 +1,606) · 베이시스 <b>−1.57</b>(HTS 15:5x, 선물 820.75 − 현물 822.32) · 프로그램 비차익 −1,223억(EBN 정규장) → <b>외국인 4조건 0/4</b> · <b>V-KOSPI 51.27</b>(+0.93%, HTS 15:5x) · 거래대금 <b>14.18조(−9.4%)</b> — 지수 +2%인데 거래대금 감소 = 상승 동력 약함 <span class="tag">해석</span> · 12/10 새벽 4시 FOMC(25bp 인상 확률 94.9%, CME 페드워치·인포스탁) · 12/10 동시만기 · 12/10 밤 CPI.
+    <br><b>반대 근거</b>: <b>시장 폭 매우 강함</b> — 코스피 상승 724 / 하락 158(<b>4.58 : 1</b>), 코스닥 1,339 / 351(3.81 : 1), 코스닥 시총 상위 10 전부 상승 · 장중 저가 5,105.98에서 <b>+222p</b> 회복해 <b>고가 마감</b>(종가 = 고가) · 코스닥은 전일 고가(728.71) 위 종가 · 기관 +3,078억·연기금 +1,308억(뉴스핌)·기타법인 9천억 이상 · 대신증권 이경민 "SK하이닉스 자사주 매입에 따른 기타법인 순매수와 기관 매수가 반등을 이끌었다"(서울경제) · 아시아 동반 반등(닛케이 +0.65%·상해 +1.08%·대만 +0.23%) · 국고채 3년 3.682%·10년 3.843%로 금리 하락. → 그래도 <b>규칙상 STOP 유지</b>(해제선 아래 종가 + 외국인 매도 지속). 반등 폭은 크지만 <b>돈을 낸 주체가 외국인이 아님</b>.</p>
+    <div class="sc"><b class="t">어제 예고 점검 (12/7 리포트 체크포인트 9개)</b>
+      ✕ <b>STOP 해제 실패</b>: 5,348.86 위 종가 ✕(5,328.41, 20p 부족) / 외국인 3일 연속 매도 ✕(−1조2,232억, 선물도 −2,917계약 매도 전환) / SOX 반등 ✕(12/7 현지 −3.96%).<br>
+      ○ <b>지지 조건 적중</b>: 코스피 5,220 구간 종가 지지 ○(장중 5,105.98까지 깨졌다가 5,328.41) / 코스닥 708.47~708.99 회복 ○(729.53).<br>
+      △ 순환매 2일차 △(지주사 ○ · 철강 ○ · 고려아연 +0.8%로 둔화 · 항공해운 ✕) / 보안 3일차 △(이글루 2일 연속 상한가 vs 지니언스 상한가 다음 날 12%대 하락 기사) / LG에너지솔루션 재가동 ○·삼성전자 조회공시 답변 확인 필요 → △. 누적 적중 기록은 블로그에.</div>
+  </section>
+
+  <p class="small" style="margin:-4px 0 14px">📝 <a href="../blog/2026-12-08.html">블로그(Signal Evening) 보기</a> — 네이버 블로그 붙여넣기용 · 20:00 이후 HTS 캡처로 2단계 완성<br>📊 <a href="../theme-gauge.html">테마게이지(theme-gauge.html)</a> — 대분류·테마별 등락·동반·60일 흐름</p>
+
+  <!-- ===== 1. 시장 종합 ===== -->
+  <section>
+    <h2>1. 시장 종합 현황 <span class="tag">KRX 정규장</span></h2>
+    <div class="idx">
+      <div><span>코스피</span><b>5,328.41</b><span class="up">▲104.47 (+2.00%)</span><br><span>시 5,113.64 · 고 5,328.41 · 저 5,105.98</span></div>
+      <div><span>코스닥</span><b>729.53</b><span class="up">▲22.26 (+3.15%)</span><br><span>시 695.84 · 고 729.55 · 저 690.22</span></div>
+    </div>
+    <table>
+      <tr><th>항목</th><th class="num">코스피</th><th class="num">코스닥</th></tr>
+      <tr><td>거래대금 <span class="tag">기사·잠정</span></td><td class="num">14조1,840억 (−9.4%)</td><td class="num">6조2,597억 (−13.3%)</td></tr>
+      <tr><td>상승 / 하락 / 보합 <span class="tag">기사</span></td><td class="num">724 / 158 / 28</td><td class="num">1,339 / 351 / 60</td></tr>
+      <tr><td>상승:하락 비율</td><td class="num up">4.58 : 1</td><td class="num up">3.81 : 1</td></tr>
+      <tr><td>상한가 / 하한가</td><td class="num">1 / 0</td><td class="num">8 / 1</td></tr>
+      <tr><td>프로그램 <span class="tag">기사</span></td><td class="num">차익 −283 · 비차익 −1,223 · 합계 −1,506억</td><td class="num">−546억</td></tr>
+      <tr><td>코스피200 · K200 선물(12월) <span class="tag">HTS 15:5x</span></td><td class="num">822.32(+1.87%) · 820.75(+1.73%)<br>베이시스 <b class="down">−1.57</b> · 미결제 99,522(전일 140,191)</td><td class="num">코스닥150 1,199.73(+3.79%)</td></tr>
+      <tr><td>V-KOSPI <span class="tag">HTS 15:5x</span></td><td class="num down">51.27 (+0.47, +0.93%)</td><td class="num">—</td></tr>
+      <tr><td>ADR (15:30) <span class="tag">사용자 캡처</span></td><td class="num up">106.35% (+0.31)</td><td class="num">107.35% (−0.83)</td></tr>
+    </table>
+    <p class="small">지수 시·고·저·종은 자동 수집(17:40)과 이비엔·신아일보 일치. 장중 흐름: 9시 −2.11% 출발 → 저가 5,105.98 → 오후 내내 상승 → <b>15:30 장중 최고가로 마감</b>(신아일보: 고가 = 종가). K200 주간선물(esignal 15:45): 시가 793.00 → 저가 787.15 → 고가 822.05 → 종가 820.70, 1차 목표 817.60 돌파 후 마감·2차 828.45 미도달. 미결제약정 급감(140,191 → 99,522)은 12/10 만기 앞 <b>롤오버(다음 월물로 이동) 추정</b> <span class="tag">해석</span>. ADR: 코스닥은 지수 +3.15%에도 20일 시장 폭이 소폭 낮아짐.</p>
+    <p class="small"><b>거래대금 5영업일 추이 (코스피, 조원)</b> — 12/2~12/7 KRX 확정(data/krx) · 오늘 기사 잠정<br>
+    18.5(12/2) → 19.3(12/3) → 26.0(12/4) → 15.6(12/7) → <b>14.2(오늘·잠정)</b><br>
+    코스닥: data/krx 파일에 코스닥 값 없음 → 12/7 7.22조(자동 수집 FDR) → 오늘 6.26조(−13.3%, 기사). ※ 어제 리포트의 코스피 15.08조(기사 잠정)는 KRX 확정 15.65조로 정정.<br>
+    해석 <span class="tag">해석</span>: <b>지수 상승 + 거래대금 감소</b> = 상승 동력 약화 신호. 이틀째 거래대금이 줄어드는 가운데 오른 반등 — 새 돈이 들어왔다기보다 <b>매도가 멈추고 일부 업종에 매수가 쏠린 날</b>.</p>
+    <p class="small"><b>시장 폭</b>: 코스피 상승:하락 2.58:1(12/7) → <b>4.58:1(오늘)</b>. 코스피 업종 지수는 음식료/담배(−1.04%)·오락/문화(−0.57%)·운송/창고(−0.26%)만 하락, 나머지 대부분 상승(인포스탁). 세부 업종 상위: 전기제품 +7.89% · 철강 +7.82% · 화학 +7.60% · 건축자재 +6.05% · IT서비스 +5.24% / 하위: 항공사 −5.11% · 인터넷과카탈로그소매 −2.26% · 방송과엔터 −2.04% · 화장품 −1.74% · 해운 −1.45%(신아일보). 테마게이지: 반도체 16종목 전부 상승, 이차전지 7종목 중 6 상승, 화장품 5종목 전부 하락 <span class="tag">테마게이지</span>.</p>
+    <table>
+      <tr><th>환율·금리·해외</th><th class="num">값</th><th class="num">등락</th></tr>
+      <tr><td>원/달러 15:30 주간 종가 <span class="tag">기사</span></td><td class="num">1,320.2</td><td class="num down">+5.8원(원화 약세)</td></tr>
+      <tr><td>국고채 3년 / 10년 <span class="tag">기사</span></td><td class="num">3.682% / 3.843%</td><td class="num">하락(폭 확인 필요)</td></tr>
+      <tr><td>닛케이225 (12/8)</td><td class="num">60,012.33</td><td class="num up">+0.65%</td></tr>
+      <tr><td>대만 가권 (12/8)</td><td class="num">38,976.81</td><td class="num up">+0.23%</td></tr>
+      <tr><td>상해종합 (12/8)</td><td class="num">3,639.59</td><td class="num up">+1.08%</td></tr>
+      <tr><td>다우 (12/7 현지)</td><td class="num">50,420.61</td><td class="num down">−0.67%</td></tr>
+      <tr><td>S&amp;P500 (12/7 현지)</td><td class="num">7,222.54</td><td class="num down">−1.02%</td></tr>
+      <tr><td>나스닥 (12/7 현지)</td><td class="num">23,826.04</td><td class="num down">−1.49%</td></tr>
+      <tr><td>필라델피아 반도체 (12/7 현지)</td><td class="num">8,991.85</td><td class="num down">−3.96%</td></tr>
+      <tr><td>WTI (12/7 현지) <span class="tag">HTS</span></td><td class="num">81.59달러</td><td class="num down">−1.88%</td></tr>
+      <tr><td>미국 VIX · 미 10년물</td><td class="num">확인 필요</td><td class="num">—</td></tr>
+    </table>
+    <p class="small">원/달러: 신아일보·뉴스핌 +5.8원, 인포스탁 +6.6원(비교 기준 차이로 추정), 값은 모두 1,320.2원. 자동 수집 값 1,321.08은 15:30 이후 시세가 섞인 값이라 기사 값 우선.</p>
+  </section>
+
+  <!-- ===== 2. 원인 ===== -->
+  <section>
+    <h2>2. 시장 상승·하락 원인 (3개)</h2>
+    <ol style="margin:0;padding-left:20px">
+      <li><b>미국 AI·반도체 악재로 급락 출발</b> <span class="tag">확인</span><br>12/7(현지) 나스닥 −1.49%, 필라델피아 반도체 −3.96%. 엔비디아 −5.72%(분기보고서 제출 지연), 테슬라 −10.36%(스페이스X 합병 협상 결렬 보도)(서울경제). 블룸버그 인텔리전스가 네오클라우드 업체 2027~2030년 설비투자 전망을 1조3,000억 → 7,500억 달러로 낮췄고, 번스타인은 삼성전자 목표가 44만 → 23만 원, SK하이닉스 270만 → 160만 원으로 내리며 "메모리 가격 정점이 1년 안"이라고 봄(뉴스핌·시사저널e).<br><span class="small">반대 근거: 그런데도 삼성전자 +0.81%(187,000)·SK하이닉스 +2.92%(1,270,000)로 반등 마감 — 삼성전자 4분기 D램 가격 약 20% 인상 보도, 엔비디아 보고서가 12/9까지 제출된다는 보도로 불안이 일부 줄었음(뉴스핌).</span></li>
+      <li><b>비반도체 대형주로 강한 매수 — 배터리·철강·화학·지주사</b> <span class="tag">확인 · 성격은 해석</span><br>LG에너지솔루션이 사이버 공격으로 멈춘 생산시설 15곳 중 13곳 재가동(뉴스핌, 회사 발표) + SNE리서치 1~10월 글로벌 양극재 적재량 +23.8%(인포스탁·파이낸셜뉴스) → LG에너지솔루션 +7.95%, 에코프로비엠 +11.83%. 철강은 美 수입 1위·수출 +23.9%·원가 하락(머니투데이·재경일보) → 현대제철 +12.26%. 지주사는 상속·증여세법 개정안 통과와 자본시장대전환위 기대(서울경제). 기관 순매수 1위가 삼성SDI, 이어 SK·삼성에스디에스·POSCO홀딩스·LG화학·LG에너지솔루션(핀포인트).<br><span class="small">반대 근거: 외국인은 이 업종들 중 지주사(SK·삼성물산·HD현대·LG·GS)·LG화학·POSCO홀딩스를 순매도 상위로 팔았음 — <b>기관 혼자 올린 업종이 많음</b>. 거래대금도 줄어 '새 돈'이 아님.</span></li>
+      <li><b>외국인 3일째 대량 매도를 기관·기타법인이 받아냄</b> <span class="tag">확인</span><br>외국인 현물 −1조2,232억(인포스탁) · 선물 −2,917계약. 기관 +3,078억, 기타법인 9천억 이상 순매수. 대신증권 이경민 "SK하이닉스의 자사주 매입에 따른 기타법인 순매수와 기관 매수가 지수 반등을 이끌었다"(서울경제). 즉 전일·오늘 기타법인 약 9천억은 <b>자사주 매입 성격일 가능성</b> <span class="tag">해석</span>.<br><span class="small">반대 근거: 외국인 순매수 상위에 삼성바이오로직스·NAVER·금융지주(KB·우리·한국금융)·포스코퓨처엠이 있어 '전부 팔기'는 아님. 매도는 SK하이닉스·삼성전자·삼성전기와 지주사에 집중(핀포인트).</span></li>
+    </ol>
+    <p class="small"><b>외국인 수급 전환 4조건 점검</b>: ① 현물 2~3일 연속 순매수 ✕(3일 연속 매도: −9,472 → −5,906 → −1조2,232억) ② 선물 순매도 없음 ✕(−2,917계약, 전일 +1,606에서 전환) ③ 베이시스(+) ✕(820.75 − 822.32 = <b>−1.57</b>, HTS 15:5x — 전일 −0.44보다 더 마이너스) ④ 비차익 순매수 ✕(−1,223억, EBN 정규장). → <b>4개 중 0개 충족</b>(12/7은 1개). 지수는 올랐지만 외국인 쪽 지표는 오히려 나빠짐.</p>
+    <p class="small">증권사 코멘트: 대신증권 이경민 "비반도체 순환매로 상승, 외국인 매도는 기타법인·기관 매수가 상쇄"(뉴스핌) · KB증권 임정은 "12월 FOMC 결과와 엔비디아 분기보고서 제출 여부가 주요 변수"(서울경제) · 대신증권 김귀연 "연말 수주 모멘텀과 내년 ESS 판매·수익성 개선이 2차전지를 지지"(파이낸셜뉴스).</p>
+  </section>
+
+  <!-- ===== 3. 수급 ===== -->
+  <section>
+    <h2>3. 투자자별 수급 <span class="tag">KRX 정규장 · 억원</span></h2>
+    <table>
+      <tr><th>투자자</th><th class="num">코스피</th><th class="num">코스닥</th><th class="num">K200 선물(계약)</th></tr>
+      <tr><td>외국인</td><td class="num down">−12,232</td><td class="num down">−826</td><td class="num down">−2,917</td></tr>
+      <tr><td>개인</td><td class="num down">−2,232</td><td class="num down">−118</td><td class="num up">+168</td></tr>
+      <tr><td>기관</td><td class="num up">+3,078</td><td class="num up">+865</td><td class="num up">+2,784</td></tr>
+      <tr><td>기타법인</td><td class="num up">9,000 이상</td><td class="num">확인 필요</td><td class="num">—</td></tr>
+    </table>
+    <p class="small">출처: 인포스탁 [1208마감체크]. <b>매체 간 불일치가 큼</b>: 코스피 외국인 — 뉴스핌 −9,432 · 이비엔·글로벌이코노믹·시사저널e −10,050 · 신아일보 −10,048 · 서울경제 −11,366 · 인포스탁 −12,232억. 기관은 +3,072~+3,090억(서울경제만 +4,113억). 장 마감 직후(16시 전후) 기사는 잠정치일 수 있어 가장 늦게 나온 인포스탁 값을 썼지만, <b>정확한 값은 20시 이후 HTS 통합 화면으로 다시 확인</b>(블로그 2단계). 어느 값이든 결론(외국인 1조 원 안팎 대량 매도 3일째)은 같음. 선물은 '계약' 단위(HTS '억원'과 직접 비교 금지). 연기금 +1,308억(뉴스핌).<br>
+    <b>HTS 통합 중간값(15:5x, NXT 진행 중 — 최종 아님)</b>: 코스피 외국인 −9,452 · 기관 +3,188(투신 +1,615 · 연기금 +1,309 · 금융투자 −554) · 개인 −2,754억 / 선물(억원) 외국인 −5,993 · 기관 +5,984 / 달러선물 외국인 +11,348억(달러 매수 = 원화 약세 쪽 베팅 <span class="tag">해석</span>).<br>
+    <b>증시 주변 자금(12/4, HTS)</b>: 고객예탁금 91.58조(+1.11조) · 신용잔고 24.61조(+403억) · 미수금 8,813억(+320억).</p>
+  </section>
+
+  <!-- ===== 4. 업종 ===== -->
+  <section>
+    <h2>4. 업종별 자금흐름 <span class="tag">KRX 정규장</span></h2>
+    <table>
+      <tr><th>MARKETRY 그룹 (정규장 15:35)</th><th class="num">등락</th><th>대표 종목</th></tr>
+      <tr><td>배터리</td><td class="num up">+8.4%</td><td>LG엔솔 +8.0 · 삼성SDI +7.5 · 포스코퓨처엠 +9.0 · 에코프로비엠 +11.8 · 에코프로 +8.7 · 에코프로머티 +9.5</td></tr>
+      <tr><td>소재</td><td class="num up">+5.6%</td><td>철강 +8.8 · POSCO홀딩스 +8.4 · 비금속광물 +9.4 · 고려아연 +0.8</td></tr>
+      <tr><td>에너지·화학</td><td class="num up">+4.3%</td><td>LG화학 +10.0 · 석유화학 +8.5 · 롯데케미칼 +9.2</td></tr>
+      <tr><td>로봇</td><td class="num up">+3.9%</td><td>—</td></tr>
+      <tr><td>금융</td><td class="num up">+2.4%</td><td>은행 +2.7 · 증권 +2.9(신영증권 +9.9) · 지주 +2.6(HD현대 +8.3 · DL +9.7 · 롯데지주 +7.9 · LG +4.7 / 한진칼 −8.8 · 한미사이언스 −7.8)</td></tr>
+      <tr><td>반도체 소부장 · 소프트웨어</td><td class="num up">+2.3% · +2.3%</td><td>AIDC +3.4 · 삼성SDS +5.2</td></tr>
+      <tr><td>산업재 · S7</td><td class="num up">+2.0% · +1.7%</td><td>조선 +3.4 · 방산 +0.5 / SK하이닉스 +2.9 · 삼성전자 +0.8 · 삼성물산 +5.7</td></tr>
+      <tr><td>헬스케어 · 모빌리티</td><td class="num up">+1.6% · +1.4%</td><td>현대오토에버 +8.7</td></tr>
+      <tr><td>AI 인프라 · 운송</td><td class="num up">+0.9% · +0.8%</td><td>전력 +0.4 · HD현대일렉트릭 −2.2 · 광통신 +4.5 / HMM −1.8 · 대한항공 −1.6</td></tr>
+      <tr><td>필수소비재 · 경기소비재</td><td class="num">+0.3% · <span class="down">−0.3%</span></td><td>화장품 −2.7 · 엔터 −2.3</td></tr>
+    </table>
+    <p class="small">출처: 사용자 캡처 MARKETRY 정규장 "종가" 15:35(애프터마켓 15:50 화면보다 우선). 업종별 거래대금·업종 내 상승 종목 수는 테마게이지 보조(이차전지 6/7, 반도체 16/16, 화장품 0/5).</p>
+
+    <h2 style="margin-top:14px">섹터 등급 (전일 → 오늘)</h2>
+    <table>
+      <tr><th>섹터</th><th>전일 → 오늘</th><th>근거 / 반대 근거</th></tr>
+      <tr><td>소재(철강·비철)</td><td>▲ EMERGING → <b>★ LEADER</b></td><td>2일 연속(+6.7 → +5.6%) + 기관 POSCO홀딩스·현대제철 순매수. 주도가 고려아연(비철) → <b>철강</b>으로 이동 / 반대: 외국인 POSCO홀딩스 순매도, 고려아연 +0.8%로 식음</td></tr>
+      <tr><td>지주사</td><td>▲ EMERGING → <b>★ LEADER</b></td><td>2일 연속(+5.6 → +2.6%) + 기관 SK·HD현대·LG·GS·삼성물산·CJ·한화·롯데지주 순매수 / 반대: <b>외국인은 같은 종목들을 순매도 상위로 팖</b>, 상승률 절반으로 줄고 한진칼 −8.8%·한미사이언스 −7.8%</td></tr>
+      <tr><td>배터리·모빌리티</td><td>▼ WEAKENING → <b>▼ 상향 보류(1일차)</b></td><td>배터리 +8.4%로 오늘 1위, 기관 삼성SDI 순매수 1위·LG엔솔 매수, 외국인 포스코퓨처엠 매수 / 규칙상 3일 약세 뒤 하루 반등 → 내일도 강하면 상향</td></tr>
+      <tr><td>에너지·화학(석유화학)</td><td>(신규) → <b>▲ EMERGING</b> (1일차)</td><td>+4.3%, LG화학 +10.0%·롯데케미칼 +9.2%, 기관 LG화학 순매수 / 반대: 외국인 LG화학·S-Oil 순매도, 재료는 업황 '기대'</td></tr>
+      <tr><td>AI 소프트웨어(AIDC)</td><td>― ROTATION → <b>▲ EMERGING</b></td><td>2일 연속(+5.5 → +3.4%) + 기관 삼성에스디에스 순매수 상위, AI 에이전트 표준화로 코난테크놀로지 상한가 / 반대: 외국인 LG씨엔에스 순매도, 상한가 종목은 [테마]</td></tr>
+      <tr><td>보안·양자</td><td>★ LEADER → <b>― ROTATION</b></td><td>이글루·인스피언 2일 연속 상한가·에스피소프트 상한가·파이오링크 +16.23% / 반대: 전일 대장 지니언스 상한가 다음 날 12%대 하락(비건뉴스, 장중), 드림시큐리티 −10.8% — <b>대장 교체·엇갈림</b>으로 하향</td></tr>
+      <tr><td>운송(항공·해운)</td><td>▲ EMERGING → <b>― ROTATION</b></td><td>하루 만에 꺾임 — 항공사 −5.11%(신아일보)·한진칼 −8.8%·대한항공 −1.6%·HMM −1.8% / 하락 사유 확인 필요</td></tr>
+      <tr><td>산업재(방산·조선)</td><td>▼ WEAKENING → <b>― ROTATION</b></td><td>조선 2일 연속(+1.0 → +3.4%) + 외국인 삼성중공업·한화에어로스페이스 순매수 / 반대: 방산 +0.5%로 약함</td></tr>
+      <tr><td>S7(삼성전자·SK하이닉스 등)</td><td>▼ WEAKENING → <b>▼ 상향 보류(1일차)</b></td><td>+1.7% 반등 / 반대: <b>SK하이닉스 외국인·기관 순매도 1위</b>, 삼성전자·삼성전기도 외국인 매도 — 수급 ✕</td></tr>
+      <tr><td>반도체 소·부·장</td><td>▼ WEAKENING → <b>▼ 상향 보류(1일차)</b></td><td>+2.3%(주성엔지니어링 +6.46%) / 반대: 기관 한미반도체 순매도</td></tr>
+      <tr><td>증권</td><td>▼ WEAKENING → <b>▼ 상향 보류(1일차)</b></td><td>+2.9%(신영증권 +9.9%) / 반대: 외국인 미래에셋증권 순매도, 기관 한국금융지주 순매도</td></tr>
+      <tr><td>로봇</td><td>✖ AVOID → <b>✖ 상향 보류(2일차)</b></td><td>2일 연속(+1.7 → +3.9%), 빅웨이브로보틱스 상한가(삼성중공업 휴머노이드 공급) / 수급 확인 안 됨 → 보류</td></tr>
+      <tr><td>경기소비재(화장품·엔터)</td><td>(신규) → <b>▼ WEAKENING</b></td><td>화장품 −2.7%·엔터 −2.3%(엔터는 12/7 −1.6%에 이어 2일 연속), 기관 에이피알·코스맥스·한국콜마 순매도 / 반대: <b>외국인 순매수 1위 코스맥스</b>·에이피알 매수</td></tr>
+    </table>
+    <p class="small">그대로: 전력·전선 ―(AI 인프라 +0.9%, HD현대일렉트릭 −2.2%, 외국인·기관 LS ELECTRIC·효성중공업·HD현대일렉트릭 매도 → ▼ 경계) · 원전 ▼ · 헬스케어 ―(한미약품 −6.86% 대표 사임, 코오롱티슈진 하한가) · 필수소비재·은행(방어) ―(은행 +2.7%·외국인 KB·우리·기업은행 매수 vs 음식료 −1.04%). 등급 규칙: 상향은 같은 방향 이틀 + 수급 확인 때만. 직전 등급 = blog/state/2026-12-07.json. 다른 증권사 등급은 옮기지 않음.</p>
+
+    <h2 style="margin-top:14px">외국인 · 기관 순매수 상위 <span class="tag">KRX 정규장 · 핀포인트 · 금액 미공개</span></h2>
+    <p class="small" style="margin-top:0"><b>코스피 외국인</b> 순매수: 코스맥스(1위) · 삼성바이오로직스 · 에이피알 · NAVER · 한미반도체 · 우리금융지주 · KB금융 · 한국금융지주 · 기업은행 · 포스코퓨처엠 · LS ELECTRIC · S-Oil · 포스코인터내셔널 · 한화솔루션 · 한화에어로스페이스 · 삼성중공업 / 순매도: <b>SK하이닉스(1위)</b> · 삼성전자 · 삼성전기 · SK · 삼성물산 · HD현대 · LG · SK스퀘어 · GS · LS · 한화 · CJ · HD현대일렉트릭 · 두산에너빌리티 · LG씨엔에스 · LG화학 · POSCO홀딩스 · 대한항공<br>
+    <b>코스피 기관</b> 순매수: <b>삼성SDI(1위)</b> · SK · 삼성에스디에스 · POSCO홀딩스 · LG화학 · LG에너지솔루션 · 포스코퓨처엠 · HD현대 · LG · GS · 삼성물산 · CJ · 한화 · 롯데지주 · 한국전력 · 현대제철 · 우리금융지주 / 순매도: <b>SK하이닉스(1위)</b> · 한미약품 · 삼성전자우 · LS ELECTRIC · 효성중공업 · HD현대일렉트릭 · 삼성전기 · 한미반도체 · NAVER · SK스퀘어 · 에이피알 · 삼양식품 · 코스맥스 · 한국콜마<br>
+    <b>읽는 법</b> <span class="tag">해석</span>: ① <b>SK하이닉스는 외국인·기관 모두 순매도 1위</b>인데 +2.92% — 받은 쪽은 기타법인(자사주 매입, 이경민). ② 기관은 배터리(삼성SDI·LG엔솔·포스코퓨처엠)·철강·화학·지주사를 삼. ③ <b>외국인은 기관이 산 지주사·LG화학·POSCO홀딩스를 팔고</b>, 금융지주·바이오·화장품(기관이 판 코스맥스·에이피알)을 삼 — 이틀째 서로 반대로 움직임. ④ 둘이 같이 산 곳: 포스코퓨처엠·우리금융지주 정도. ⑤ 전력기기(LS ELECTRIC·HD현대일렉트릭·효성중공업)는 기관 매도, 외국인은 LS ELECTRIC만 매수.<br>
+    거래대금 상위 10(정규장)·상위 2종목 쏠림 비율: <b>확인 필요</b> — 20시 이후 HTS 거래대금 순위로 블로그 2단계에서 보강.</p>
+  </section>
+
+  <!-- ===== 5. 테마 딥 ===== -->
+  <h2 class="deep-title">[ 12월 8일 (화) 시장 주도 종목 – to the DEEP ]</h2>
+
+  <section class="theme">
+    <h3>&lt; 2차전지 &gt; <small>LG에너지솔루션 13곳 재가동 + 양극재 수요 숫자 — 3일 약세 뒤 급반등</small></h3>
+    <div class="body">
+      <div class="stk"><span class="lead">대장</span>LG에너지솔루션 <span class="up">(+7.95%)</span> <span class="n">· 373220 · 326,000 · 기관 순매수</span></div>
+      <div class="stk">에코프로비엠 <span class="up">(+11.83%, 97,400)</span> / 에코프로 <span class="up">(+8.66%, 75,300)</span> / 삼성SDI <span class="up">(+7.47%)</span> <span class="n">· 기관 순매수 1위</span> / 포스코퓨처엠 <span class="up">(+9.0%)</span> <span class="n">· 외국인·기관 동반 순매수</span> / 에코프로머티 <span class="up">(+9.5%)</span></div>
+      <ul class="news">
+        <li><a href="https://www.newspim.com/news/view/20261208000259">[특징주] LG엔솔, 공장 13곳 생산 재개에 4%대 강세</a> — 뉴스핌</li>
+        <li><a href="https://www.fnnews.com/news/202612081458089597">2차전지株 동반 '강세'…글로벌 전기차 배터리 양극재 수요 확대 기대감 [종목 NOW]</a> — 파이낸셜뉴스</li>
+        <li><a href="https://www.g-enews.com/article/Economy/2026/12/202612081327054013923c501012_1">2차전지株 동반 급등…증권가 "실적 저점 통과·ESS 모멘텀 기대"</a> — 글로벌이코노믹</li>
+      </ul>
+      <div class="bg">LG에너지솔루션: 12/6 새벽 사이버 공격 확인 → 네트워크 차단 → 12/8 오전 8시 기준 <b>15곳 중 13곳 재가동</b>, 2곳은 안전 점검 뒤 순차 재개(시점 미공개). 자체 조사로는 기술·정보 탈취 정황 미확인(뉴스핌, 회사 발표 — 거래소 공시 여부 확인 필요). 한화투자증권 박세연 "2027년 1월 5일까지 전체 재개와 추가 유출이 없으면 일시적 차질". SNE리서치: 1~10월 글로벌 양극재 적재량 260.8만 톤(+23.8%), 중국 외 100.1만 톤(+35.5%). 재료 지속성 <b>[실적·수주 숫자]</b>(업계 통계) + 사고 해소.</div>
+      <div class="memo">관찰 메모: ▼ WEAKENING 3일 뒤 <b>상향 보류 1일차</b>. 내일도 LG에너지솔루션 326,000 위 종가 + 기관 매수 유지면 ― 또는 ▲로 상향. 약화 신호: 남은 2곳 재가동 지연, 갭상승 뒤 오늘 상승분 절반 이상 반납.</div>
+    </div>
+  </section>
+
+  <section class="theme">
+    <h3>&lt; 철강 · 석유화학 &gt; <small>원가 하락 + 美 수입 1위 / 업황 바닥 기대 — 소재 2일차</small></h3>
+    <div class="body">
+      <div class="stk"><span class="lead">대장</span>현대제철 <span class="up">(+12.26%)</span> <span class="n">· 004020 · 31,600 · PBR 0.17배 · 기관 순매수</span></div>
+      <div class="stk">POSCO홀딩스 <span class="up">(+8.43%)</span> <span class="n">· 기관 순매수 vs 외국인 순매도</span> / 세아제강 <span class="up">(+8.01%)</span> / 동국제강 <span class="up">(+6.88%)</span> / 세아베스틸지주 <span class="up">(+4.12%)</span></div>
+      <div class="stk"><span class="lead">대장</span>LG화학 <span class="up">(+10.00%)</span> <span class="n">· 051910 · 247,500(15:19 기사 · 종가 확인 필요) · 기관 순매수 vs 외국인 순매도</span> / 롯데케미칼 <span class="up">(+9.2%)</span></div>
+      <ul class="news">
+        <li><a href="https://www.mt.co.kr/stock/2026/12/08/2026120811143633872">트럼프 관세 폭탄에도 美 철강 수입 1위…포스코·현대제철 주가 급등</a> — 머니투데이</li>
+        <li><a href="https://news.jkn.co.kr/post/1151870">철강주 일제히 반등…현대제철 12% 오르고 POSCO 8% 상승</a> — 재경일보</li>
+        <li><a href="https://www.ebn.co.kr/news/articleView.html?idxno=1734191">[특징주] LG화학, 업황 회복 기대·치료제 독점 판매 계약에 8%대 급등</a> — 이비엔</li>
+      </ul>
+      <div class="bg">철강: 한국은 1~10월 美 철강 수입의 18.7%(약 349만 톤)로 1위, 11월 철강 수출 +23.9%(한국은행 잠정). 원/달러 하락·원료탄 가격 하락으로 원가 부담 완화(머니투데이·재경일보). 다올투자증권 이정우 "미국 철강 가격이 원재료와 분리, 리쇼어링·데이터센터·에너지 인프라 수요가 수년간 지속", 메리츠증권 장재혁 "현대제철 선호(PBR 0.17배), 중기적으로 아시아 공급 증가는 위험". 재료 지속성 <b>[실적·수주 숫자]</b>.<br>석유화학: 업황 개선 기대(유안타증권: 2027년 유가 하락·정제마진 하향 → 석화 비중 확대 기회), 아시아 크래커 가동률 74%·중국 MEG 재고 역사적 저점(신한투자증권, 인포스탁 테마시황). LG화학은 한국머크 심혈관 치료제 '콩코르' 국내 독점 판매(내년 1월부터) 계약도 더해짐(이비엔). 재료 지속성 <b>[발언·기대]</b>.</div>
+      <div class="memo">관찰 메모: 철강 ★ LEADER(2일 연속 + 기관). 석유화학 ▲ EMERGING 1일차. 공통 약점 — <b>외국인은 POSCO홀딩스·LG화학을 순매도</b>. 유지 조건: 현대제철 31,600 위 종가 + 기관 매수 지속. 반대 위험: 중국 수요 감소·글로벌 공급 과잉(재경일보), 화학은 '기대'라 되돌림이 빠를 수 있음.</div>
+    </div>
+  </section>
+
+  <section class="theme">
+    <h3>&lt; 지주사 &gt; <small>상속·증여세법 + 자본시장대전환위 — 2일차, 기관 단독 매수</small></h3>
+    <div class="body">
+      <div class="stk"><span class="lead">대장</span>DL <span class="up">(+9.7%)</span> / HD현대 <span class="up">(+8.3%)</span> / 롯데지주 <span class="up">(+7.9%)</span> <span class="n">· MARKETRY 정규장</span></div>
+      <div class="stk">삼성물산 <span class="up">(+5.74%)</span> / LG <span class="up">(+4.7%)</span> / SK <span class="up">(+2.41%)</span> / AK홀딩스 <span class="up">(+10.38%, 15:19)</span> / 현대지에프홀딩스 <span class="up">(+10.84%, 15:19)</span> · 하락: 한진칼 <span class="down">(−8.8%)</span> · 한미사이언스 <span class="down">(−7.83%)</span></div>
+      <ul class="news">
+        <li><a href="https://www.news1.kr/finance/market-exr/6379495">'김용범 효과' 지주사 랠리…DL 11%·HD현대 8%↑[핫종목]</a> — 뉴스1</li>
+        <li><a href="https://www.fnnews.com/news/202612081051068348">DL 11%·롯데지주 8%↑…지주사 이틀째 강세 [종목NOW]</a> — 파이낸셜뉴스</li>
+        <li><a href="https://www.pinpointnews.co.kr/news/articleView.html?idxno=512134">AK홀딩스·LG화학도 두 자릿수 상승…밸류업주에 무슨 이유 터졌나</a> — 핀포인트뉴스</li>
+      </ul>
+      <div class="bg">재료: PBR 0.8배 미만 기업 최대주주 상속·증여 시 평가 방식 변경(주가누르기 방지법, 12/2 국회 통과·2028년 시행) + 자본시장대전환위원회(12/3 출범) 활동 기대(서울경제·뉴스1). 재료 지속성 <b>[확정: 법·예산·정책 통과]</b> — 위원회 후속 조치는 기대 단계. 한미사이언스 −7.83%는 한미약품 대표 취임 9개월 만의 사임(시사저널e), 한진칼 −8.8%는 <b>[사유 미확인]</b>(장중 188,800원까지, 비건뉴스).</div>
+      <div class="memo">관찰 메모: ★ LEADER(2일 연속 + 기관). 하지만 상승률 +5.6% → +2.6%로 절반, <b>외국인 순매도 상위에 SK·삼성물산·HD현대·LG·GS·한화·CJ가 그대로</b> — 기관 혼자 끌어올리는 구조. 약화 신호: 3일차에 기관 매수 멈춤 + 상승률 마이너스 전환.</div>
+    </div>
+  </section>
+
+  <section class="theme">
+    <h3>&lt; AI 에이전트 · 보안 &gt; <small>오픈AI·엔비디아·MS·노션 'AI 에이전트 맥락 공유' 표준 — 상한가 다수</small></h3>
+    <div class="body">
+      <div class="stk"><span class="lead">대장</span>코난테크놀로지 <span class="up">(+29.96%, 상한가)</span> <span class="n">· 15,010 · 에이엠과 국방 AI·통신보안 MOU [테마]</span></div>
+      <div class="stk">에스피소프트 <span class="up">(+29.95%, 9,980, 상한가)</span> / 이글루 <span class="up">(+29.96%, 12,580, 2일 연속 상한가)</span> / 인스피언 <span class="up">(+29.95%, 6,270, 2일 연속 상한가)</span> / 파이오링크 <span class="up">(+16.23%, 신고가)</span> / 삼성에스디에스 <span class="up">(+5.2%)</span> <span class="n">· 기관 순매수 상위</span></div>
+      <ul class="news">
+        <li><a href="https://www.hankyung.com/article/2026120857416">AI 에이전트 표준 논의에…관련주 무더기 상한가</a> — 한국경제</li>
+        <li><a href="https://www.etoday.co.kr/news/view/2658385">[급등락주 짚어보기] 보안·AI 급등…임상 3상 실패 코오롱티슈진 '下'</a> — 이투데이</li>
+        <li><a href="https://www.infostockdaily.co.kr/news/articleView.html?idxno=219321">[테마시황] 철강·AI챗봇·석유화학 테마 강세…원가 안정·에이전트 표준화 부각</a> — 인포스탁데일리</li>
+      </ul>
+      <div class="bg">AI 에이전트: 12/7(현지) 오픈AI·엔비디아·마이크로소프트·노션이 AI 에이전트가 다른 도구로 작업 맥락을 옮길 수 있는 공통 규격 '인터오퍼러블 컨텍스트' 공동 추진 발표(한국경제). 국내는 네이버(이달 통합 AI 에이전트 목표)·카카오('카나나 스페이스' 이달 비공개 베타)·메타('뮤즈' 국내 출시 추진)(인포스탁). 보안: AI 발달로 기존 암호체계 전환 수요 기대가 이어짐(이투데이). 상한가 사유 태그 전부 <b>[테마]</b>, 재료 지속성 <b>[발언·기대]</b>.</div>
+      <div class="memo">관찰 메모: AI 소프트웨어 ▲ EMERGING(2일 연속 + 기관 삼성SDS). 보안·양자는 ★ → ― ROTATION(대장 교체). 상한가 종목은 STOP 중 추격 금지 — 다음 날 갭 뒤 되밀림이 가장 큰 종목군.</div>
+    </div>
+  </section>
+
+  <section class="theme weak">
+    <h3>&lt; 반도체 대형 &gt; <small>반등했지만 외국인·기관 순매도 1위 — 기타법인(자사주)이 받음</small></h3>
+    <div class="body">
+      <div class="stk"><span class="lead">대장</span>SK하이닉스 <span class="up">(+2.92%)</span> <span class="n">· 000660 · 1,270,000 · 외국인·기관 순매도 1위 · 장중 120만 원 아래</span></div>
+      <div class="stk">삼성전자 <span class="up">(+0.81%)</span> <span class="n">· 005930 · 187,000 · 장 초반 −2.05%</span> / SK스퀘어 <span class="up">(+0.39%)</span> / 삼성전기 <span class="up">(+0.94%)</span> / 주성엔지니어링 <span class="up">(+6.46%)</span></div>
+      <ul class="news">
+        <li><a href="https://m.sedaily.com/article/20124199">삼전닉스 장중 반등에 2차전지도 '들썩'…코스피, 5300선 회복 [이런국장 저런주식]</a> — 서울경제</li>
+        <li><a href="https://www.pinpointnews.co.kr/news/articleView.html?idxno=512162">[거래소 외국인] 삼성바이오로직스·유한양행 담고 SK·삼성물산·HD현대 팔았다</a> — 핀포인트뉴스</li>
+      </ul>
+      <div class="bg">악재: 번스타인 목표가 하향(삼성전자 23만·SK하이닉스 160만 원, 메모리 가격 정점 1년 내) · 블룸버그 인텔리전스 AI 인프라 투자 전망 하향 · 엔비디아 −5.72%. 호재: 삼성전자 4분기 D램 가격 약 20% 인상 보도 · SK하이닉스 자사주 매입. 신용융자 삼성전자 3조2,907억·SK하이닉스 2조8,650억(12/7, 시사저널e). 재료 지속성 <b>[발언·기대]</b>.</div>
+      <div class="memo">관찰 메모: ▼ 상향 보류 1일차(수급 ✕). 회복 신호 = 엔비디아 10-Q 제출(현지 12/9 기한) + SOX 반등 + 외국인 매도 멈춤. 1주 가격이 커서 매매 대상 아님 — 지수 방향 확인용.</div>
+    </div>
+  </section>
+
+  <!-- ===== 6. 약세 ===== -->
+  <section>
+    <h2>6. 약세 업종 및 위험 종목</h2>
+    <ul>
+      <li><b>항공</b>: 항공사 업종 −5.11%(신아일보), 한진칼 −8.8%·대한항공 −1.6% — 하루 만에 운송 순환매가 꺾임. 하락 사유 <b>[사유 미확인]</b>.</li>
+      <li><b>화장품·엔터</b>(▼ 신규): 화장품 −2.7%·엔터 −2.3%(MARKETRY). 기관 에이피알·코스맥스·한국콜마 매도, 외국인은 반대로 매수 — 방향 불명확.</li>
+      <li><b>음식료</b>: 코스피 업종 중 가장 약함(−1.04%, 인포스탁), 기관 삼양식품 순매도.</li>
+      <li><b>전력기기</b>: HD현대일렉트릭 −2.2%, 외국인·기관 동반 매도(HD현대일렉트릭·효성중공업) — ▼ 경계.</li>
+      <li><b>제약</b>: 코오롱티슈진 하한가(−29.94%, TG-C 두 번째 美 임상 3상 1차 평가변수 미충족 공시) · 코오롱생명과학 −9.18% · 한미약품 −6.86%(대표 사임) [공시·실적].</li>
+      <li><b>저시가총액 상한가</b>: STX그린로지스·버넥트(시총 상장폐지 요건 완화 기대) · 엔젠바이오(전일 급락 반발, 사유 미확인) · 카페24(신규 공시 없음) — [테마]/[사유 미확인], 손대지 않음.</li>
+    </ul>
+  </section>
+
+  <!-- ===== 7. 관심종목 ===== -->
+  <section>
+    <h2>7. 다음 날 관심종목 (12/9 수)</h2>
+    <p class="small" style="margin-top:0"><b>시장 게이트 STOP — S·A 등급 없음, 신규매매 없음.</b> 아래 B는 '흐름 확인용 관찰'일 뿐 진입 후보가 아님.</p>
+    <div class="stk"><span class="grade g-b">B</span>현대제철 <span class="n">004020 · 31,600 · +12.26% · 철강 ★ 2일차 · 기관 순매수</span></div>
+    <p class="small">관찰 조건: 31,600 위 종가 + 기관 매수 유지 → 철강 주도 지속. 위험 신호: 갭상승 뒤 오늘 상승분(약 +3,450원) 절반 이상 반납. 시가·고가·저가 미확인 → 손절·수량 <b>계산 보류</b>.</p>
+    <div class="stk"><span class="grade g-b">B</span>LG에너지솔루션 <span class="n">373220 · 326,000 · +7.95% · 배터리 상향 보류 1일차</span></div>
+    <p class="small">관찰 조건: 326,000 위 종가 + 남은 2곳 재가동 소식 → 배터리 상향 확인. 1주 가격이 커서 관찰용.</p>
+    <div class="stk"><span class="grade g-b">B</span>에코프로비엠 <span class="n">247540 · 97,400 · +11.83% · 코스닥 2차전지 대표</span></div>
+    <p class="small">관찰 조건: 97,400 위 종가 유지. 시가·저가 미확인 → <b>계산 보류</b>.</p>
+    <div class="stk"><span class="grade g-x">EXCLUDE</span>상한가 종목 전부(코난테크놀로지·에스피소프트·이글루·인스피언·카페24·버넥트·STX그린로지스·엔젠바이오·빅웨이브로보틱스 — STOP 중 추격 금지) · 코오롱티슈진·코오롱생명과학·한미약품·한미사이언스(악재 공시) · 한진칼·항공주([사유 미확인] 급락) · 삼성전자·SK하이닉스·SK스퀘어(▼, 외국인·기관 매도) · 로봇(✖)</div>
+    <p class="small">분봉 미확인 · 손익비·수량은 STOP이라 계산하지 않음.</p>
+  </section>
+
+  <!-- ===== 8. 위험관리·시나리오 ===== -->
+  <section>
+    <h2>8. 위험관리 및 시나리오 (12월 9일 수요일)</h2>
+    <p class="small" style="margin-top:0"><b>기본</b>: 매매 <b>STOP</b> · 미수 <b>NO</b> · 투입 기준 한도의 <b>0%</b> · 거래당 허용 손실 사용 안 함 · 일일 손실 한도 기준 그대로(기존 보유 관리). 이유: STOP 해제선(5,348.86) 아래 3일째 종가, 외국인 현물 3일 연속 매도 + 선물 매도 전환(4조건 0/4), V-KOSPI 51, 12/10 새벽 4시 FOMC(인상 예상)·12/10 동시만기·12/10 밤 CPI·12/11 정기변경·美 예산 시한. 확률은 부여하지 않음.</p>
+    <div class="sc"><b class="t">🟢 Bull — STOP 해제 시도</b>조건: 코스피 <b>5,348.86 위 종가</b> + 외국인 현물 순매수 전환 + 베이시스 (+) 회복. 확인 지표: 외국인 현물·선물·비차익, 엔비디아 10-Q 제출. 유리: 철강·지주사·배터리·AI 소프트웨어. 판정: 수요일은 <b>STOP 유지(관찰)</b>, 조건 충족 종가 확인 뒤 <b>FOMC 결과(12/10 04:00)를 본 다음</b> LIMITED(기준 한도의 50%) 재검토 — 만기일(12/10) 변동성 주의. 미수 NO. 무효화: 5,223.94(12/7 종가) 아래 재마감.</div>
+    <div class="sc"><b class="t">🟡 Base — 5,224~5,349 박스 등락</b>조건: 12/7 종가 5,223.94 ~ 5,348.86 사이 종가, FOMC 앞 관망, 외국인 매도 지속 또는 축소. 판정: <b>STOP</b>, 현금 유지·관찰만. 미수 NO. 무효화: 5,223.94 종가 이탈 또는 5,348.86 위 종가.</div>
+    <div class="sc"><b class="t">🔴 Bear — 반등 실패</b>조건: 미국 반도체 추가 약세·엔비디아 제출 지연 + 코스피 <b>5,223.94 종가 이탈 → 5,105.98(오늘 저가) 종가 이탈</b> + 외국인 4일 연속 매도. 다음 확인 가격: 5,012.87(11/30 저가), 4,915.68(11/27 종가). 코스닥: 707.27(12/7 종가)·690.22(오늘 저가) 이탈. 판정: <b>STOP · 현금 100%</b>. 미수 NO. 급락주 저가 매수 금지.</div>
+    <div class="sc"><b class="t">📈 사용자 차트 분석 — 반등 시나리오(엘리어트)</b>
+      <a href="../assets/charts/2026-12-08/rebound_scenario.png"><img src="../assets/charts/2026-12-08/rebound_scenario.png" alt="12/8 KOSPI·KOSPI200·KOSDAQ 반등 시나리오" loading="lazy" style="width:100%;height:auto;display:block;border-radius:6px;margin-top:6px"></a>
+      <span class="small" style="display:block">사용자 제공 이미지(탭하면 원본 크기). 레벨은 차트 판독 근사치이고 파동 카운트는 해석. <b>이 이미지의 회복 확인선(5,393 등)은 참고용이며, 이 리포트의 매매 게이트는 위 STOP 해제선(5,348.86 종가 + 외국인 현물 매수 전환)을 따름.</b></span></div>
+    <p class="small"><b>공통 매매 중단 조건</b>: 게이트 STOP 해제 전 신규 진입 없음 · 연속 손절 2회 · 일일 누적 손실 한도 도달 · 손절가 불명확. 관문·지지는 장중이 아니라 <b>종가</b> 기준.</p>
+  </section>
+
+  <!-- ===== 9. 일정 ===== -->
+  <section>
+    <h2>9. 주요 일정 (KST)</h2>
+    <table>
+      <tr><td>12월 8일(화) 밤</td><td>미국 FOMC 회의 시작(8~9일 현지) · 미국 10월 무역수지(시각 확인 필요)</td></tr>
+      <tr><td>12월 9일(수)</td><td>한국 3분기 성장률 잠정치(시각 확인 필요) · 중국 11월 소비자·생산자물가 · <b>엔비디아 분기보고서(10-Q) 제출 기한(현지 12/9)</b> <span class="tag">확정 일정</span></td></tr>
+      <tr><td>12월 10일(목) 새벽~아침</td><td><b>04:00 FOMC 결과</b>(25bp 인상 확률 94.9%, CME 페드워치) · 04:30 기자회견 · 브로드컴·어도비 실적(현지 9일 장 마감 후, 브로드컴 4분기 매출 기대치 349억 달러)</td></tr>
+      <tr><td>12월 10일(목)</td><td>국내 선물·옵션 동시만기 · 밤 미국 11월 CPI(예상 3.8%, 시각 확인 필요)</td></tr>
+      <tr><td>12월 11일(금)</td><td>KOSPI200·코스닥150 정기변경 · 미국 연방 예산 합의 시한(불발 시 셧다운)</td></tr>
+      <tr><td>대기</td><td>LG에너지솔루션 남은 2곳 재가동 · 삼성전자 미국 데이터센터 냉각업체 인수 보도 조회공시 답변</td></tr>
+    </table>
+    <p class="small">차트 신호는 20:20 이후 <a href="../signals.html">장마감 신호 페이지</a>에서 확인(이 리포트에는 미반영. 조건 충족 사실일 뿐 매수 신호 아님).</p>
+  </section>
+
+  <!-- ===== 10. 출처 ===== -->
+  <section class="src">
+    <h2>10. 출처 및 데이터 검증</h2>
+    <p class="small" style="margin-top:0"><b>검증 결과</b>: 국내·아시아 bar_date=12/8 ✔ · 미국 bar_date=12/7 ✔ · 자동 수집 17:40(15:35 이후, 05:35 수집분은 오래돼 워크플로 재실행) ✔ · 지수 시·고·저·종 자동 수집과 이비엔·신아일보 일치 ✔ · <b>인포스탁 [1208마감체크] 사용</b> ✔ · 투자자별 순매수: 매체별 외국인 −9,432~−1조2,232억으로 차이가 커 미해결 → 가장 늦은 인포스탁 값 사용, 20시 HTS로 재확인 예정 · 거래대금·종목 수·프로그램: 이비엔 단일 출처(HTS 시장종합 15:5x 14,184,022백만·724/158/28과 일치) · 테마게이지 17:43 재생성분 사용, 가격에 NXT 혼입 확인(예: SK하이닉스 테마게이지 1,263,000 vs 정규장 1,270,000, 에코프로비엠 +10.0% vs +11.83%) → 정규장 기사 값 우선 · V-KOSPI·K200 선물·베이시스·ADR·MARKETRY는 사용자 캡처 메모 값(조회 시각 표시) · 외국인·기관 순매수 상위는 금액 미공개(핀포인트) · 확인 못 함: 정규장 거래대금 상위 10·쏠림 비율, 삼성SDI·POSCO홀딩스·LG화학·DL 정규장 종가, 항공·한진칼 하락 사유, 지니언스 종가, 美 VIX·10년물, 한국 3분기 GDP·美 CPI 발표 시각 · 기준: 모든 표 KRX 정규장(HTS 중간값·MARKETRY는 표시).</p>
+    <p class="small">마감 시황: <a href="https://www.infostockdaily.co.kr/news/articleView.html?idxno=219332">인포스탁데일리 [1208마감체크]</a> · <a href="https://www.ebn.co.kr/news/articleView.html?idxno=1734215">이비엔</a> · <a href="https://www.newspim.com/news/view/20261208000875">뉴스핌</a> · <a href="https://www.shinailbo.co.kr/news/articleView.html?idxno=5092805">신아일보</a> · <a href="https://m.sedaily.com/article/20124199">서울경제</a> · <a href="https://www.g-enews.com/article/Economy/2026/12/202612081547031135923c501012_1">글로벌이코노믹</a> · <a href="https://www.sisajournal-e.com/news/articleView.html?idxno=425644">시사저널e</a><br>
+    종목·수급: <a href="https://www.pinpointnews.co.kr/news/articleView.html?idxno=512162">핀포인트 거래소 외국인</a> · <a href="https://www.pinpointnews.co.kr/news/articleView.html?idxno=512155">핀포인트 거래소 기관</a> · <a href="https://www.etoday.co.kr/news/view/2658385">이투데이 급등락주</a> · <a href="https://www.newspim.com/news/view/20261208000259">뉴스핌 LG엔솔</a> · <a href="https://www.fnnews.com/news/202612081458089597">파이낸셜뉴스 2차전지</a> · <a href="https://www.mt.co.kr/stock/2026/12/08/2026120811143633872">머니투데이 철강</a> · <a href="https://news.jkn.co.kr/post/1151870">재경일보 철강</a> · <a href="https://www.ebn.co.kr/news/articleView.html?idxno=1734191">이비엔 LG화학</a> · <a href="https://www.infostockdaily.co.kr/news/articleView.html?idxno=219321">인포스탁 테마시황</a> · <a href="https://www.hankyung.com/article/2026120857416">한국경제 AI 에이전트</a> · <a href="https://www.news1.kr/finance/market-exr/6379495">뉴스1 지주사</a> · <a href="https://www.pinpointnews.co.kr/news/articleView.html?idxno=512134">핀포인트 밸류업주</a> · <a href="https://vegannews.co.kr/news/article.html?no=418552">비건뉴스 한진칼</a><br>
+    일정: <a href="https://supple.kr/news/cmxcdx9fxku24dgw0lk115kwv">서플 주간경제일정</a> · <a href="https://kr.investing.com/news/stock-market-news/article-2200929">인베스팅닷컴</a><br>
+    지수·해외: data/2026-12-08.json · 테마: data/themes/2026-12-08.json · KRX 확정 거래대금: data/krx/ · 사용자 캡처 메모: assets/charts/2026-12-08/README.md · 직전 판정: blog/state/2026-12-07.json</p>
+  </section>
+
+<footer><a href="../index.html" style="color:inherit">최신 리포트</a> · <a href="../archive.html" style="color:inherit">지난 리포트 목록</a> · theme-report · 투자 판단과 책임은 본인에게 있습니다</footer>
+</main>
+</body>
+</html>
