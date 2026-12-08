@@ -279,19 +279,23 @@
   "kosdaq": 107.35
  },
  "supply_integrated": {
-  "basis": "통합 KRX+NXT, HTS 시장종합 20:3x 최종",
+  "basis": "통합 KRX+NXT, HTS [0251] 20:06 금액(시장종합 20:3x와 거의 같음)",
   "kospi": {
    "foreign": -10136,
    "individual": -1384,
-   "institution": 2426,
+   "institution": 2431,
    "fin_invest": -1387,
-   "trust": 1624,
-   "pension": 1300
+   "trust": 1625,
+   "pension": 1300,
+   "other_corp": 9085,
+   "insurance": 477,
+   "private_fund": 249
   },
   "kosdaq": {
    "foreign": -874,
    "individual": -43,
-   "institution": 853
+   "institution": 853,
+   "other_corp": 39
   },
   "futures_eok": {
    "foreign": -6238,
@@ -307,7 +311,14 @@
    "individual": 1370,
    "institution": -762
   },
-  "note": "정규장 외국인 매체별 −9,432~−12,232억 → NXT 몫 계산 보류"
+  "note": "정규장 외국인 매체별 −9,432~−12,232억 → NXT 몫 계산 보류",
+  "quantity_thousand_shares": {
+   "kospi": {
+    "foreign": 1644,
+    "institution": 5018,
+    "individual": -9068
+   }
+  }
  },
  "trading_value_integrated_trillion": {
   "kospi": 15.01,
@@ -437,5 +448,39 @@
    }
   },
   "note": "배터리만 외국인·기관 동반 매수"
+ },
+ "inst_detail_top": {
+  "kospi_pension": {
+   "buy": {
+    "삼성전자": 532,
+    "HD현대": 306,
+    "POSCO홀딩스": 248,
+    "LG": 216,
+    "GS": 192
+   },
+   "sell": {
+    "SK하이닉스": -527,
+    "삼성전기": -330,
+    "LS ELECTRIC": -160
+   }
+  },
+  "kospi_private": {
+   "buy": {
+    "SK": 232,
+    "삼성에스디에스": 145,
+    "삼성물산": 143
+   },
+   "sell": {
+    "삼성전자": -195,
+    "삼성전자우": -126
+   }
+  },
+  "kosdaq_private": {
+   "buy": {
+    "안랩": 141,
+    "에이비엘바이오": 42
+   }
+  },
+  "note": "기간 조회 화면의 외국인 값은 [0785]와 달라 외국인은 [0785] 사용"
  }
 }
