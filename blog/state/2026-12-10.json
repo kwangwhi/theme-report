@@ -279,20 +279,27 @@
  ],
  "stage2_pending": [],
  "supply_integrated": {
-  "basis": "통합 KRX+NXT, HTS [0200] 20:3x 금액(억원)",
+  "basis": "통합 KRX+NXT, HTS [0251] 20:06 금액(억원) · [0200] 20:3x와 거의 같음",
   "kospi": {
    "foreign": -3759,
-   "individual": -7342,
-   "institution": 1389,
+   "individual": -7341,
+   "institution": 1392,
    "fin_invest": -4854,
+   "insurance": 792,
    "trust": 4021,
-   "pension": -637,
-   "other_corp_est": 9712
+   "bank": 3,
+   "other_fin": 109,
+   "pension": -638,
+   "private_fund": 1959,
+   "other_corp": 9703
   },
   "kosdaq": {
-   "foreign": 655,
-   "individual": -1035,
-   "institution": 552
+   "foreign": 654,
+   "individual": -1034,
+   "institution": 553,
+   "other_corp": -153,
+   "pension": -34,
+   "private_fund": -138
   },
   "futures_eok": {
    "foreign": -3519,
@@ -306,16 +313,29 @@
   "nxt_share": {
    "kospi": {
     "foreign": 784,
-    "individual": -506,
-    "institution": -527
+    "individual": -505,
+    "institution": -524
    },
    "kosdaq": {
-    "foreign": 239,
-    "individual": -299,
-    "institution": 51
+    "foreign": 238,
+    "individual": -298,
+    "institution": 52
    }
   },
-  "note": "정규장 = 인포스탁 [1210마감체크] 외국인 −4,543 · 기관 +1,916 · 개인 −6,836"
+  "note": "정규장 = 인포스탁 [1210마감체크] 외국인 −4,543 · 기관 +1,916 · 개인 −6,836",
+  "futures_contracts": {
+   "foreign": -1672,
+   "institution": 1621,
+   "individual": -5
+  },
+  "quantity_thousand_shares": {
+   "kospi": {
+    "foreign": -4184,
+    "institution": 579,
+    "individual": 949,
+    "other_corp": 2637
+   }
+  }
  },
  "trading_value_integrated_trillion": {
   "kospi": 20.65,
@@ -509,5 +529,6 @@
   "금융": -0.3,
   "운송": -0.3
  },
- "night_futures": "3월물 818.90 (−0.02%) 20:3x 캡처 시각 값"
+ "night_futures": "3월물 818.90 (−0.02%) 20:3x 캡처 시각 값",
+ "finup_theme_map": "미사용 — 20:19 화면, 로봇 +23.18% 등 하루 등락과 맞지 않아 기간 누적으로 판단"
 }
