@@ -1,5 +1,5 @@
 {
-  "generated_at_kst": "2026-12-12 08:54",
+  "generated_at_kst": "2026-12-12 08:57",
   "source": "FinanceDataReader (국내 지수: 네이버 일봉 우선)",
   "note": "bar_date가 기대 날짜와 다르면 오래된 숫자다. change_pct는 직전 봉 종가 대비.",
   "items": [
