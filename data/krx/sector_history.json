@@ -13545,6 +13545,152 @@
     "close": 771.87,
     "rate": -1.81
    }
+  ],
+  "20261211": [
+   {
+    "market": "KOSPI",
+    "name": "음식료·담배",
+    "close": 4606.45,
+    "rate": -1.18
+   },
+   {
+    "market": "KOSPI",
+    "name": "섬유·의류",
+    "close": 213.31,
+    "rate": -0.58
+   },
+   {
+    "market": "KOSPI",
+    "name": "종이·목재",
+    "close": 185.95,
+    "rate": -1.61
+   },
+   {
+    "market": "KOSPI",
+    "name": "화학",
+    "close": 3899.92,
+    "rate": -3.47
+   },
+   {
+    "market": "KOSPI",
+    "name": "제약",
+    "close": 16370.57,
+    "rate": -1.59
+   },
+   {
+    "market": "KOSPI",
+    "name": "비금속",
+    "close": 3216.05,
+    "rate": -1.94
+   },
+   {
+    "market": "KOSPI",
+    "name": "금속",
+    "close": 5402.12,
+    "rate": -3.13
+   },
+   {
+    "market": "KOSPI",
+    "name": "기계·장비",
+    "close": 2039.33,
+    "rate": -4.11
+   },
+   {
+    "market": "KOSPI",
+    "name": "전기전자",
+    "close": 75205.07,
+    "rate": -6.64
+   },
+   {
+    "market": "KOSPI",
+    "name": "의료·정밀기기",
+    "close": 1826.21,
+    "rate": -5.24
+   },
+   {
+    "market": "KOSPI",
+    "name": "운송장비·부품",
+    "close": 3398.42,
+    "rate": -2.15
+   },
+   {
+    "market": "KOSPI",
+    "name": "유통",
+    "close": 523.72,
+    "rate": -3.34
+   },
+   {
+    "market": "KOSPI",
+    "name": "전기·가스",
+    "close": 874.73,
+    "rate": -2.29
+   },
+   {
+    "market": "KOSPI",
+    "name": "건설",
+    "close": 116.7,
+    "rate": -4.11
+   },
+   {
+    "market": "KOSPI",
+    "name": "운송·창고",
+    "close": 2201.76,
+    "rate": -3.06
+   },
+   {
+    "market": "KOSPI",
+    "name": "통신",
+    "close": 524.03,
+    "rate": -2.01
+   },
+   {
+    "market": "KOSPI",
+    "name": "금융",
+    "close": 921.55,
+    "rate": -5.59
+   },
+   {
+    "market": "KOSPI",
+    "name": "증권",
+    "close": 4187.99,
+    "rate": -4.78
+   },
+   {
+    "market": "KOSPI",
+    "name": "보험",
+    "close": 41262.92,
+    "rate": -5.49
+   },
+   {
+    "market": "KOSPI",
+    "name": "일반서비스",
+    "close": 1438.56,
+    "rate": -1.63
+   },
+   {
+    "market": "KOSPI",
+    "name": "제조",
+    "close": 14299.77,
+    "rate": -5.64
+   },
+   {
+    "market": "KOSPI",
+    "name": "오락·문화",
+    "close": 832.81,
+    "rate": -0.58
+   },
+   {
+    "market": "KOSPI",
+    "name": "IT 서비스",
+    "close": 1125.56,
+    "rate": -3.78
+   },
+   {
+    "market": "KOSPI",
+    "name": "부동산",
+    "close": 768.18,
+    "rate": -0.48
+   }
   ]
  },
  "no_data_days": [
