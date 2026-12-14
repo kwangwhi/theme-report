@@ -1,0 +1,168 @@
+{
+ "date": "2026-12-14",
+ "source": "다른 AI Signal Evening V3.0(20:40) 교정본 · HTS 15:35 KRX / 20:06 통합 · 인포스탁 기사 · ADRINFO",
+ "gate": "STOP",
+ "gate_note": "미수 NO · 투입 기준 한도의 0% · 해제 조건: 코스피 5,348.86 위 종가 + 외국인 현물 순매수 전환(둘 다 ✕) · 1차 관문 5,192.7(12/11·12/14 고가)",
+ "regime": "하락 추세 (급락 다음 날 반등 · 시가 아래 음봉 · 20일선 위 · 거래대금 감소)",
+ "sector_grades": [
+  {
+   "sector": "헬스케어(제약·바이오)",
+   "grade": "▲",
+   "master": "EMERGING",
+   "d1": "제약 −1.59(12/11)",
+   "d0": "제약 +4.59/KQ +5.75",
+   "memo": "외국인·기관 동반: 알테오젠·에이비엘·리가켐·지투지, 셀트리온 외+447 · CHMP 승인 권고"
+  },
+  {
+   "sector": "항공(운송)",
+   "grade": "▲",
+   "master": "EMERGING",
+   "d1": "제주항공 +11.5·진에어 +4.8",
+   "d0": "대한항공 +5.59",
+   "memo": "대한항공 외+210·기+204, 유가 하락"
+  },
+  {
+   "sector": "배터리",
+   "grade": "▼",
+   "master": "WEAKENING",
+   "d0": "삼성SDI +6.50",
+   "memo": "상향 보류 1일차 · 삼성SDI 외+762·기+360"
+  },
+  {
+   "sector": "AI 소프트웨어·보안",
+   "grade": "―",
+   "master": "ROTATION",
+   "memo": "상향 보류 · 보안 상한가 3, 기관 엑스게이트·안랩 매도"
+  },
+  {
+   "sector": "S7",
+   "grade": "▼",
+   "master": "WEAKENING",
+   "memo": "SK하이닉스 외+2,428/기−3,462 · 삼성전자 외−1,975/기+3,695"
+  },
+  {
+   "sector": "반도체 소·부·장",
+   "grade": "▼",
+   "master": "WEAKENING"
+  },
+  {
+   "sector": "로봇",
+   "grade": "―",
+   "master": "ROTATION",
+   "memo": "▲→― 로보티즈 외−410·기−86"
+  },
+  {
+   "sector": "자동차·부품",
+   "grade": "▲",
+   "master": "EMERGING",
+   "memo": "현대모비스 +4.41"
+  },
+  {
+   "sector": "전력·전선",
+   "grade": "▼",
+   "master": "WEAKENING"
+  }
+ ],
+ "checkpoints_for_next_day": [
+  "① 코스피 5,192.7 종가 돌파(미접근=미시험)",
+  "② 5,115.62 → 5,064 종가 지지",
+  "③ 코스닥 736.87 돌파 vs 720.87 지지",
+  "④ 오라클 실적 → 반도체 갭",
+  "⑤ 외국인 현물 매도 축소 + 선물 매수 유지",
+  "⑥ 바이오 2일차: 알테오젠 183,600·셀트리온 226,000 위 + 동반 매수",
+  "⑦ 항공 3일차: 대한항공 33,050 위",
+  "⑧ 엔키화이트햇·샌즈랩·한국전자인증 되밀림",
+  "⑨ 마이크론 12/18 06:30 · 코오롱티슈진 3상(12월)"
+ ],
+ "checkpoint_results_12_11": [
+  {
+   "item": "① 5,348.86 유지",
+   "result": "✕"
+  },
+  {
+   "item": "② 5,292.49 지지",
+   "result": "✕"
+  },
+  {
+   "item": "③ KQ 746.43/721.36",
+   "result": "✕"
+  },
+  {
+   "item": "⑦ SK하이닉스 1,268,000",
+   "result": "✕"
+  },
+  {
+   "item": "④⑤⑥⑧⑨",
+   "result": "—",
+   "evidence": "12/11 자료 없음, 집계 제외"
+  }
+ ],
+ "hit_record_cumulative": {
+  "total": 62,
+  "hit": 19,
+  "partial": 17,
+  "miss": 20,
+  "pending": 6,
+  "since": "2026-12-02",
+  "rule_added": "2026-12-14: 가격 미접근 지지·저항은 '— 미시험'으로 집계 제외"
+ },
+ "key_levels": {
+  "kospi_close": 5131.24,
+  "kospi_open": 5163.16,
+  "kospi_high": 5192.72,
+  "kospi_low": 5115.62,
+  "k200_close": 785.42,
+  "kq_close": 734.17,
+  "kq_high": 736.87,
+  "kq_low": 720.87,
+  "resistance": [
+   5192.7,
+   5348.86
+  ],
+  "support": [
+   5115.62,
+   5064.08,
+   5012.87
+  ],
+  "sma20_kospi": 5102.85,
+  "fut_mar_close": 779.15,
+  "basis_mar": -6.27,
+  "basis_note": "3월물 배당 반영 — (+) 조건 대신 이론 베이시스 대비로 판정"
+ },
+ "supply": {
+  "krx_infostock": {
+   "kospi": {
+    "foreign": -9625,
+    "individual": -3916,
+    "institution": 4185
+   },
+   "kosdaq_foreign": 1444
+  },
+  "integrated_2006": {
+   "kospi": {
+    "foreign": -10611,
+    "individual": -3090,
+    "institution": 4253,
+    "other_corp": 9511
+   },
+   "kosdaq": {
+    "foreign": 1869,
+    "individual": -2505,
+    "institution": 873
+   }
+  },
+  "futures_foreign_contracts": 2955,
+  "futures_foreign_eok_hts": 5783,
+  "program_2005_eok": {
+   "total": 2340.5,
+   "arb": 580.03,
+   "nonarb": 1760.46
+  },
+  "foreign_4conditions_met": 2
+ },
+ "adr": {
+  "kospi": 109.03,
+  "kosdaq": 112.46
+ },
+ "cost_assumption": "수수료 0.01%×2 + 매도세 0.2% = 왕복 0.22%"
+}
