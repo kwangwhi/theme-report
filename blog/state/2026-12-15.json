@@ -170,13 +170,27 @@
    4587
   ],
   "fut_mar_open": 774.15,
-  "fut_mar_close_derived": 760.2,
   "basis_mar": -5.67,
-  "basis_note": "3월물 배당 반영 — 이론 베이시스 대비로 판정(이론값 없음 → 보류)",
+  "basis_note": "HTS [0305] 이론BASIS +2.47 대비 시장 −5.67 → ③ ✕",
   "trading_value_trn": {
    "kospi": 16.32,
    "k200": 15.12,
    "kosdaq": 6.75
+  },
+  "fut_mar_close": 760.2,
+  "fut_mar_change": -18.95,
+  "fut_mar_volume": 114708,
+  "basis_theory": 2.47,
+  "basis_gap": -8.14,
+  "basis_gap_pct": -1.06,
+  "oi": 148012,
+  "oi_prev": 143691,
+  "fut_pivot": {
+   "r2": 798.32,
+   "r1": 788.73,
+   "pivot": 782.27,
+   "s1": 772.68,
+   "s2": 766.22
   }
  },
  "supply": {
@@ -219,7 +233,7 @@
   },
   "krx_infostock": "확인 필요(1215마감체크 미발행)",
   "foreign_4conditions_met": 0,
-  "foreign_4conditions_pending": 1
+  "foreign_4conditions_pending": 0
  },
  "adr": {
   "kospi": 110.26,
