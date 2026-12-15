@@ -1,0 +1,271 @@
+{
+ "date": "2026-12-15",
+ "source": "수동 실행 16:00 KST · 사용자 HTS 캡처(지수·통합 수급) · 다음 금융 16:00 · MARKETRY 16:00 · ADRINFO 15:30 · esignal",
+ "gate": "STOP",
+ "gate_note": "미수 NO · 투입 기준 한도의 0% · 해제 조건: 코스피 5,348.86 위 종가 + 외국인 현물 순매수 전환(둘 다 ✕) · 1차 관문 5,105~5,120 · 2차 5,192.7 · 축소 조건 4,899.99 종가 이탈",
+ "regime": "하락 추세 (지지 5,115·5,064 종가 이탈 · 장중 4,899.99 후 5천 회복 · 코스닥은 상승)",
+ "sector_grades": [
+  {
+   "sector": "헬스케어(제약·바이오)",
+   "grade": "―",
+   "master": "ROTATION",
+   "memo": "▲→― 히트맵 −3.7, 외국인 의약품 −788억"
+  },
+  {
+   "sector": "항공(운송)",
+   "grade": "―",
+   "master": "ROTATION",
+   "memo": "▲→― 대한항공 −7.14, 운송 −3.2"
+  },
+  {
+   "sector": "자동차·부품",
+   "grade": "▲",
+   "master": "EMERGING",
+   "memo": "유지(주의) 모빌리티 −0.8 시장 대비 선방, 외국인 운수장비 −1,550억/기관 +1,173억"
+  },
+  {
+   "sector": "로봇",
+   "grade": "―",
+   "master": "ROTATION",
+   "d0": "+4.6",
+   "memo": "상향 보류 1일차, KQ 외국인 기계·장비 +599억"
+  },
+  {
+   "sector": "AI 소프트웨어·보안",
+   "grade": "―",
+   "master": "ROTATION",
+   "memo": "상향 보류 2일차(수급 미확인)"
+  },
+  {
+   "sector": "S7",
+   "grade": "▼",
+   "master": "WEAKENING",
+   "memo": "메모리 −2.3, 외국인 전기·전자 −18,848억"
+  },
+  {
+   "sector": "반도체 소·부·장",
+   "grade": "▼",
+   "master": "WEAKENING",
+   "d0": "+0.8",
+   "memo": "상향 보류 1일차"
+  },
+  {
+   "sector": "금융(은행·지주·증권)",
+   "grade": "▼",
+   "master": "WEAKENING",
+   "d0": "−5.0",
+   "memo": "신규, 은행 −6.6, 외국인·기관 동반 매도"
+  },
+  {
+   "sector": "배터리",
+   "grade": "▼",
+   "master": "WEAKENING",
+   "d0": "−0.7"
+  },
+  {
+   "sector": "전력·전선",
+   "grade": "▼",
+   "master": "WEAKENING"
+  },
+  {
+   "sector": "경기소비재(화장품·엔터)",
+   "grade": "―",
+   "master": "ROTATION",
+   "d0": "−2.0",
+   "memo": "상향 보류 무산"
+  },
+  {
+   "sector": "에너지·화학",
+   "grade": "―",
+   "master": "ROTATION",
+   "d0": "−1.6"
+  }
+ ],
+ "checkpoints_for_next_day": [
+  "① 코스피 5,000 종가 유지 / 4,899.99 이탈 시 4,673~4,587",
+  "② 5,105.40 → 5,120 종가 회복(미접근=미시험)",
+  "③ 코스닥 740.66 → 746.43 돌파 vs 715.98 지지",
+  "④ 외국인 현물 매도 축소 + 비차익 −2.8조 원인",
+  "⑤ 외국인 선물 방향 + 베이시스 −5.67 변화",
+  "⑥ 오라클 실적 → 반도체 갭",
+  "⑦ 쿠콘 35,350·웹케시 8,460 종가 유지",
+  "⑧ 로봇 2일차 + 외국인 매수 유지",
+  "⑨ 마이크론 12/18 06:30 · 코오롱티슈진 3상(12월)"
+ ],
+ "checkpoint_results_12_14": [
+  {
+   "item": "① 5,192.7 돌파",
+   "result": "—",
+   "evidence": "고가 5,105.40 미접근"
+  },
+  {
+   "item": "② 5,115.62→5,064 지지",
+   "result": "✕"
+  },
+  {
+   "item": "③ KQ 736.87/720.87",
+   "result": "○",
+   "evidence": "종가 740.52 돌파"
+  },
+  {
+   "item": "④ 오라클",
+   "result": "—",
+   "evidence": "발표 전"
+  },
+  {
+   "item": "⑤ 외국인 현물 축소+선물 매수",
+   "result": "✕"
+  },
+  {
+   "item": "⑥ 바이오 2일차",
+   "result": "✕"
+  },
+  {
+   "item": "⑦ 대한항공 33,050",
+   "result": "✕",
+   "evidence": "−7.14%, 종가 가격 확인 필요"
+  },
+  {
+   "item": "⑧ 보안 상한가 되밀림",
+   "result": "…"
+  },
+  {
+   "item": "⑨ 일정",
+   "result": "—"
+  }
+ ],
+ "hit_record_cumulative": {
+  "total": 68,
+  "hit": 20,
+  "partial": 17,
+  "miss": 24,
+  "pending": 7,
+  "since": "2026-12-02",
+  "rule_added": "2026-12-14: 가격 미접근 지지·저항은 '— 미시험'으로 집계 제외"
+ },
+ "key_levels": {
+  "kospi_close": 5010.04,
+  "kospi_open": 5105.12,
+  "kospi_high": 5105.4,
+  "kospi_low": 4899.99,
+  "k200_close": 765.87,
+  "k200_open": 781.21,
+  "k200_high": 781.52,
+  "k200_low": 748.68,
+  "kq_close": 740.52,
+  "kq_open": 735.38,
+  "kq_high": 740.66,
+  "kq_low": 715.98,
+  "resistance": [
+   5105.4,
+   5120,
+   5192.7,
+   5348.86
+  ],
+  "support": [
+   5000,
+   4899.99,
+   4673,
+   4587
+  ],
+  "fut_mar_open": 774.15,
+  "fut_mar_close_derived": 760.2,
+  "basis_mar": -5.67,
+  "basis_note": "3월물 배당 반영 — 이론 베이시스 대비로 판정(이론값 없음 → 보류)",
+  "trading_value_trn": {
+   "kospi": 16.32,
+   "k200": 15.12,
+   "kosdaq": 6.75
+  }
+ },
+ "supply": {
+  "daum_1600": {
+   "basis": "다음 금융(KRX, 시간외 포함 추정)",
+   "unit": "억원",
+   "kospi": {
+    "individual": 16952,
+    "foreign": -28057,
+    "institution": 2995,
+    "other_corp": 8110
+   },
+   "kosdaq": {
+    "individual": 411,
+    "foreign": -1481,
+    "institution": 1115,
+    "other_corp": -44
+   },
+   "futures_foreign_contracts_1545": -1482
+  },
+  "integrated_hts": {
+   "basis": "사용자 HTS 통합(KRX+NXT)",
+   "unit": "억원",
+   "kospi": {
+    "individual": 20063,
+    "foreign": -31315,
+    "institution": 3316
+   },
+   "kosdaq": {
+    "individual": 416,
+    "foreign": -1499,
+    "institution": 1089
+   },
+   "futures_foreign_eok": -2733,
+   "program": {
+    "arb": 2547.54,
+    "nonarb": -28034.58
+   },
+   "oi_contracts": 148012
+  },
+  "krx_infostock": "확인 필요(1215마감체크 미발행)",
+  "foreign_4conditions_met": 0,
+  "foreign_4conditions_pending": 1
+ },
+ "adr": {
+  "kospi": 110.26,
+  "kosdaq": 118.09,
+  "prev": {
+   "kospi": 109.03,
+   "kosdaq": 112.46
+  }
+ },
+ "heatmap_1600": {
+  "로봇": 4.6,
+  "반도체": 0.8,
+  "AI인프라": -0.4,
+  "전자부품": -0.5,
+  "소재": -0.5,
+  "배터리": -0.7,
+  "모빌리티": -0.8,
+  "산업재": -0.9,
+  "에너지화학": -1.6,
+  "필수소비재": -1.8,
+  "경기소비재": -2.0,
+  "메모리": -2.3,
+  "운송": -3.2,
+  "헬스케어": -3.7,
+  "금융": -5.0
+ },
+ "limit_up": {
+  "kospi": [
+   "유수홀딩스",
+   "깨끗한나라우",
+   "크라운해태홀딩스우"
+  ],
+  "kosdaq": [
+   "쿠콘",
+   "웹케시",
+   "더즌",
+   "네오사피엔스",
+   "아이오케이이엔엠"
+  ]
+ },
+ "after_hours_note": "16:00 수동 실행 — 20:00 애프터마켓·야간선물 미수집",
+ "missing": [
+  "인포스탁 정규장 KRX 확정 수급",
+  "상한가 사유",
+  "다음 외국인·기관 종목 순위(12/14 기준만 표시)",
+  "20:00 애프터마켓",
+  "야간선물",
+  "원/달러 종가"
+ ]
+}
