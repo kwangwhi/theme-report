@@ -1,0 +1,92 @@
+{
+ "date": "2026-12-16",
+ "partial": true,
+ "source": "사용자 HTS [0200] 시장종합(통합) 캡처 · 시각 미표시(환율 15:26 표시 → 15:26~15:30경 추정) · NXT 20:00 마감 전 중간값. 17:30·20시 리포트가 이 파일을 이어서 채운다",
+ "index_hts_1530": {
+  "kospi": [
+   5039.69,
+   29.65,
+   0.59
+  ],
+  "k200": [
+   771.85,
+   5.98,
+   0.78
+  ],
+  "kosdaq": [
+   732.52,
+   -8.0,
+   -1.08
+  ],
+  "vkospi": [
+   49.37,
+   1.98,
+   4.18
+  ],
+  "value_mil_won": {
+   "kospi": 14055362,
+   "k200": 12749210,
+   "kosdaq": 7377075
+  },
+  "note": "[현재가, 대비, %] · 종가 확정 여부 확인 필요 · 고가·저가 없음"
+ },
+ "breadth_hts_1530": {
+  "kospi": [
+   299,
+   562,
+   48
+  ],
+  "kosdaq": [
+   611,
+   1055,
+   79
+  ]
+ },
+ "supply": {
+  "integrated_hts_1530": {
+   "basis": "사용자 HTS 통합(KRX+NXT) 중간값",
+   "unit": "억원",
+   "kospi": {
+    "individual": -2939,
+    "foreign": -8713,
+    "institution": 2360,
+    "fin_invest": 3319,
+    "trust": 443,
+    "pension": -1099
+   },
+   "kosdaq": {
+    "individual": 4459,
+    "foreign": -4012,
+    "institution": -588
+   },
+   "futures": {
+    "individual": -749,
+    "foreign": 4100,
+    "institution": -3357,
+    "foreign_cum": 15342
+   },
+   "stock_futures_foreign": -2691,
+   "usd_futures_foreign": -443,
+   "program": {
+    "arb": 132.85,
+    "nonarb": -50.7
+   }
+  }
+ },
+ "futures_hts_1530": {
+  "mar27": 765.4,
+  "change": 5.2,
+  "volume": 115725,
+  "oi": 150165,
+  "basis_market": -6.45,
+  "night_mar27_close": 748.15,
+  "night_change": -12.05,
+  "night_volume": 25951
+ },
+ "fx_hts": {
+  "usdkrw": 1349.3,
+  "change": 10.2,
+  "time": "15:26"
+ },
+ "note": "HTS 미수금·신용잔고 등 증시주변 자금(12/14 기준)은 기록하지 않음"
+}
