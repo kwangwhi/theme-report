@@ -410,6 +410,11 @@
   "prev": {
    "kospi": 110.26,
    "kosdaq": 118.09
-  }
+  },
+  "charts_2y": [
+   "assets/charts/2026-12-16/adr_2y_kospi.png",
+   "assets/charts/2026-12-16/adr_2y_kosdaq.png"
+  ],
+  "read_note": "그림 판독(근사): 11월 두 시장 ADR 80 아래 → 12월 100~118로 회복(지수 저점권에서 시장 폭 개선). 120 미도달. 12/16 하락 전환"
  }
 }
