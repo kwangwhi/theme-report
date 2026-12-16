@@ -397,5 +397,19 @@
    ]
   ],
   "note": "12/10 12월물 만기 전후 OI 급증은 월물 교체(롤오버) 몫"
+ },
+ "adr": {
+  "source": "사용자 ADRINFO 캡처 12/16 15:30",
+  "image": "assets/charts/2026-12-16/adr_1530.png",
+  "kospi": 105.76,
+  "kosdaq": 113.15,
+  "change": {
+   "kospi": -4.5,
+   "kosdaq": -4.94
+  },
+  "prev": {
+   "kospi": 110.26,
+   "kosdaq": 118.09
+  }
  }
 }
