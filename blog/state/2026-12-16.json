@@ -71,6 +71,41 @@
     "arb": 132.85,
     "nonarb": -50.7
    }
+  },
+  "integrated_post_futures_close": {
+   "basis": "사용자 지수 이미지 v2 전재 — '[0200] 시장종합 기준, 선물마감 후'(원 캡처 미수령, 시각 미표시)",
+   "unit": "억원",
+   "kospi": {
+    "individual": -2868,
+    "foreign": -8769,
+    "institution": 2334,
+    "fin_invest": 3293,
+    "pension": -1099
+   },
+   "kosdaq": {
+    "individual": 4452,
+    "foreign": -4007,
+    "institution": -587
+   },
+   "futures": {
+    "individual": -538,
+    "foreign": 2699,
+    "institution": -2187,
+    "inst_fin_invest": -6711,
+    "inst_trust": 4298
+   },
+   "program": {
+    "arb": 153,
+    "nonarb": 92
+   },
+   "fut_mar27": 765.45,
+   "fut_oi": 149852,
+   "usdkrw": 1349.7,
+   "vkospi": 49.35,
+   "kosdaq_breadth": [
+    613,
+    1055
+   ]
   }
  },
  "futures_hts_1530": {
@@ -243,5 +278,14 @@
    "result": "—"
   }
  ],
- "hit_record_note": "누적 기록은 여기 쓰지 않음. 20시 실행이 12/15 state(68건: ○20 △17 ✕24 …7)에 위 채점을 한 번만 더할 것(미시험 제외 시 ○2 △2 ✕1 …1 = +6 예상). 중간값 기반이라 ④는 20시 확정치로 재확인"
+ "hit_record_note": "누적 기록은 여기 쓰지 않음. 20시 실행이 12/15 state(68건: ○20 △17 ✕24 …7)에 위 채점을 한 번만 더할 것(미시험 제외 시 ○2 △2 ✕1 …1 = +6 예상). 중간값 기반이라 ④는 20시 확정치로 재확인",
+ "foreign_4conditions_prelim": {
+  "spot_consecutive_buy": "✕ 9일째 순매도",
+  "no_futures_sell": "○ 선물 +2,699억",
+  "basis": "판정 보류(이론값 없음, 시장 −6.4 수준)",
+  "nonarb_buy": "○(잠정) +92억 — 선물마감 후 이미지 값, 15:30경 캡처는 −50.7억",
+  "met": 2,
+  "note": "20시 확정 [0200]로 ④ 재확인"
+ },
+ "images_v2": "assets/charts/2026-12-16/*_v2.png (v1과 파동 카운트·20일선 값 다름: KOSPI 20일선 5,120→≈5,100, A 5,700→≈5,280)"
 }
