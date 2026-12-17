@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-17",
+ "partial": true,
+ "ohlc_hts": {
+  "source": "사용자 [9580] 일봉 캡처 12/17",
+  "kospi": {
+   "open": 5192.3,
+   "high": 5192.3,
+   "low": 5103.24,
+   "close": 5153.66
+  },
+  "k200": {
+   "open": 798.01,
+   "high": 798.57,
+   "low": 782.3,
+   "close": 790.84
+  },
+  "kosdaq": {
+   "open": 741.91,
+   "high": 745.21,
+   "low": 735.24,
+   "close": 743.46
+  }
+ },
+ "supply": {
+  "integrated_hts_close_prelim": {
+   "basis": "사용자 [0200] 장마감 통합(잠정)",
+   "unit": "억원",
+   "kospi": {
+    "individual": -7004,
+    "foreign": -2805,
+    "institution": 9648
+   },
+   "kosdaq": {
+    "individual": -1484,
+    "foreign": 325,
+    "institution": 1047
+   },
+   "futures": {
+    "individual": -488,
+    "foreign": 5837,
+    "institution": -5246
+   },
+   "program_raw": {
+    "arb": 131354,
+    "nonarb": 288783,
+    "unit_note": "단위 미표기(백만원 가정)"
+   }
+  }
+ },
+ "adr": {
+  "kospi": 106.16,
+  "kosdaq": 109.28,
+  "change": {
+   "kospi": 0.4,
+   "kosdaq": -3.87
+  }
+ },
+ "index_5set": "assets/charts/2026-12-17/ (5장, 1402x991 캡처 격자선 보정)"
+}
