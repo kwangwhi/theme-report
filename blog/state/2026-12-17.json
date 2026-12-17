@@ -129,6 +129,47 @@
     "individual": -102
    },
    "note": "외국인 10거래일 연속 순매도(규모 4천억대로 감소 — EWY발 매도 진정 해석), 기관 4거래일 연속 순매수. 선물 +1,120계약≈+2,200억 환산 vs HTS 15:43 +3,304억 — 차이 커서 20시 [0200]로 확인 필요"
+  },
+  "integrated_hts_final_1957": {
+   "basis": "사용자 HTS [0200] 통합(KRX+NXT) 19:55~19:57 표시 — NXT 마감 직전 최종",
+   "unit": "억원",
+   "image": "assets/charts/2026-12-17/0200_final_1957.png",
+   "kospi": {
+    "individual": -9264,
+    "foreign": -1606,
+    "institution": 10700,
+    "fin_invest": 6944,
+    "trust": 841,
+    "pension": 971
+   },
+   "kosdaq": {
+    "individual": -1693,
+    "foreign": 497,
+    "institution": 1061
+   },
+   "futures": {
+    "individual": -174,
+    "foreign": 2154,
+    "institution": -1834,
+    "foreign_cum": 16308
+   },
+   "program": {
+    "arb": 2285.68,
+    "nonarb": 3299.09
+   },
+   "night_futures_1957": {
+    "price": 792.4,
+    "change": 7.65,
+    "pct": 0.97,
+    "volume": 4243,
+    "oi": 152529
+   },
+   "usdkrw_1957": 1345.8,
+   "us_futures": {
+    "mini_sp": 1.27,
+    "mini_nasdaq": 1.92
+   },
+   "note": "선물 외국인 +2,154억 = KRX +1,120계약(≈2,200억)과 일치 → 15:43 +3,304억은 중간값. 총누적 14,155+2,154=16,309 ≈16,308"
   }
  },
  "adr": {
@@ -571,5 +612,13 @@
    "삼성생명": 0.8,
    "삼성화재": 0.0
   }
+ },
+ "foreign_4conditions_final": {
+  "spot": "✕ 10일째(KRX −4,832억 / 통합 −1,606억)",
+  "futures": "○ +2,154억 · +1,120계약",
+  "basis": "✕ 시장 −6.09 < 이론 +2.53(괴리 −8.62)",
+  "nonarb": "○ +3,299억(통합)",
+  "met": 2,
+  "of": 4
  }
 }
