@@ -46,6 +46,54 @@
     "nonarb": 288783,
     "unit_note": "단위 미표기(백만원 가정)"
    }
+  },
+  "integrated_hts_1543": {
+   "basis": "사용자 [0200] 시장종합(통합) 15:43 표시 — 백만원 표기 확인",
+   "unit": "억원",
+   "image": "assets/charts/2026-12-17/0200_1543.png",
+   "kospi": {
+    "individual": -7042,
+    "foreign": -2769,
+    "institution": 9655,
+    "fin_invest": 5955,
+    "trust": 801,
+    "pension": 956
+   },
+   "kosdaq": {
+    "individual": -1501,
+    "foreign": 340,
+    "institution": 1049
+   },
+   "futures": {
+    "individual": -816,
+    "foreign": 3304,
+    "institution": -2354,
+    "foreign_cum": 17458
+   },
+   "program": {
+    "arb": 1342.42,
+    "nonarb": 2141.99
+   },
+   "breadth": {
+    "kospi": [
+     575,
+     287,
+     45
+    ],
+    "kosdaq": [
+     867,
+     778,
+     101
+    ]
+   },
+   "fut_mar27": {
+    "price": 784.75,
+    "change": 19.3,
+    "volume": 105033,
+    "oi": 151640
+   },
+   "usdkrw": 1345.6,
+   "note": "앞선 '장마감' 화면 선물 외국인 +5,837억은 범위가 다른 값으로 보임 — 이 화면 값(+3,304억, 총누적 14,155→17,458과 일치) 사용"
   }
  },
  "adr": {
