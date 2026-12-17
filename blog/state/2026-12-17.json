@@ -215,7 +215,12 @@
   "gap": -8.62,
   "gap_pct": -1.09,
   "prev_gap": -8.85,
-  "kosdaq150_basis": 3.68
+  "kosdaq150_basis": 3.68,
+  "open": 789.45,
+  "high": 793.15,
+  "low": 775.85,
+  "oi_change": 1788,
+  "ohlc_source": "사용자 HTS [0305] 호가창 15:45"
  },
  "foreign_4conditions_prelim": {
   "spot": "✕ 10일째 순매도(−2,769억 통합)",
