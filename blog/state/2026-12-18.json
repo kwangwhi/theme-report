@@ -400,5 +400,24 @@
  ],
  "hit_record_note": "잠정 ○2 △2 ✕3(— 2 제외). 누적은 20시 실행이 12/17 state(81건)에 한 번만 더할 것",
  "gate_note_prelim": "LIMITED 유지(잠정): STOP 복귀 조건(5,103.24 이탈 종가 · 외국인 −9,000억대 · 3월물 779.95 아래) 모두 미해당. 단 외국인 현물 매도 재확대·반도체 반락은 경계",
- "index_5set": "assets/charts/2026-12-18/ (5장)"
+ "index_5set": "assets/charts/2026-12-18/ (5장)",
+ "adr": {
+  "source": "사용자 ADRINFO 캡처 12/18 15:30",
+  "image": "assets/charts/2026-12-18/adr_1530.png",
+  "kospi": 114.28,
+  "kosdaq": 119.86,
+  "change": {
+   "kospi": 8.12,
+   "kosdaq": 10.58
+  },
+  "prev": {
+   "kospi": 106.16,
+   "kosdaq": 109.28
+  },
+  "charts_2y": [
+   "assets/charts/2026-12-18/adr_2y_kospi.png",
+   "assets/charts/2026-12-18/adr_2y_kosdaq.png"
+  ],
+  "read_note": "오늘 코스피 상승 389 < 하락 468([0200] 잠정)인데 ADR +8.12 → 20일 창에서 빠진 날(약세일) 효과가 큼, 오늘 시장 폭 개선으로 해석 금지. 코스닥 119.86은 과열선 120 직전 — 2년 차트에서 120 위 진입(25.01·25.05·26.08~09) 뒤 지수 조정이 잦았음(그림 판독, 근사)"
+ }
 }
