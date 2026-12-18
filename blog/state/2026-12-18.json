@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "partial": true,
+ "partial": false,
  "ohlc_hts": {
   "source": "사용자 [9580] 일봉 캡처 12/18",
   "kospi": {
@@ -117,6 +117,65 @@
     "individual": 597
    },
    "note": "외국인 11거래일 연속 순매도(규모 −4,832→−2,930억 축소), 개인 3일 연속 순매도, 기관 5일 연속 순매수. 코스닥 외국인·기관 2일 연속 순매수. 통합 HTS 잠정 −6,069억과 방향 같고 규모 차이 큼 → 20시 [0200]으로 확인. 선물 +4,135계약(≈8,000억 환산) vs HTS 잠정 +6,222억도 차이 → 20시 확인"
+  },
+  "integrated_hts_final": {
+   "basis": "사용자 HTS [0200] 시장종합(통합 KRX+NXT) 20:2x 캡처 — 최종",
+   "unit": "억원",
+   "image": "assets/charts/2026-12-18/0200_integrated_2026.png",
+   "kospi": {
+    "individual": -1800,
+    "foreign": -5696,
+    "institution": 6451,
+    "fin_invest": 7476,
+    "trust": -1245,
+    "pension": 7
+   },
+   "kosdaq": {
+    "individual": -1682,
+    "foreign": 922,
+    "institution": 1045,
+    "fin_invest": 467,
+    "trust": 237,
+    "pension": 293
+   },
+   "futures": {
+    "individual": 1159,
+    "foreign": 8154,
+    "institution": -9434,
+    "fin_invest": -9128,
+    "trust": -330,
+    "pension": 4,
+    "foreign_cum": 24463,
+    "institution_cum": -23519,
+    "individual_cum": -584
+   },
+   "program_mil": {
+    "arb": 268522,
+    "nonarb": 62041
+   },
+   "breadth": {
+    "kospi": [
+     389,
+     468,
+     50
+    ],
+    "kosdaq": [
+     1019,
+     643,
+     85
+    ]
+   },
+   "night_fut_202703": {
+    "price": 786.65,
+    "change": 4.1,
+    "pct": 0.52,
+    "volume": 3307,
+    "oi": 151380
+   },
+   "usdkrw_2029": 1345.9,
+   "mini_sp500_pct": -0.23,
+   "mini_nasdaq_pct": -0.5,
+   "nikkei_pct": 1.2
   }
  },
  "program_hts": {
@@ -769,10 +828,10 @@
  "foreign_4conditions_final": {
   "met": 2,
   "of": 4,
-  "spot": "✕",
-  "futures": "○",
+  "spot": "✕ 통합 −5,696억 / KRX −2,930억",
+  "futures": "○ +8,154억(통합) / +4,135계약(KRX)",
   "basis": "✕ 이론 대비 괴리 확대",
-  "nonarb": "○(통합 잠정, 소폭)"
+  "nonarb": "○ +620억(통합 최종)"
  },
  "gate": {
   "level": "LIMITED",
@@ -946,7 +1005,7 @@
    "⑥ 반도체 마이크론 여파 2일차",
    "⑦ 한미 정상회담 → 조선(20시 +4.8)·원전(+4.4) 애프터마켓 강세 지속",
    "⑧ 보안 3일차·상한가 다음날(다비오 제외)",
-   "⑨ 원/달러 1,338·야간선물 785.30 기준(관찰)"
+   "⑨ 원/달러 1,345.90(20:29)·야간선물 786.65(+0.52%) 유지 여부·미니 나스닥 −0.50%(관찰)"
   ]
  },
  "blog_final": {
