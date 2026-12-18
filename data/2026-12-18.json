@@ -1,5 +1,5 @@
 {
-  "generated_at_kst": "2026-12-18 22:28",
+  "generated_at_kst": "2026-12-18 22:41",
   "source": "FinanceDataReader (국내 지수: 네이버 일봉 우선)",
   "note": "bar_date가 기대 날짜와 다르면 오래된 숫자다. change_pct는 직전 봉 종가 대비.",
   "items": [
@@ -42,11 +42,11 @@
       "group": "fx",
       "symbol": "USD/KRW",
       "bar_date": "2026-12-18",
-      "close": 1344.800048828125,
+      "close": 1345.1300048828125,
       "prev_close": 1353.199951171875,
       "prev_bar_date": "2026-12-17",
-      "change": -8.3999,
-      "change_pct": -0.62,
+      "change": -8.0699,
+      "change_pct": -0.6,
       "open": 1339.8499755859375,
       "high": 1349.6800537109375,
       "low": 1335.27001953125
