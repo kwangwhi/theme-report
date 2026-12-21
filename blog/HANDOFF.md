@@ -52,6 +52,6 @@
 - 12/21 체크포인트는 `blog/state/2026-12-18.json`의 `checkpoints_for_next_day`.
 - 다른 에이전트 보고서(Close Master V1.1·Signal Evening)와 비교한 결과, 이평선(20·60일)·거래대금 5일 추이·테마 확산 표가 유용했다. 그 보고서의 STOP 판정·잠정 수급·왕복비용 0.472%(사용자 확정값 0.22%)는 쓰지 않았다(state `peer_review_other_agent`).
 - 사용자와 검토 중(예약 작업에는 아직 반영하지 않음): 이동평균은 정확한 값이 있을 때만, 거래대금 5일 추이 추가, VKOSPI는 [0200] 캡처로 한 줄, 시간표는 빼기.
-- index-5set 스킬 수정본(MARKETRY 정규장 그림을 `assets/charts/날짜/marketry_1535.png`로 저장하는 단계)을 사용자에게 보냈음. 저장했는지는 확인 못 함.
+- index-5set 스킬 수정본(MARKETRY 정규장 그림을 `assets/charts/날짜/marketry_1535.png`로 저장하는 단계)을 사용자에게 보냈음. 사본: `blog/tools/index-5set-SKILL-수정본.md`. 저장했는지는 확인 못 함.
 
 ※ 투자 판단 보조 자료이며 매매 권유가 아닙니다.
