@@ -105,5 +105,28 @@
   },
   "read_note": "이미지 판독값(글자 작은 칸은 일부 생략) — 이상치는 그림 우선"
  },
- "index_5set": "assets/charts/2026-12-22/ (5장)"
+ "index_5set": "assets/charts/2026-12-22/ (5장)",
+ "adr": {
+  "source": "사용자 ADRINFO 캡처 12/22 15:30",
+  "image": "assets/charts/2026-12-22/adr_1530.png",
+  "kospi": 120.42,
+  "kosdaq": 120.2,
+  "change": {
+   "kospi": -8.56,
+   "kosdaq": -11.88
+  },
+  "prev": {
+   "kospi": 128.98,
+   "kosdaq": 132.08
+  },
+  "prev_1218": {
+   "kospi": 114.28,
+   "kosdaq": 119.86
+  },
+  "charts_2y": [
+   "assets/charts/2026-12-22/adr_2y_kospi.png",
+   "assets/charts/2026-12-22/adr_2y_kosdaq.png"
+  ],
+  "read_note": "12/21 과열선(120) 위(128.98·132.08)에서 하루 만에 120선 부근으로 복귀 — 12/22 코스피 상승 486 > 하락 377이어도 ADR은 20일 창 효과가 큼, 시장 폭 해석 금지"
+ }
 }
