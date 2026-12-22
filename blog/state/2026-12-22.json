@@ -128,5 +128,92 @@
    "assets/charts/2026-12-22/adr_2y_kosdaq.png"
   ],
   "read_note": "12/21 과열선(120) 위(128.98·132.08)에서 하루 만에 120선 부근으로 복귀 — 12/22 코스피 상승 486 > 하락 377이어도 ADR은 20일 창 효과가 큼, 시장 폭 해석 금지"
+ },
+ "supply": {
+  "integrated_hts_prelim_1705": {
+   "basis": "사용자 HTS [0200] 시장종합(통합) 12/22 17:05경 캡처 — 잠정(20시 이후 최종 필요)",
+   "unit": "억원",
+   "image": "assets/charts/2026-12-22/0200_integrated_1705.png",
+   "kospi": {
+    "individual": 13791,
+    "foreign": -15550,
+    "institution": 344,
+    "fin_invest": 502,
+    "trust": -423,
+    "pension": 196
+   },
+   "kosdaq": {
+    "individual": 3844,
+    "foreign": -2147,
+    "institution": -1488,
+    "fin_invest": -299,
+    "trust": -542,
+    "pension": -121
+   },
+   "futures": {
+    "individual": 885,
+    "foreign": 234,
+    "institution": -1434,
+    "fin_invest": 2108,
+    "trust": -3752,
+    "pension": 192,
+    "foreign_cum": 26076,
+    "institution_cum": -25167,
+    "individual_cum": -710
+   },
+   "program_mil": {
+    "arb": -17941,
+    "nonarb": -1023151
+   },
+   "breadth": {
+    "kospi": [
+     486,
+     377,
+     45
+    ],
+    "kosdaq": [
+     578,
+     1069,
+     102
+    ]
+   },
+   "vkospi": {
+    "value": 41.04,
+    "pct": -2.89
+   },
+   "usdkrw": [
+    1340.2,
+    5.2
+   ],
+   "note": "15:47 캡처의 선물 외국인 +1,120·기관 −1,497은 중간값 — 이 값으로 대체"
+  }
+ },
+ "futures_0305_1705": {
+  "ohlc_source": "사용자 HTS [0305] 3월물 12/22",
+  "image": "assets/charts/2026-12-22/0305_futures_mar27_1705.png",
+  "open": 800.75,
+  "high": 807.65,
+  "low": 782.2,
+  "close": 785.45,
+  "change": -22.55,
+  "pct": -2.79,
+  "volume": 88793,
+  "oi": 152130,
+  "oi_change": -2478,
+  "theory_price": 794.17,
+  "basis_theory": 2.15,
+  "basis_market": -6.57,
+  "gap": -8.72,
+  "gap_pct": -1.1,
+  "prev_gap": -10.78,
+  "pivot": {
+   "r2": 828.3,
+   "r1": 818.15,
+   "p": 801.3,
+   "s1": 791.15,
+   "s2": 774.3
+  },
+  "days_left": 80,
+  "last_trade": "2027-03-11"
  }
 }
