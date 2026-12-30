@@ -20,7 +20,7 @@ plt.rcParams["axes.unicode_minus"] = False
 UP, DN, BG, PN, FG, MU, LN = "#e5383b", "#3a86ff", "#10141f", "#1a2030", "#eef1f6", "#98a2b3", "#2c3447"
 GR, YE, PK = "#52d08a", "#ffb703", "#ff5c9a"
 KR = {"KOSPI": "코스피", "KOSDAQ": "코스닥", "KOSPI200": "코스피200"}
-STOP_LINE = {"KOSPI": 5103.24}          # 게이트 STOP 조건(종가). 규칙이 바뀌면 여기만 고친다
+STOP_LINE = {"KOSPI": json.load(open("blog/gate_rules.json", encoding="utf-8"))["kospi_close_below"]}  # blog/gate_rules.json
 N = 120
 
 

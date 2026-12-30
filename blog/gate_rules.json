@@ -1,0 +1,8 @@
+{
+ "note": "매매 게이트 STOP 조건(하나라도 해당하면 STOP). 바꾸려면 휘휘 승인 후 이 파일만 고친다.",
+ "kospi_close_below": 5103.24,
+ "foreign_spot_at_or_below_억": -9000,
+ "futures_close_below": 779.95,
+ "futures_name": "3월물",
+ "ratio": {"ALLOW": "100%", "LIMITED": "50%", "STOP": "0%"}
+}

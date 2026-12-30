@@ -78,4 +78,13 @@
 - 자동 지지·저항 규칙(앞뒤 2일 고점·저점, 0.8% 묶음)은 검증 탈락: 확인 1년 지지 40.3% vs 무작위 45.7%, 저항 40.8% vs 40.5%. 매매 근거로 쓰지 않는다. scripts/validate_index_levels.py
 - 20일선 아래에서는 다음 날 −3% 이하 급락 빈도가 약 2배 이상(두 해·3지수 같은 방향, 앞 1년은 통계적으로 약함). 방향 예측이 아니라 변동 위험 참고용. scripts/validate_ma20.py
 - 60일선 검증: 20일선보다 급락 구분력이 약함(뒤 1년 코스피 14.2% vs 25.5%, 20일선은 13.2% vs 26.9%). 60일선 지지·저항은 뒤 1년에 무작위와 차이 없음. 비중 참고는 20일선 우선, 60일선은 배경 확인용. scripts/validate_ma60.py
-- 자동 차트 3장: scripts/draw_index_charts.py → assets/charts/날짜/auto_{kospi,kosdaq,kospi200}.png (평일 18:10 자동). 순서 = 게이트·STOP 거리 → 하루 변동폭 → 20·60일선 상태 → 참고 가격. 18:10 그림의 게이트는 직전 판정일 수 있으므로 20시 게이트 확정 뒤 다시 실행한다. STOP선이 바뀌면 스크립트의 STOP_LINE을 고친다.
+- 자동 차트 3장: scripts/draw_index_charts.py → assets/charts/날짜/auto_{kospi,kosdaq,kospi200}.png (평일 18:10 자동). 순서 = 게이트·STOP 거리 → 하루 변동폭 → 20·60일선 상태 → 참고 가격. 18:10 그림의 게이트는 직전 판정일 수 있으므로 20시 게이트 확정 뒤 다시 실행한다. STOP선은 blog/gate_rules.json에서 읽는다.
+
+## 2027년 자동화 (2026-12-30 적용)
+
+- 리포트는 **blog/tools/gen_close.py 하나**로 만든다(날짜별 생성기를 새로 만들지 않는다). 숫자·문장은 모두 state에 넣는다 → blog/STATE_SCHEMA.md
+- 순서: state 채우기 → `gen_close.py 날짜 gate` → `python3 scripts/draw_index_charts.py`(게이트가 바뀐 그림 갱신) → `gen_close.py 날짜 sum` / `full` → 게시.
+- 게이트 조건은 blog/gate_rules.json. 자동 실행은 STOP으로 내리기만 하고, LIMITED·ALLOW로 올리는 것은 휘휘 승인 후 state `gate`에 직접 적는다.
+- PC 없이 읽는 길(12/30 확인): 인포스탁 마감체크 = WebFetch 목록→기사 / ADR = data/adr(GitHub 수집) / MARKETRY = 클라우드 브라우저(폭 1920, 등락률 기준 버튼에서 정규장·합산·별도).
+- 지수 일봉이 비어 있으면 data/index_history/request.txt 에 시각을 적어 push 하면 수집이 바로 돈다.
+- 스크리너 사이트는 로그인이 필요해 자동 수집하지 않는다(사용자 캡처가 오면 report.watch에 반영).
