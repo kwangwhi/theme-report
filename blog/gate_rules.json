@@ -4,5 +4,14 @@
  "foreign_spot_at_or_below_억": -9000,
  "futures_close_below": 779.95,
  "futures_name": "3월물",
- "ratio": {"ALLOW": "100%", "LIMITED": "50%", "STOP": "0%"}
+ "ratio": {
+  "ALLOW": "100%",
+  "LIMITED": "50%",
+  "STOP": "0%"
+ },
+ "release_review": {
+  "approved": "2026-12-30 휘휘 승인",
+  "ma_days": 20,
+  "rule": "STOP 상태에서 STOP 조건 3개가 모두 해당 없음(자료 모두 수신)이고 코스피 종가가 20일선 위면 LIMITED(50%) 검토 표시. 자동으로 올리지 않음. 20일선 아래로 마감하면 표시를 거둠"
+ }
 }

@@ -52,7 +52,17 @@ def gate_calc():
     lv = "STOP" if hit else (prev or {}).get("level", "STOP")
     why = f"STOP 조건 해당: {', '.join(hit)}" if hit else f"STOP 조건 해당 없음 → 직전 판정({lv}) 유지"
     if un: why += f". 미판정: {', '.join(un)}(자료 미수신)"
-    return {"level": lv, "ratio": f"기준 한도의 {RULE['ratio'][lv]}", "note": why, "final": not un, "previous": (prev or {}).get("level"),
+    rv = None
+    if k:
+        m = sum(k[2][-RULE["release_review"]["ma_days"]:])/RULE["release_review"]["ma_days"]; up = k[0][3] > m; gap = (k[0][3]/m-1)*100
+        w = f"코스피 {k[0][3]:,.2f} / 20일선 {m:,.2f} ({gap:+.1f}%)".replace("-", "−")
+        if lv == "STOP":
+            if hit: rv = {"state": "불가", "text": f"해제 검토 대상 아님 — STOP 조건 해당. {w}"}
+            elif not up: rv = {"state": "미충족", "text": f"해제 검토 조건 미충족 — 20일선 아래. {w}"}
+            elif un: rv = {"state": "대기", "text": f"20일선 위지만 [0200] 최종을 받아야 판단 가능. {w}"}
+            else: rv = {"state": "충족", "text": f"LIMITED(50%) 검토 조건 충족 — 올릴지는 휘휘가 결정. {w}"}
+        elif not up: rv = {"state": "재점검", "text": f"{lv}인데 코스피가 20일선 아래로 마감 — 비중 재점검. {w}"}
+    return {"level": lv, "review": rv, "ratio": f"기준 한도의 {RULE['ratio'][lv]}", "note": why, "final": not un, "previous": (prev or {}).get("level"),
             "checks": [{"조건": a, "값": b, "기준": x, "해당": y} for a, b, x, y in c]}
 
 
@@ -104,7 +114,8 @@ add(sec("🎯 내일 얼마나 실을까"))
 chk = "".join(f'<li>{x["조건"]}: ' + ("미수신" if x["값"] is None else mi(f'{x["값"]:,.2f}'.rstrip("0").rstrip("."))) + mi(f' (기준 {x["기준"]:,})') + " — " + {True: '<b style="color:#d92d20">해당</b>', False: "해당 없음", None: "미판정"}[x["해당"]] + "</li>" for x in G.get("checks", []))
 add(f'<div style="border:2px solid {c};border-radius:8px;padding:12px 14px;line-height:1.75">매매 게이트 <b style="font-size:19px;color:{c}">{G["level"]} — {esc(G.get("ratio", ""))}</b>'
     + ("" if G.get("final", True) else ' <b>(잠정 — [0200] 20시 최종 대기)</b>') + (f'<br><b>가장 큰 하방 위험</b> — {esc(Q["risk"])}' if Q.get("risk") else "")
-    + f'<br>{esc(G.get("note", ""))}' + (f'<ul style="margin:4px 0;padding-left:20px">{chk}</ul>' if chk else "") + "</div>")
+    + ((lambda v: f'<div style="margin:6px 0;padding:6px 10px;border-radius:6px;background:{"#ecfdf3" if v["state"] == "충족" else "#fff4d6" if v["state"] in ("대기", "재점검") else "#f2f4f7"}"><b>해제 검토:</b> {esc(v["text"])}</div>')(G["review"]) if G.get("review") else "")
+    + f'{esc(G.get("note", ""))}' + (f'<ul style="margin:4px 0;padding-left:20px">{chk}</ul>' if chk else "") + "</div>")
 
 add(sec("📊 지수"))
 rows = []
