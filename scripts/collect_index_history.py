@@ -13,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 import FinanceDataReader as fdr
 
 KST = timezone(timedelta(hours=9))
-START = "2023-12-01"  # 2년 검증 + 200일선 계산용 여유
+START = "2009-06-01"  # 2010~2025 장기 검증 + 이동평균 계산용 여유
 OUT = "data/index_history"
 TARGETS = {"KOSPI": ("NAVER:KOSPI", "YAHOO:^KS11"),
            "KOSDAQ": ("NAVER:KOSDAQ", "YAHOO:^KQ11"),
