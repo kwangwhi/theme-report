@@ -1,0 +1,38 @@
+{
+ "generated_at_kst": "2026-12-30 21:12",
+ "items": {
+  "KOSPI": {
+   "source": "NAVER:KOSPI",
+   "reference": "YAHOO:^KS11",
+   "bars": 749,
+   "first": "2023-12-01",
+   "last": "2026-12-30",
+   "bad_ohlc": [],
+   "compared_days": 749,
+   "close_diff_over_0.05pct": [],
+   "missing_vs_reference": []
+  },
+  "KOSDAQ": {
+   "source": "NAVER:KOSDAQ",
+   "reference": "YAHOO:^KQ11",
+   "bars": 749,
+   "first": "2023-12-01",
+   "last": "2026-12-30",
+   "bad_ohlc": [],
+   "compared_days": 749,
+   "close_diff_over_0.05pct": [],
+   "missing_vs_reference": []
+  },
+  "KOSPI200": {
+   "source": "NAVER:KPI200",
+   "reference": "YAHOO:^KS200",
+   "bars": 749,
+   "first": "2023-12-01",
+   "last": "2026-12-30",
+   "bad_ohlc": [],
+   "compared_days": 1,
+   "close_diff_over_0.05pct": [],
+   "missing_vs_reference": []
+  }
+ }
+}
