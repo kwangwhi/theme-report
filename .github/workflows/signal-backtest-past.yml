@@ -1,0 +1,38 @@
+name: 신호 성적표(과거 구간)
+
+# data/backtest/request.json 에 {"end":"YYYYMMDD","days":120} 을 적어 push 하면 그 구간만 검증한다.
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["data/backtest/request.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pykrx finance-datareader
+      - name: 계산
+        env:
+          KRX_API_KEY: ${{ secrets.KRX_API_KEY }}
+        run: |
+          export BACKTEST_END=$(python -c "import json;print(json.load(open('data/backtest/request.json'))['end'])")
+          export BACKTEST_DAYS=$(python -c "import json;print(json.load(open('data/backtest/request.json'))['days'])")
+          python scripts/signal_backtest.py
+      - name: 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/backtest/
+          git diff --cached --quiet && exit 0
+          git commit -m "신호 성적표(과거 구간)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin main && exit 0; sleep 5; done
+          exit 1

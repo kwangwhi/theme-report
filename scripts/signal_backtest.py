@@ -33,6 +33,7 @@ from collect_signals import calc_signals, TOP_VALUE_N, MOVER_PCT, HISTORY_DAYS  
 
 KST = timezone(timedelta(hours=9))
 DAYS = int(os.environ.get("BACKTEST_DAYS", "60") or 60)
+END = os.environ.get("BACKTEST_END", "").strip()  # YYYYMMDD: 이 날까지의 과거 구간만 검증(별도 파일로 저장)
 FWD = 5
 PAUSE = 0.12
 OUT_DIR = os.path.join("data", "backtest")
@@ -86,7 +87,7 @@ def universe_for(bas_dd, key):
 def trading_days(key, n):
     """어제부터 거꾸로 KRX 데이터가 있는 영업일 n 개 (오래된 순)."""
     days = []
-    d = datetime.now(KST).date()
+    d = datetime.strptime(END, "%Y%m%d").date() + timedelta(days=1) if END else datetime.now(KST).date()
     for _ in range(n * 2 + 20):
         d -= timedelta(days=1)
         if d.weekday() >= 5:
@@ -192,7 +193,7 @@ def main():
     print(f"후보 종목(중복 제외) {len(codes)}개 — 일봉 받는 중")
 
     start = (datetime.strptime(first, "%Y%m%d") - timedelta(days=470)).strftime("%Y%m%d")
-    end = datetime.now(KST).strftime("%Y%m%d")
+    end = (datetime.strptime(last, "%Y%m%d") + timedelta(days=20)).strftime("%Y%m%d") if END else datetime.now(KST).strftime("%Y%m%d")
     daily, fail = {}, 0
     for i, code in enumerate(codes):
         try:
@@ -248,6 +249,11 @@ def main():
                           for k, _, _ in SIGNALS},
     }
     os.makedirs(OUT_DIR, exist_ok=True)
+    if END:
+        result["events"] = [[e["date"], e["code"], e["rate"], e["flags"], e["fwd"]] for e in events if e["flags"]]
+        with open(os.path.join(OUT_DIR, f"signal_stats_{first}_{last}.json"), "w", encoding="utf-8") as f:
+            json.dump(result, f, ensure_ascii=False)
+        return
     with open(os.path.join(OUT_DIR, "signal_stats.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=1)
     with open("backtest.html", "w", encoding="utf-8") as f:
